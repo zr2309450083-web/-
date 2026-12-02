@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "result": "passed",
+  "rebuilt_name": "MajsoulMax-Hook-0.9.8-recovered-unsigned.apk",
+  "rebuilt_size": 102802210,
+  "rebuilt_sha256": "f8ba9c835a4e46092517cbc8bcb9efe852d12d9f574fc33888a3874ac95a112b",
+  "assets_native_and_xposed_entries_compared": 36,
+  "mismatches": [],
+  "dex": [
+    {
+      "path": "classes.dex",
+      "original_class_count": 17542,
+      "rebuilt_class_count": 17542,
+      "all_class_descriptors_match": true,
+      "application_class_descriptors_match": true
+    },
+    {
+      "path": "classes2.dex",
+      "original_class_count": 8103,
+      "rebuilt_class_count": 8103,
+      "all_class_descriptors_match": true,
+      "application_class_descriptors_match": true
+    },
+    {
+      "path": "classes3.dex",
+      "original_class_count": 7629,
+      "rebuilt_class_count": 7629,
+      "all_class_descriptors_match": true,
+      "application_class_descriptors_match": true
+    }
+  ],
+  "limitations": [
+    "DEX class inventory and asset byte parity do not establish runtime equivalence.",
+    "Unsigned, not zipaligned or signed for installation.",
+    "No Android device or game-client integration test was performed."
+  ]
+}

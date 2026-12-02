@@ -1,0 +1,1462 @@
+{
+  "schema_version": 1,
+  "tool": "jadx 1.5.7",
+  "command": [
+    "jadx",
+    "--no-res",
+    "--show-bad-code",
+    "-j",
+    "4",
+    "--log-level",
+    "warn",
+    "-d",
+    "<cache>/jadx-output",
+    "classes2.dex"
+  ],
+  "process_exit_code": 3,
+  "input_dex": "classes2.dex",
+  "application_package": "com.yefeng.majmax.hookprobe",
+  "application_dex_classes": 977,
+  "java_files": 205,
+  "files_with_incomplete_methods": 8,
+  "incomplete_methods": 19,
+  "reference_only": true,
+  "sanitization": "Only JADX loaded-from local absolute paths replaced; code left unchanged.",
+  "files": [
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/BuildConfig.java",
+      "sha256": "23f070f64b43b27685b630ff85ecac563561b68db40113d0079d5b042468a7b3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/catalog/UnlockCatalogData.java",
+      "sha256": "3ff584783f02987a372ad995ea1a2c4ae13c2b2deb2650b160d8cc2aa71b02b6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/catalog/UnlockCatalogInstaller.java",
+      "sha256": "b85079d934d8282fae0dbb480e1f9e0f1ce56d5664ad630e233eeb039f625c52",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameClients.java",
+      "sha256": "c049ccac24cb72db6e78549faa2b22d58702c2581720a54a0568349e4522fce6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameDisplayGate.java",
+      "sha256": "e67fdfef2669f076a8383eca8992b1bea259592a1fd1473e8c645591c749aad2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameHintLayer$tick$1.java",
+      "sha256": "2bd4f66fdb34bf99061cc983e1605277387fed032a33575a1d246afd98d39e77",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameHintLayer.java",
+      "sha256": "456cdef635f76282c0287347fbb909d11452b40ae69968121c3473af8a0eeff2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameTopControl.java",
+      "sha256": "472058327ce7badac1a0e6d7f27c5a0fca77f068218796b46a1a12d54fdec7c5",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 5
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameTopDesign.java",
+      "sha256": "d54c25d0328e0390982211658ff623fd6aff14e32e8bd72d9c9df80d5753a18b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/GameTopUi.java",
+      "sha256": "f7caf638410df73f1d417335af5b3af60c2f179a6612c1c1df197681ec10595d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/helper/GameMenuText.java",
+      "sha256": "2422b5a40d4e67a6b2620964a4b7f5d1b6122ebed417d0dfaf522240c382a807",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 7
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/helper/InGameLocalizer.java",
+      "sha256": "6954ff93ccd1aa609ebbedab7e3652eece2d496171fe7145e112bf667dc2dee6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/HookDiagnostics.java",
+      "sha256": "cdcf1f4e80c40c9d938ac9a7cc5bf03180196f84ccdf70315c79a01754327840",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/HostAssistantBinding.java",
+      "sha256": "5291599b10072e9d7acea933c8c4dad19e500e2d645d637650f71dcd8a9d3d85",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/LspatchUnityCompat.java",
+      "sha256": "c58ccc513ee904e5a657756a544440726e2eff3336f9b28bb643bfc86cecb744",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiEndpointProvider.java",
+      "sha256": "8f5be2753eca136d630818028a15f6496b88af8855ce639564cfd0cbcf5af02c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiEndpointProviderKt.java",
+      "sha256": "534d25d62de3fdc30f2c1b47989fd9b074226f9de1792943694304146db36e70",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiFloatingStyleKt.java",
+      "sha256": "70eb416a0c5412a11a375fa66eaa6ec9188f5ac47d52597943b45ed6bad1df28",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiFloatingWindow.java",
+      "sha256": "9fc0b63419e0828a0fd42b41c754a12ba785a003431cc0167761eeba8af81889",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 16
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiNative.java",
+      "sha256": "dd1521c64ba4350db371ca303c4f5813928ff21262eb0f2581ec8bb014cc183b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiOverlayService.java",
+      "sha256": "95425b1c60d5930e7a692cfae5f9df06ba3bec06297e236d7c00bce68c1b0667",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 10
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$11$2.java",
+      "sha256": "b4cef55f1efe1c68d85c03f5eba69da43b632f13245842369885a7c1bc0c037c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 3,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$11$3.java",
+      "sha256": "7a801ff82427532fe4a0503f39d7c4a70b88f112a1fac12bd4adfebc050d0a82",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$3$1.java",
+      "sha256": "fefce398316c17cb417e402aad8549a5855fefa922b4bae95e25a5464843cabe",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$5$1$5.java",
+      "sha256": "ebe2fa399d1582c560a1ea9eb61153fc6cf745c8a8d1d69ce144bd1d809733aa",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 3,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$changeModel$1.java",
+      "sha256": "5ff2246307a201f2425a1ed5e28c10f8163d39202281470ea61c7b927833ebda",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$modelPicker$1$1$1$1$1.java",
+      "sha256": "57036d24c8629f09f4b9c44edd92b61fb9c2fcb0f6938c65c88cab96ffa1300a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$modelPicker$1$1$1.java",
+      "sha256": "9dc0a8c7af87919dabdc009ff7c0404868d854bbc10d917749e1d21621373f38",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$AiScreen$selfTestModel$1.java",
+      "sha256": "84ef8e59c1d40f3dee6242bd826ce0357962ed37c36a17ce0126eb435441a381",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt$PolicyModelCard$1$1$2$4.java",
+      "sha256": "a782276b1a639a137c9e4b7f38b02a577ac1c803f0f9cfc2322f8437c1a072a3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiScreenKt.java",
+      "sha256": "4164986744c55e0d419d585867dd0cd83236173bb3c48928568f3c879ce6dbd9",
+      "method_not_decompiled": 5,
+      "jadx_error_comments": 5,
+      "jadx_warning_comments": 38
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiServiceStatus.java",
+      "sha256": "4137a8d6b8cbe3a6bc4514f5799edc7a12b0adbf4aef87915dc86115c65f947a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AiStatus.java",
+      "sha256": "2c3d5036dbddc18eaae398fb4de940bfd807053f45367be16590afaa09bb5057",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ApkRelease.java",
+      "sha256": "c1ffbc0ceed55716cab8adfbf769496d194d118af121502102f880aa7e37c290",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ApkTransfer.java",
+      "sha256": "3b795d3717a30e9daaae3979c7727bb86c6d69332bb16773000025df08c42afd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ApkUpdates.java",
+      "sha256": "31078f82e33d0f83dd8b39d976f95d1676ab9383c3c3f5bc9d8a8323115f9246",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ApkUpdatesKt$ApkUpdateActions$install$1$verified$1$1.java",
+      "sha256": "8c8f2f8b2d0650ef667c46f8076cc8f1d7e1e077d94cd4f31c021e626ca0f80a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ApkUpdatesKt$ApkUpdateActions$install$1.java",
+      "sha256": "5eec8b99f01959882f7a10cd35a0a9a7daba30bde4b8b8a11066eac5abe59f08",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ApkUpdatesKt.java",
+      "sha256": "8edfa097b647b83251f3dadf44101053d97ec5fe89fef1718ebf193b1ee54151",
+      "method_not_decompiled": 1,
+      "jadx_error_comments": 1,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AssistantDisplayMode.java",
+      "sha256": "eac1ca473db4dab607947d363f22d5559ee95f21654533e42b4eb27a6659c54c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AssistantDisplayModeSettings.java",
+      "sha256": "8942914b304e2b90719800dc3270335eb08a4d1af09a74e0895731736a043214",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AssistantDisplayRun.java",
+      "sha256": "24760ec4416c8e79bd29d7b6bf0c0886b02ed83024066ed3f42141815b1f21cc",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AssistLaunch.java",
+      "sha256": "67f11e17826c09068fda99aabcbf971401d3cb3e01f59cf779dade2620befe3f",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoAckDetails.java",
+      "sha256": "e030a3a20eecd07356b2fb3c8dc36052c473e5fbae101d06feeafb14bf6909c2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoDelayRange.java",
+      "sha256": "4207f15003cedc931c04295bc79769264a8e327bf55d9aa3b2c0510ae95a4c62",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoDelaySettings.java",
+      "sha256": "b3d768a6f958f3c7a5af7dd55a6c053a8da6e8dfb2719ca3b4efb7f11035b2a1",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoDiscardController.java",
+      "sha256": "4dd8e441b4f05113a18e26578a95bf90db223bfae89d2f7b279865eeac775ebd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 123
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoDiscardEvent.java",
+      "sha256": "c705757ae7bbc7bc367cbb4f138626055bf4e4293ea62304a3ad321e1dacbb3a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoDiscardState.java",
+      "sha256": "adf778c58048e12eec2e5c35272ae3a5bf237512e5bdde235b8d17d057cb5752",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoDiscardStatus.java",
+      "sha256": "dc3186140ff9c1bce8f3c562a451be2bd15be939aa3246d36f0e6e8353fcfb80",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoRematchSettings.java",
+      "sha256": "0a20b7bd64c76b8c8fbee4df37be0dcc504646e1bb6c11ce499ecdbdde182799",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/AutoRematchState.java",
+      "sha256": "156fa2a2d9eea75472a6711e423a9d1e0a3b34d19a163c67b92aa8944c941e6d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/BadgeTone.java",
+      "sha256": "1f4ca1eb9a71b7563e2bd3a3d00209f0d65cd1f0f9a6ac85b254e7bbfd74c27b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/BrandPalette.java",
+      "sha256": "b40171b56341da984bf952a32c18026be94d86232519f24534ab6ebf129e644b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CaptureEndpoint.java",
+      "sha256": "4bf9faa796ebed4ed8e2aee2e36a4743ed3c7d062791db8aac47f7693ccd801a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogRepository.java",
+      "sha256": "5295b6daa31ed00aa9d7965a3bc45c5a153542df4fbc0ca9f5f5000ff9e91134",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogSettingsKt$GitHubConnectionCard$1$1.java",
+      "sha256": "ec787affeb17a2e3e88442d5fcaef50f661623a6e2b83bdf1b991818437f6338",
+      "method_not_decompiled": 1,
+      "jadx_error_comments": 1,
+      "jadx_warning_comments": 4
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogSettingsKt$GitHubConnectionCard$2$1.java",
+      "sha256": "544bb655ccde39e860d1f60851da456b0af4c48b9c7c5b7fcb8fe58a79dddead",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogSettingsKt$GitHubConnectionCard$3$2$4.java",
+      "sha256": "efaae6a5cf5834dee8e6fad12f078dfd2578dfe52889be79b1c592f10b3cb571",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogSettingsKt.java",
+      "sha256": "8ebcf73349dd80a6eb53882aa71dcd258e4f7aa715344df0f0688fa2cc6d70ec",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 3,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogUpdates.java",
+      "sha256": "2c339ab88ee58145c0b97295c236712575f16abed449854e7660c9bd62186110",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatalogUpdateStatus.java",
+      "sha256": "d825a2b1c57fec4d7979da10908cfa3a95c62d38a2bdc88325fad6569a2b63b5",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/CatHintView.java",
+      "sha256": "4d430c8a4aea43193d8b47d466d5fb34dd7d53f739ba5bc52af454be1256a29f",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ComposableSingletons$SettingsScreenKt.java",
+      "sha256": "2f7e9f92a2ae069e2dce5fad0a9822b100d6521b98843348ff24276f59267fc8",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/Destination.java",
+      "sha256": "654e979fb9d2a846ad220de0ebfe6b6834d240b970c8a8ff5c6ce6469c73e379",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DiagnosticKind.java",
+      "sha256": "c101696350726f8c58713e901de0f5e2e017154df0517cb990921997b1e3a003",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DiagnosticRecord.java",
+      "sha256": "84e0be8349aadb1c06079a285991eccb10ae26cb68c0a1353dc3ed5debe769c3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DiagnosticsAccess.java",
+      "sha256": "abf5b79e2d04b3cd958e49325ec97c3f0b279b9b2fed0147cf19342320bd4058",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DiagnosticsFileProvider.java",
+      "sha256": "8ecefcc671f86258ec7bcfa7e7d2def5b35712badb4426f56e770328e488f033",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DiagnosticsReceiver.java",
+      "sha256": "f5c8a17ca163693bd23a90f3f67404d093f0134cb35f7eb0e523aeef64942ba0",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DiagnosticsStore.java",
+      "sha256": "019107f673331b9b448777613ec3ad2edc21ef8630838ce0ba26f2208091aa38",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 7
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DisplayModeSnapshotStore.java",
+      "sha256": "09b41dccb3b2cca2b301016ded37dcab9ad14b6782b76931ed834755a88a754f",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/DisplayRunSnapshot.java",
+      "sha256": "2dc9daadf41837cb67d9f5a9052945166f28c9b5d909dd45da520e805816b166",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddedArtifact.java",
+      "sha256": "a6decb8c61e4f409c1da8cc990b281153316516d44aff2d447deb663b83be795",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddedModuleUpdater.java",
+      "sha256": "df0ffe387f6a6527e1b284b6ae4f24ba453676ef7952c0e0a0cd6828da63e7f7",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 22
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddedStatus.java",
+      "sha256": "6affa1db378a196762b4919c44f93cfc9b50cb112fb1df004e7d5dcbc83d15ff",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingEngineStatus.java",
+      "sha256": "e02b109dd782ec3e50db0961e837f6edfc1da1c240a7b8cf0b8380ca05dd5d98",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingFailure.java",
+      "sha256": "c892b0f190970b32139e673819fbb8179217586ca469d2f3cd63659d7561293b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingInspection.java",
+      "sha256": "ca417fa2dcc497971536ab6d363864fe64255c32cc62e14d5e2436743f849d0f",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingInstaller.java",
+      "sha256": "eeab6a97742faff21917a37839f0539e1dffda6989662d24f1ed3f4381752244",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingInstallReceiver.java",
+      "sha256": "6c3bfd29f0b285c34cf23614bcb5e900d45ff9da02351c1da65e7e274aca35ef",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingInstallState.java",
+      "sha256": "80c661542ce0f154fe015cc577b199ab7ec10812fd18145a6717076e25571c7d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingMode.java",
+      "sha256": "7004ed6a297e0e0299d0bd2f30e190e26a5da1fb521f1034641ba7fa021342dd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingPhase.java",
+      "sha256": "36d8bbd0a4e827e994a183a792c468453e1a2ee55e81ac8b1ea5e823289d7d06",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingTarget.java",
+      "sha256": "8ac935cd06d02144ea97cc1eb2e09036d28974e1f10aa0be5ce64c51a480054b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingTargets.java",
+      "sha256": "de3e4f60e0deb7787515b3d763f5bccb0c467a25947825edf1035a98ae893a2a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/EmbeddingWork.java",
+      "sha256": "4cab95ec510d274d9f82a69d87bf33b66dcb5ac16c048cc4127d3107fb99d05e",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ExportOutcome.java",
+      "sha256": "92c9665157711791c8ceff4d483135ff17640a5ea0f8926cc4948f00452ac414",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingAction.java",
+      "sha256": "e1eabd6bfb5c60bb4068376727788fda3d045e93d3301a0d83f5f1b9f58244c3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingBallVisibility.java",
+      "sha256": "876704472524d10fe6c4af588da65b0c25cbecf96d196b3079d96fe4fc1fabc0",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingShape.java",
+      "sha256": "4979ae63932e681dde9950520e1d3a46808e3399fff91325f45727e40ffaf155",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingShapeMachine.java",
+      "sha256": "6e98bef5659c6580f732ccc7735c4ef0d2e16a5eab4a989d3084670330a70a43",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingStyle.java",
+      "sha256": "ee9da67ec10d08fff76c2c32e9a7b52af2d7edeb73e1c35a088d893b8274549f",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingSymbolView.java",
+      "sha256": "9f62f4d89637740903685d13d33545b6633dac26f3dda47e69b033425f8b602a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FloatingTheme.java",
+      "sha256": "476ec6f05e25bd0bd652fd41dab9bae28b2f045598baa4a51d42b3f1b5688ca7",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/FrameFailure.java",
+      "sha256": "fcf2508d16add948165bed9c2921f3e78220b7e712bd8176ca17c810c7579eeb",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GeometryTrace.java",
+      "sha256": "2e52aefbdfe9d69a79a2cfac6348e364ffb92bc891156389724659f30d153612",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubConnection.java",
+      "sha256": "2dacf04ed4f8952ab31dfc697994545a4a6258a595381929a522a1800337e0e0",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubConnectionKt.java",
+      "sha256": "16c8ddd029354859e3aa20938e93fd53bda115be3d1dc86ec663c1efc7d84e5c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubRoute.java",
+      "sha256": "382b53e27a5919e4b384dd4679e8ae5a10a7d1261bfb4a2c40fef0baaeed8df7",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedResult.java",
+      "sha256": "619195f4ea65fcf27025a9185a0d32ac9682efcaa6477fc20d6ebd2154f75f9d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedStatus.java",
+      "sha256": "8a5f75fbde010667525c8754998a2b46b614e53391c4dcae8046d19cdba78e3e",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedTests$measure$1.java",
+      "sha256": "59b34ae58e5e35f877f065a9bca73106353898a6d10723cbcfe2683e94ac713d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedTests$measure$2.java",
+      "sha256": "2a42006885451a9b0bd6db367caacf896883e9b45ac45dbaac6f17d3a206f270",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedTests$start$2$results$1$1$1.java",
+      "sha256": "de1570b53cf5f4fc8b32cf5779eedcfc8d180ef666bd4ac61b0d3f8e5f7c0cd8",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedTests$start$2$results$1.java",
+      "sha256": "d4122f8ba6e1e77c8b0e16b256492909755a6474b8d42a554efc0dd60cacdd31",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedTests.java",
+      "sha256": "57a0dccda9548567f683176f3b5e710fa4b257400cddbc2bff8569e0d5a405e7",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 10
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/GitHubSpeedTestsKt.java",
+      "sha256": "a91cce189db7ac89eba666e20f94190cc302723a221a7e175ec9ba0aca31a544",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HandCoordinateMapper.java",
+      "sha256": "7301bf24cdcef5a56ef27bd0f726f3c8fbbc2940055378ecd19bbfe446339005",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HideHandleSettings.java",
+      "sha256": "c0b66a0b80d320d341ef238f5166942e4a99ad2fd366f585989e8bd27ff5b154",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HostBindingService.java",
+      "sha256": "a2898beb0e371cde1c25643244f430e5f2f8083b0c298668964939c22d13dca2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HostCaptureLease.java",
+      "sha256": "4f8a41d28223765f18f0e6ec6f3dbe06042aa6d4499baf781b7b3fa82724aef2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HostClients.java",
+      "sha256": "1d7f95bc34d65727321293f3f20ef3677e7ab9f17322f54300dec1480192f0cd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HostLeaseGuard.java",
+      "sha256": "11c442d18bb56c784b157cfa4c84f71b44ebde149932e7a039da11f3ffd009b0",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/HostWakeActivity.java",
+      "sha256": "c53cc8fb7a6aac496ce11156e50fec56b4bbe9e3f591082c9c9316fe2c93b9bb",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ImportedPolicy.java",
+      "sha256": "17af40203d418e6931a00e1389007461841f054c58923e31d7c8d0c28f4053ea",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/LspatchEmbeddingEngine.java",
+      "sha256": "89369bcf502ffec462ad8c8882384f54e593335d4da4e262f24f8558888cce58",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivity.java",
+      "sha256": "7252a832cb527aae5b7a34e6a66050fcced87edc82d331f917614bd39f1f4392",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$deliverExport$prepared$1.java",
+      "sha256": "5d7b5fb33e9b24bb397d8d9a636b6629ad68a1c08a845e498b742bfcc24a93c9",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$deliverExport$saved$1.java",
+      "sha256": "e2bd1677fd5bd24f11cf8b8a4df2d8afcfe6afbbabaa241f4330aafce5e532c2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$1$1.java",
+      "sha256": "04a454548208fbfde6798da01c1544f8b2be745b45d1224fd118acaeead6de96",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$3$1.java",
+      "sha256": "7893848062d05b74328b44512bbcbcb709d120b07fad9536988cb328c8b12cbd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$4$1$3$1$4.java",
+      "sha256": "c56adb656268696672cc9be736e32f068a7da748588e37b263234366802f16ac",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$4$4$1$1.java",
+      "sha256": "c9c7616c9aaf40f8468d9f1786df22d4ef6f833d953e864ce24d4f6ce3cd18ff",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$4$4$1$2$1$2$1$1.java",
+      "sha256": "a79329c866d8ea106573d8d52ee5f9f5570cdf0d123cdef8c0bf82d291d57cd4",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$4$4$1$2$1$3$1$1.java",
+      "sha256": "d45cffdccc80f512327bd4163476af70cf8abe05a6b0de58314e2f17f14c8986",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$HookManagerApp$4$4$1$2$1.java",
+      "sha256": "5366c2788e31247fcc93aa470cfe852c5aff455e5fa1c9a54ba2640de4d6c66b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$1$1.java",
+      "sha256": "5ea93b32800dc5ec4f6982a4d6cd965686cd0c18e5b0b08ea53c3bbcf1ac9fa7",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$10$1$1$1$file$1.java",
+      "sha256": "bd79c37f44fb968e7955972b0b60b8254ada0ccec970a4dbfa7be392e4f67f9b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$10$1$1$1.java",
+      "sha256": "77e5c8f5a2f42f99a88368797b207cb541dd1889fafc9987fea122c8f0471b8a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$2$1.java",
+      "sha256": "60682184cc065ac4269261369d1e826905d2b2b37705e7451e969ae917404d90",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$3$1$1$1$3$1.java",
+      "sha256": "fc86ce02a9a8a75b62be64511529a1a3fcb0b06d9b4c1aff5433b19d09004561",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$5$1$1$1$1$1.java",
+      "sha256": "c643065dfa592fafeb535e5975cd0050fa5b9a9069c5cc8b29de803cc4729032",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$5$1$1$1.java",
+      "sha256": "550b439aa60e5e4ce5c862c22f3c2e06725d18d41c56b0b2291d66c99b528f72",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$LogsScreen$visible$2$1.java",
+      "sha256": "25e28e9ee07196eed62841c0ff5d5419128236ffd45bac3adbc7dee2571687b6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$OverviewScreen$1$1.java",
+      "sha256": "02d66daf4a63eccacf911e48b3d7a6dfed90ee941ed28c915ae499fbe3434228",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt$OverviewScreen$2$1$4.java",
+      "sha256": "46c0f4f119fbae2d49d0abe1a94b57bed6f3fca451d9c6d8def0ff16b532ee19",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MainActivityKt.java",
+      "sha256": "88457e0307ccc3f63fa6a697f5a5b3f7c9ba73c7b21ea24aa278d5204b336093",
+      "method_not_decompiled": 3,
+      "jadx_error_comments": 3,
+      "jadx_warning_comments": 30
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MajsoulClient.java",
+      "sha256": "455b2bde6728ffa40b6d0943d8667079cccffe8240b41541525f081af9c42698",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MajsoulLauncherKt$MajsoulLaunchButton$2$4.java",
+      "sha256": "07096c748b1381b094edd5e296f5686c1ecbb4c24217d6ae7d0879887679f97e",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 3,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MajsoulLauncherKt$rememberLaunchableMajsoulClients$1$1.java",
+      "sha256": "d89ac858d1d64ca8a29d8916d07327af11ee3fc11816ea43753b697ed07c4177",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/MajsoulLauncherKt.java",
+      "sha256": "79178c7b7a999114fb51577fcc308242e67dee429f08104d3d55df0e03070644",
+      "method_not_decompiled": 1,
+      "jadx_error_comments": 1,
+      "jadx_warning_comments": 6
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerColors.java",
+      "sha256": "7ea80348c4ef441082aed0791b9f10d2cde523871b7497ec190ea776c11a9741",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerDiagnostics.java",
+      "sha256": "df512722d02a56c5ee68ca46518d96760e7515ede5b961683899fc65d68301cf",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLanguage.java",
+      "sha256": "53fcd3698581b5228ea812ce1c556d2a356692deeb441d4f9462d150dd9a892d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLanguageChoice.java",
+      "sha256": "4fdeca45cff5b2305da1dab1d10d98b2a300cd1f716d6ab9c7a5572797d827a3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLanguageKt.java",
+      "sha256": "5757d9b258bc6e17fcb37da262256788341e21dbdaa945f0935d4e989c034dc1",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLanguageSettings.java",
+      "sha256": "905f183f6446c1463466932e28a3f4ff842995de1121a457a8ea1d7f0a81567c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLanguageState.java",
+      "sha256": "b9cdc5dd30c08e1bda757a4893ad9cc79c4fcaca42c841104fe84d92a842f0a8",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLanguageText.java",
+      "sha256": "09d8cc1142429aba21a85848a1db0b067f11b430ca75443e0928f1b7f79a50cc",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLayout.java",
+      "sha256": "8326b64a20140a00764febe2ac2ff820b6341e6471811846b14531cad765ce2e",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLayoutKt$ManagerDisclosure$1$2.java",
+      "sha256": "6a5183281eb1d9b23b39065c31c1b1a503b9a027030e45ab26b79537e4e75674",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLayoutKt.java",
+      "sha256": "cd56f663352854b467c3008305419e2b91f5163e4314fd074789bc73923ee41e",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 166
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerLogQueryKt.java",
+      "sha256": "a784c5605d6690d30418a013949594406abb5338a048d59a7e4be6d8b5ad7232",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerNavigation.java",
+      "sha256": "13db5d385d583326e27be7202181978bca70958f55a90ba72bef9e934652f6ab",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerRoute.java",
+      "sha256": "46f7c59e6f5cd729cb416122077879bb3214eef7e049ba100b4197d1fcef8e2a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerSystemLanguage.java",
+      "sha256": "ca2626f11fbdc7433bc41cd10050b94b1de85b333684c244e7fcbb5099749a48",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerThemeChoice.java",
+      "sha256": "c2a1a5b613174a0712530aec12640ed4dc1495e4615fbf7573b90828f8b9dbab",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerThemeKt.java",
+      "sha256": "fd5d7e312a277fd73b947125fd36ee2a4c614bfb475aaeaa170c8d883aa505fe",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerThemeSettings.java",
+      "sha256": "582d00e900a9640a3cbd6d1f3c0c2d129892c216fad2d2da25287714061b742f",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerThemeState.java",
+      "sha256": "e5b8991eb532e2c8bf53e8599c7a5eebd645ba632cb2cffee44b0cdb352c8ab2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerUiAssets.java",
+      "sha256": "3dfb52a6c7fb05c7202d189f020c0e22df7888464ad933e0b4451d25807dc236",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerUiAssetsKt$ManagerLogo$logo$2$1.java",
+      "sha256": "2f3f951352e736041e4bcbcf51f675f1d093a24a28b7dcf8112fd494a77bb04b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerUiAssetsKt$rememberManagerLicense$text$2$1.java",
+      "sha256": "34b13f291fd52902a397f8217e217713489aafe0b00e0b6787bb1d928f341026",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ManagerUiAssetsKt.java",
+      "sha256": "f033e5df121b761cdf55912cbfcd9b122d723a41221b1c4fbc51352cf1aba6c6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModelMessageShape.java",
+      "sha256": "e7e2fa2b45c8a3c9986839de379a6ed1b46fd81ddf1a34a915c03f3f325981e0",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbedding.java",
+      "sha256": "8f8b2c92435e93653aaf0623fb904ebc8e52283bf256f00b43ccad25f32215c9",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 3
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$2$1.java",
+      "sha256": "29906af24ef9b15d7050254d30472892f956e97e71beb24b957abef4769118a9",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 4
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$4$1.java",
+      "sha256": "18b34399b2011336c1c1224c6ffc8ef350367570fc8cb66e438b37455bc86de3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$5$1$status$1.java",
+      "sha256": "b1adffc8894bae5ba26cb325b3861297244366cc29ee639718f069808649dcbd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$5$1.java",
+      "sha256": "db5a201aab6a4a968189d81f5f70eaebc9aaeb5ca8b2afef7a152fea65c3dea2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$6$1$3$1$2$4.java",
+      "sha256": "b4b8463a20f1681285bc14d63c418a588a543910b35ba579014d7558730e2e08",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$6$1$6$1$6$2$1$1.java",
+      "sha256": "1edabf643229be16a11360aa1fe764d124533c4b5a9d9354c6df55a929a96233",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt$ModuleEmbeddingScreen$6$1$7.java",
+      "sha256": "298a6d0f918154f36a34c04f0fd4405329c9ee0d8c9c008f8a40157c7cd455ed",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleEmbeddingScreenKt.java",
+      "sha256": "4ab595550c07bc99b791c504e00fbd59bff86d892c6fe430b91b5e9549f53722",
+      "method_not_decompiled": 5,
+      "jadx_error_comments": 11,
+      "jadx_warning_comments": 29
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/ModuleStatus.java",
+      "sha256": "d7a34258849f1f544bf869cdc78b1ab61f51eddc6003220bff91454afed8124d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/OnnxModelStore.java",
+      "sha256": "fb9bfae028bb57218c210eb6d67fafcd17df1ef1e85ca915ae0a71ffeccfe06d",
+      "method_not_decompiled": 1,
+      "jadx_error_comments": 1,
+      "jadx_warning_comments": 5
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/OpponentNaming.java",
+      "sha256": "e9db24dfef2fdbac60d726072fdf67f738a8c48a9352623555e859d644cab0af",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/OpponentNamingMode.java",
+      "sha256": "b308412669733e6d599fae61fd0bfef288192f625c8d0efbb36e047e4b819608",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 12
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/OpponentNamingSettings.java",
+      "sha256": "88252df3df296aa30e6281c6db45b28e0cf8278389197ed1a495680910c1049a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/RandomnessSettings.java",
+      "sha256": "c377980bae0b0bb8eaa1d2ef6639d610e1cb3e395b6864762563c7fd28f6c471",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/RangeTrackView.java",
+      "sha256": "fe7e44e6349375fb88d5732070e7b6ca11cedfe59346ea3637a7478ffe03ff46",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/RecommendationPanelOverlay.java",
+      "sha256": "8c7e0f12bf5298ccc4dde0655694d6235709e4f2716b0bbbf50415b2c33178f6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 27
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/RecommendationPanelSettings.java",
+      "sha256": "920fae64c8f5506321f0212524d87138f73607f6efc0dd5e893a7ac9a052e6a7",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/RematchState.java",
+      "sha256": "94deb032fef0169efe11eac7b47cb2148e6876b17015384231669639ee47b0e6",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/SettingsCopyTable.java",
+      "sha256": "5777bf5f1c064e8f3ed60101896019108566c112d7bfaa3b41ffb34824318e87",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/SettingsScreenKt$SettingsScreen$1$1.java",
+      "sha256": "93394617e366aa37c601dad84399f737e3377f14a0c73fddfe3fedff7fb8f900",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 2
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/SettingsScreenKt.java",
+      "sha256": "d098d66b09b7ce7bece662bf5320d736d56bb780333018407cfdda949b8570d2",
+      "method_not_decompiled": 2,
+      "jadx_error_comments": 2,
+      "jadx_warning_comments": 1
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TileBadgeOverlay.java",
+      "sha256": "799bab83a2b0263db15f4a9fc47355e5d9e05496764198bdc02d363df29f6ae1",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 11
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TimedExitTicket.java",
+      "sha256": "fd8d27bd024b1a20abef37b733443a703231806243b95806340a380b2677dbc0",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TimedLockClock.java",
+      "sha256": "e53bc36cc01d83073c9aa105e298d4ba1a2e5b2762ff8ce9735b87371bcc48bd",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TimedLockSettings$clock$1.java",
+      "sha256": "ba3453085f920192d34006bfbae25c4ac133e14bf8432510d6ceecebb92fd395",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TimedLockSettings$exitTicket$1.java",
+      "sha256": "fd1ac1c1a8df68b55b949c7973544418bc7a0e08926839f4d2e96842feadcac3",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TimedLockSettings.java",
+      "sha256": "6e5db4ef2243d6f610e09174b92d55428dd9595579d25be93411c24509b3360c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TimedLockSnapshot.java",
+      "sha256": "159754fb88b4d8a671deaccbb2493ce6528eae921fd29c6c2786b24ee2f42c3d",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/TraditionalChinese.java",
+      "sha256": "ded759bdfc9b4bd449bd8fd8934261b17e8c1e4201e8bfbdc672098f02d44823",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/UiLanguage.java",
+      "sha256": "3d4ecfe24686772184fd1db5a384b5b964d693c1cb9aaa3d5e76c068e16c45f2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/UnattendedRecovery.java",
+      "sha256": "4269f6022c8fbe819104f5c7f244a40e992ed20485dec1ea09173c7b7a8c8af2",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/UnlockCatalogStore.java",
+      "sha256": "8c644ab77863f06c2d4316e507c98e4abde4cdc36b65f24134a05d9a8482c881",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/UnlockCatalogStoreKt.java",
+      "sha256": "49841a30513cd4321675f691ff071f580749c2af1b3777e6fda39a7739e1d1ae",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/UpdatesFileProvider.java",
+      "sha256": "0b159b0691c7144c421cff61818ba1b6301bb38f8a2e5c0f9dcb1a6fcd05240a",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/manager/UpdateState.java",
+      "sha256": "7ed612bc6d53253b6b97a718eabf63ad1cf4cfaf3d1ba6df6b00e71681a9880c",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/ProbeModule.java",
+      "sha256": "0e4042d6ec83758ba3ef899a201075f0d7d230fa88f4efbf8faa9c786c42f8e1",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/R.java",
+      "sha256": "ec3bda95bd6e0ab35b379d38f6a3e23b8c11f3202067df8907d386390f3af81b",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    },
+    {
+      "path": "reference/java/com/yefeng/majmax/hookprobe/TimedGameExit.java",
+      "sha256": "9e0abf9cfef71357f26bd4dfdf85b3706f6f39c6cfd3e6c6aa6b86bfe8e25740",
+      "method_not_decompiled": 0,
+      "jadx_error_comments": 0,
+      "jadx_warning_comments": 0
+    }
+  ]
+}

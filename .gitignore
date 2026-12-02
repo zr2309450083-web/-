@@ -1,0 +1,22 @@
+# Local tools and machine configuration
+.tools/
+.local-tools.json
+.gradle/
+/build/
+/core/build/
+/rebuild/apktool/build/
+/rebuild/apktool/dist/
+__pycache__/
+*.py[cod]
+*.apk
+*.apks
+*.aab
+*.jks
+*.keystore
+*.p12
+# This specific bundled upstream public test key is part of the original payload.
+!rebuild/apktool/assets/lspatch-signing.p12
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

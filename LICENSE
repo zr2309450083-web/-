@@ -1,0 +1,29 @@
+Component license inventory
+===========================
+
+This repository contains recovered artifacts from MajsoulMax Hook 0.9.8,
+analysis reference output, and newly written maintenance/migration code.
+There is no single license grant that replaces the component notices.
+
+1. The APK's assets/licenses/Mortal-NOTICE.txt states:
+   "The application repository retains its GPL-3.0 license".
+   The original repository license file and complete corresponding source
+   for version 0.9.8 were not available. Whether the original grant permits
+   later GPL versions has not been independently established.
+2. Mortal-derived code is described by that same notice as AGPL-3.0-only;
+   the selected native sanma subset is described as AGPL-3.0-or-later.
+3. Akagi components retain their Apache-2.0 notices. LSPatch uses GPL-3.0
+   plus the third-party notices included in the APK. See original text in
+   rebuild/apktool/assets/licenses/.
+4. Newly written Python maintenance scripts may be used under GPL-3.0-only.
+   Reconstructed core code is marked with its recovery provenance and the
+   original application's stated GPL-3.0 license; it is not asserted to be
+   the author's original source file.
+5. Bundled AndroidX, Kotlin, ONNX Runtime and other dependency code/binaries
+   keep their own upstream terms. Decompilation does not change ownership.
+
+The GPL-3.0 reference text is in LICENSES/GPL-3.0.txt. Original third-party
+license and notice texts are retained without changes. THIRD_PARTY_NOTICES.md
+lists scope and uncertainty. A successful binary rebuild does not supply the
+missing Rust/C++ or original Kotlin sources. This recovery is not certified
+as a complete corresponding-source distribution of the APK.

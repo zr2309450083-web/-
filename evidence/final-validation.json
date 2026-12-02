@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-02",
+  "python_tests_passed": 22,
+  "core_behavior_checks_passed": 464187,
+  "checks": [
+    {
+      "log": "evidence/python-tests.log",
+      "exit_code": 0
+    },
+    {
+      "log": "evidence/core-tests.log",
+      "exit_code": 0
+    },
+    {
+      "log": "evidence/source-verification.log",
+      "exit_code": 0
+    },
+    {
+      "log": "evidence/gradle-build.log",
+      "exit_code": 0
+    }
+  ],
+  "core_artifacts": [
+    {
+      "path": "core/build/libs/majsoulmax-core-0.9.8-recovery.1-sources.jar",
+      "size": 6589,
+      "sha256": "8fd1b7bb180d6f55f1c0316d656d4da9082596572c6e71c36087d79e9d7c5710"
+    },
+    {
+      "path": "core/build/libs/majsoulmax-core-0.9.8-recovery.1.jar",
+      "size": 23388,
+      "sha256": "3da4bf515aa2bed7eb5791469bdc51de989768c4f922c292cf402fe3aa7bff16"
+    }
+  ],
+  "android_runtime_tested": false,
+  "remote_github_ci_executed": false,
+  "wrapper_distribution_source": "Official Gradle 8.11.1 binary ZIP, predownloaded and checked against official SHA-256, then installed by Wrapper from local cache."
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "version": 6,
+  "versionName": "2026.11.18",
+  "updatedAt": "2026-11-18",
+  "minModuleVersionCode": 25,
+  "dataFile": "unlock-data.json",
+  "size": 34728,
+  "sha256": "bb91e9d1d2583b2da8ec1db486c1cd8a7bf7e1da7d12ce2727f0c439841147cc"
+}

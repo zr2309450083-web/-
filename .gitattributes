@@ -1,0 +1,18 @@
+* text=auto
+*.smali text eol=lf
+*.java text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.kts text eol=lf
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+# Preserve byte identity of extracted payloads, including text-like config assets.
+rebuild/apktool/assets/** -text
+rebuild/apktool/lib/** -text
+rebuild/apktool/unknown/** -text
+rebuild/apktool/original/** -text
+*.jar binary
+*.so binary
+*.png binary
+*.webp binary

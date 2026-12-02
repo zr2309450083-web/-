@@ -1,0 +1,19 @@
+Mortal: https://github.com/Equim-chan/Mortal
+Mortal-derived observation/network code: AGPL-3.0-only.
+Selected integration contributions: linyuanjianying/lsp-majsoul-unlock
+(v0.9.3 and selected subsequent fixes), adapted by YeFeng233.
+Existing Akagi components retain their Apache-2.0 notices.
+The application repository retains its GPL-3.0 license and includes these
+additional third-party notices and the full Mortal license text.
+
+Experimental support includes 4-player Mortal v4 (1012/46) and sanma v4
+(775/44). Sanma validation also references Mateces/mortal-sanma:
+https://github.com/Mateces/mortal-sanma
+Native sanma SP/shanten/scoring subset: AGPL-3.0-or-later, selected from
+Mateces/mortal-sanma commit bf69bc320d6072bbeae2abfdc57bf876a5bab2e3.
+Source, attribution and original file hashes are in external/mortal-sp.
+Validated custom models require explicit user opt-in for unattended execution.
+Sanma features match the pinned 775-channel reference on the documented fixed
+validation sets; this does not establish match win rate or universal parity.
+Four-player feature tables still contain approximations. No Mortal weights are
+bundled. Neither upstream project endorses this application.

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.yefeng.majmax.hookprobe" platformBuildVersionCode="35" platformBuildVersionName="15">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+            <data android:mimeType="application/zip"/>
+        </intent>
+        <package android:name="com.soulgamechst.majsoul"/>
+        <package android:name="com.YoStarEN.MahjongSoul"/>
+        <package android:name="com.YoStarJP.MajSoul"/>
+    </queries>
+    <permission android:name="com.yefeng.majmax.hookprobe.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.yefeng.majmax.hookprobe.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:description="@string/module_description" android:extractNativeLibs="false" android:forceQueryable="true" android:icon="@mipmap/ic_launcher" android:label="@string/module_name" android:roundIcon="@mipmap/ic_launcher" android:supportsRtl="true" android:theme="@style/Theme.MajsoulHook">
+        <activity android:configChanges="uiMode" android:exported="true" android:name="com.yefeng.majmax.hookprobe.manager.MainActivity" android:screenOrientation="unspecified">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:excludeFromRecents="true" android:exported="true" android:name="com.yefeng.majmax.hookprobe.GameTopControl$AssistLaunchActivity" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <provider android:authorities="com.yefeng.majmax.hookprobe.ai" android:exported="true" android:grantUriPermissions="true" android:name="com.yefeng.majmax.hookprobe.manager.AiEndpointProvider"/>
+        <provider android:authorities="com.yefeng.majmax.hookprobe.updates" android:exported="false" android:grantUriPermissions="true" android:name="com.yefeng.majmax.hookprobe.manager.UpdatesFileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths"/>
+        </provider>
+        <provider android:authorities="com.yefeng.majmax.hookprobe.diagnostics" android:exported="false" android:grantUriPermissions="true" android:name="com.yefeng.majmax.hookprobe.manager.DiagnosticsFileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/diagnostics_paths"/>
+        </provider>
+        <receiver android:exported="false" android:name="com.yefeng.majmax.hookprobe.manager.EmbeddingInstallReceiver"/>
+        <receiver android:exported="false" android:name="com.yefeng.majmax.hookprobe.manager.DiagnosticsReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <activity android:excludeFromRecents="true" android:exported="true" android:name="com.yefeng.majmax.hookprobe.manager.HostWakeActivity" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:exported="true" android:name="com.yefeng.majmax.hookprobe.manager.HostBindingService"/>
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.yefeng.majmax.hookprobe.manager.AiOverlayService">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started local mahjong analysis with in-game controls"/>
+        </service>
+        <provider android:authorities="com.yefeng.majmax.hookprobe.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <provider android:authorities="com.yefeng.majmax.hookprobe.onnxruntime_telemetry_initializer" android:exported="false" android:initOrder="100" android:name="ai.onnxruntime.TelemetryInitializer"/>
+    </application>
+</manifest>

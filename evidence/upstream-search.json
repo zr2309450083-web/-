@@ -1,0 +1,142 @@
+{
+  "checked_at": "2026-12-02",
+  "scope": "只读公开网络检查；未下载或执行代码，未修改源码/APK文件。",
+  "target": {
+    "repository": "https://github.com/YeFeng233/lsp-majsoul-unlock",
+    "apk_version_from_task": "0.9.8",
+    "apk_claims_from_task": [
+      "APK DEX 字符串指向 YeFeng233/lsp-majsoul-unlock。",
+      "Mortal-NOTICE 称基于 linyuanjianying/lsp-majsoul-unlock v0.9.3，并适配 YeFeng233 选取的后续修复。"
+    ],
+    "apk_claims_independently_verified_here": false
+  },
+  "result": {
+    "source_obtained": false,
+    "recoverable_source_url": null,
+    "exact_0_9_8_source_obtained": false,
+    "exact_0_9_8_public_tag_confirmed": false,
+    "conclusion": "本轮公开来源检查未取得可维护的原始源码。GitHub 页面、raw、codeload 对所查原仓库及记录在案的 fork 均返回 404；可访问的第三方缓存只有仓库元数据、标签和 release 元信息，不含源码树。不能将较早版本、APK 反编译结果或相似项目冒充 v0.9.8 源码。GitHub 404 本身不能区分仓库删除、设为私有或其他不可见情形。"
+  },
+  "archival_metadata": [
+    {
+      "url": "https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/YeFeng233%2Flsp-majsoul-unlock",
+      "status": "HTTP 200",
+      "observed": {
+        "full_name": "YeFeng233/lsp-majsoul-unlock",
+        "description": "MajsoulMax Android LSPosed / Xposed hook module",
+        "default_branch": "main",
+        "language": "Kotlin",
+        "created_at": "2026-09-22T08:35:34.000Z",
+        "pushed_at": "2026-09-22T09:50:29.000Z",
+        "size": 6366,
+        "tags_count": 6,
+        "forks_count": 0,
+        "last_synced_at": "2026-09-22T11:53:45.829Z",
+        "cached_download_url": "https://codeload.github.com/YeFeng233/lsp-majsoul-unlock/tar.gz/refs/heads/main"
+      },
+      "limitation": "第三方 GitHub 元数据缓存，不含源码文件；其 codeload URL 本轮返回 404。"
+    },
+    {
+      "url": "https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/YeFeng233%2Flsp-majsoul-unlock/tags",
+      "status": "HTTP 200",
+      "observed": [
+        {"name":"v0.7.1","sha":"c87770b3adc783a536e092bf7c6d33f9a44d2252"},
+        {"name":"v0.7.0","sha":"13159abc2e9a8461a0478604a919d4fb168ee77d"},
+        {"name":"v0.6.0","sha":"09203b11c1d578dcd7bb247e108f913abecadfae"},
+        {"name":"v0.5.2","sha":"b8993406d449b0a25070292ad222da88d82e373f"},
+        {"name":"v0.5.1","sha":"2b743edd26af9f15935c9180b7132794bda043d5"},
+        {"name":"v0.4.4","sha":"f9e303ec3bb795681308ecf863c08557ce21c462"}
+      ],
+      "limitation": "缓存列出的 6 个标签最高为 v0.7.1；这不是完整 Git ref 清单，亦不提供源码内容。"
+    },
+    {
+      "url": "https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/YeFeng233%2Flsp-majsoul-unlock/releases",
+      "status": "HTTP 200",
+      "observed": {
+        "cached_releases": ["v0.7.1","v0.7.0","v0.6.0","v0.5.2","v0.5.1","v0.4.4"],
+        "v0.7.1_assets": ["hook-update.json","MajsoulMax-Hook-0.7.1-arm64-v8a.apk","MajsoulMax-Hook-0.7.1-universal.apk"]
+      },
+      "limitation": "缓存 release 资产为更新元数据及 APK，不是源码归档；不能替代 v0.9.8。"
+    },
+    {
+      "url": "https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/linyuanjianying%2Flsp-majsoul-unlock",
+      "status": "HTTP 200",
+      "observed": {
+        "full_name": "linyuanjianying/lsp-majsoul-unlock",
+        "fork": true,
+        "source_name": "YeFeng233/lsp-majsoul-unlock",
+        "license": "gpl-3.0",
+        "default_branch": "main",
+        "language": "Kotlin",
+        "created_at": "2026-10-09T09:15:09.000Z",
+        "pushed_at": "2026-11-06T19:43:04.000Z",
+        "size": 7250,
+        "tags_count": 16,
+        "last_synced_at": "2026-11-07T01:53:00.660Z",
+        "cached_download_url": "https://codeload.github.com/linyuanjianying/lsp-majsoul-unlock/tar.gz/refs/heads/main"
+      },
+      "limitation": "缓存佐证该 fork 曾存在且标为 GPL-3.0；GitHub 页面、raw、codeload 本轮均不可取。"
+    },
+    {
+      "url": "https://repos.ecosyste.ms/api/v1/hosts/GitHub/repositories/linyuanjianying%2Flsp-majsoul-unlock/tags",
+      "status": "HTTP 200",
+      "observed": {
+        "cached_tags": ["v0.14.2","v0.14.1","v0.14.0","v0.13.0","v0.12.0","v0.11.0","v0.10.0","v0.9.0","v0.7.3","v0.7.2","v0.7.1","v0.7.0","v0.6.0","v0.5.2","v0.5.1","v0.4.4"],
+        "v0.9.3_in_returned_list": false
+      },
+      "limitation": "这是缓存列出的 16 个标签，不等于完整 refs 或 Git 历史；未列出 v0.9.3 不能证明该版本从未存在，标签元数据不含源码。"
+    }
+  ],
+  "direct_access_checks": [
+    {"url":"https://github.com/YeFeng233/lsp-majsoul-unlock","status":"HTTP 404"},
+    {"url":"https://github.com/YeFeng233/lsp-majsoul-unlock/tree/main","status":"HTTP 404"},
+    {"url":"https://github.com/YeFeng233/lsp-majsoul-unlock/tags","status":"HTTP 404"},
+    {"url":"https://github.com/YeFeng233/lsp-majsoul-unlock/releases/tag/v0.9.8","status":"HTTP 404"},
+    {"url":"https://api.github.com/repos/YeFeng233/lsp-majsoul-unlock","status":"HTTP 403；返回 rate limit exceeded，不能据此判断仓库状态"},
+    {"url":"https://raw.githubusercontent.com/YeFeng233/lsp-majsoul-unlock/main/README.md","status":"HTTP 404"},
+    {"url":"https://raw.githubusercontent.com/YeFeng233/lsp-majsoul-unlock/master/README.md","status":"HTTP 404"},
+    {"url":"https://raw.githubusercontent.com/YeFeng233/lsp-majsoul-unlock/v0.9.8/README.md","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/YeFeng233/lsp-majsoul-unlock/zip/refs/heads/main","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/YeFeng233/lsp-majsoul-unlock/zip/refs/heads/master","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/YeFeng233/lsp-majsoul-unlock/zip/refs/tags/v0.9.3","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/YeFeng233/lsp-majsoul-unlock/tar.gz/refs/heads/main","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/YeFeng233/lsp-majsoul-unlock/tar.gz/v0.7.1","status":"HTTP 404"},
+    {"url":"https://github.com/linyuanjianying/lsp-majsoul-unlock","status":"HTTP 404"},
+    {"url":"https://github.com/linyuanjianying/lsp-majsoul-unlock/tree/main","status":"HTTP 404"},
+    {"url":"https://github.com/linyuanjianying/lsp-majsoul-unlock/releases/tag/v0.14.2","status":"HTTP 404"},
+    {"url":"https://github.com/linyuanjianying/lsp-majsoul-unlock/archive/refs/heads/main.zip","status":"HTTP 404"},
+    {"url":"https://raw.githubusercontent.com/linyuanjianying/lsp-majsoul-unlock/main/README.md","status":"HTTP 404"},
+    {"url":"https://raw.githubusercontent.com/linyuanjianying/lsp-majsoul-unlock/v0.14.2/README.md","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/linyuanjianying/lsp-majsoul-unlock/tar.gz/refs/heads/main","status":"HTTP 404"},
+    {"url":"https://codeload.github.com/linyuanjianying/lsp-majsoul-unlock/tar.gz/v0.14.2","status":"HTTP 404"},
+    {"url":"https://gitcode.com/gh_mirrors/ls/lsp-majsoul-unlock","status":"HTTP 404"},
+    {"url":"https://gitcode.com/gh_mirrors/ls/lsp-majsoul-unlock.git","status":"HTTP 404"},
+    {"url":"https://gitcode.com/gh_mirrors/li/lsp-majsoul-unlock","status":"HTTP 404"},
+    {"url":"https://gitee.com/mirrors/lsp-majsoul-unlock","status":"HTTP 405；Method Not Allowed，不足以确认项目存在或源码可取"},
+    {"url":"https://web.archive.org/cdx/search/cdx?url=github.com/YeFeng233/lsp-majsoul-unlock&output=json&filter=statuscode:200&filter=original:github.com/YeFeng233/lsp-majsoul-unlock","status":"HTTP 200；响应为空数组 []，未发现该 URL 的 200 页面快照"},
+    {"url":"https://grep.app/api/search?q=lsp-majsoul-unlock","status":"HTTP 429；Vercel Security Checkpoint"},
+    {"url":"https://sourcegraph.com/search?q=context%3Aglobal%20lsp-majsoul-unlock&patternType=keyword","status":"HTTP 200；返回搜索页框架，未确认可用源码结果"}
+  ],
+  "searches": {
+    "provider": "web_search",
+    "queries": [
+      "site:github.com/YeFeng233/lsp-majsoul-unlock",
+      "lsp-majsoul-unlock GitHub",
+      "Mortal-NOTICE lsp-majsoul-unlock",
+      "MajsoulMax-Hook GitHub Android LSPosed",
+      "lsp-majsoul-unlock GitCode",
+      "lsp-majsoul-unlock Gitee",
+      "lsp-majsoul-unlock archive",
+      "lsp-majsoul-unlock fork github mirror",
+      "MajsoulMax-Hook APK source",
+      "lsp-majsoul-unlock linyuanjianying source code"
+    ],
+    "result": "未检索到可核验的源码镜像；命中的是其他雀魂相关项目/文章，不作为本项目替代源码。"
+  },
+  "handling_constraints": [
+    "未登录、未使用凭据、未探测或绕过私有仓库访问限制。",
+    "未下载或运行仓库代码。",
+    "不将 v0.7.1、缓存列出的 v0.9.0/v0.14.2 或其他雀魂项目称为 APK v0.9.8 的对应源码。",
+    "本记录不证明 0.9.8 对应的源码从未公开；只描述本次公开检查的结果。"
+  ]
+}

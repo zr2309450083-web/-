@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "strict_baseline": true,
+  "checked_binary_or_asset_files": 32,
+  "application_smali_classes": 977,
+  "java_reference_files": 205,
+  "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "android.permission.INTERNET",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "com.yefeng.majmax.hookprobe.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "catalog_sha256": "bb91e9d1d2583b2da8ec1db486c1cd8a7bf7e1da7d12ce2727f0c439841147cc"
+}
