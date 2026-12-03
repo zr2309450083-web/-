@@ -1,4 +1,4 @@
-"""Verify original APK mappings, compiled XML and typed value evidence, read-only.
+"""Verify original APK resource mappings, explicit values and Manifest, read-only.
 
 Python 3.11+ and Pillow are required. No APK member is extracted, executed, or
 modified. The default CLI prints JSON; only an explicit --output writes a report.
@@ -21,6 +21,9 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
+
+from compare_values import FILE_RESOURCE_TYPES, compare_values
+from verify_manifest import compare_manifest_xml
 
 EXPECTED_APK_SHA256 = '749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f'
 ROOT = Path(__file__).resolve().parents[1]
@@ -315,7 +318,7 @@ def parse_resource_table(data: bytes) -> dict:
                 entry_values.append({**base_value, 'kind': 'simple', 'entry_bytes_sha256': sha256(data[at:value_at + 8]),
                                      'value': typed_value_semantics(value, strings)})
                 if value['type'] == 3:
-                    if strings[value['data']].startswith('res/'):
+                    if identity['type'] in FILE_RESOURCE_TYPES and strings[value['data']].startswith('res/'):
                         safe_member(strings[value['data']])
                         files.append({**identity, 'apk_member': strings[value['data']], 'density': density,
                                       'sdk': sdk, 'config_hex': config.hex()})
@@ -350,6 +353,63 @@ FRAMEWORK_RESOURCES = {
     '0x0102002e': ('id', 'mask'),
     '0x0106000b': ('color', 'white'),
     '0x010e0001': ('integer', 'config_mediumAnimTime'),
+    '0x01030010': ('style', 'Theme.Translucent.NoTitleBar'),
+    '0x0103012e': ('style', 'Theme.DeviceDefault.Dialog'),
+    '0x010301fe': ('style', 'TextAppearance.Material.Notification'),
+    '0x01030200': ('style', 'TextAppearance.Material.Notification.Info'),
+    '0x01030202': ('style', 'TextAppearance.Material.Notification.Time'),
+    '0x01030203': ('style', 'TextAppearance.Material.Notification.Title'),
+    '0x0103022e': ('style', 'Theme.Material.NoActionBar'),
+    '0x01030241': ('style', 'Theme.Material.Light.NoActionBar'),
+    '0x0106000d': ('color', 'transparent'),
+    '0x01010207': ('attr', 'textAppearanceButton'),
+    '0x01010451': ('attr', 'statusBarColor'),
+    '0x01010452': ('attr', 'navigationBarColor'),
+    '0x010104ab': ('attr', 'windowClipToOutline'),
+    '0x01010586': ('attr', 'windowLayoutInDisplayCutoutMode'),
+    '0x0101058c': ('attr', 'forceDarkAllowed'),
+    '0x010103ac': ('attr', 'fontFamily'),
+    '0x01010009': ('attr', 'protectionLevel'),
+    '0x0101001e': ('attr', 'screenOrientation'),
+    '0x0101001f': ('attr', 'configChanges'),
+    '0x01010000': ('attr', 'theme'),
+    '0x01010001': ('attr', 'label'),
+    '0x01010002': ('attr', 'icon'),
+    '0x01010003': ('attr', 'name'),
+    '0x01010006': ('attr', 'permission'),
+    '0x01010010': ('attr', 'exported'),
+    '0x01010017': ('attr', 'excludeFromRecents'),
+    '0x01010018': ('attr', 'authorities'),
+    '0x0101001a': ('attr', 'initOrder'),
+    '0x0101001b': ('attr', 'grantUriPermissions'),
+    '0x01010020': ('attr', 'description'),
+    '0x01010024': ('attr', 'value'),
+    '0x01010025': ('attr', 'resource'),
+    '0x01010026': ('attr', 'mimeType'),
+    '0x01010054': ('attr', 'windowBackground'),
+    '0x01010056': ('attr', 'windowNoTitle'),
+    '0x01010057': ('attr', 'windowIsFloating'),
+    '0x01010095': ('attr', 'textSize'),
+    '0x01010098': ('attr', 'textColor'),
+    '0x0101020c': ('attr', 'minSdkVersion'),
+    '0x0101021b': ('attr', 'versionCode'),
+    '0x0101021c': ('attr', 'versionName'),
+    '0x0101022d': ('attr', 'noHistory'),
+    '0x01010270': ('attr', 'targetSdkVersion'),
+    '0x01010280': ('attr', 'allowBackup'),
+    '0x01010308': ('attr', 'dialogTheme'),
+    '0x01010572': ('attr', 'compileSdkVersion'),
+    '0x01010573': ('attr', 'compileSdkVersionCodename'),
+    '0x0101057a': ('attr', 'appComponentFactory'),
+    '0x01010599': ('attr', 'foregroundServiceType'),
+    '0x01010608': ('attr', 'forceQueryable'),
+    '0x01010505': ('attr', 'directBootAware'),
+    '0x010104ea': ('attr', 'extractNativeLibs'),
+    '0x0101052c': ('attr', 'roundIcon'),
+    '0x010103af': ('attr', 'supportsRtl'),
+    '0x01010490': ('attr', 'windowElevation'),
+    '0x0101062c': ('attr', 'windowSplashScreenBackground'),
+    '0x0101062d': ('attr', 'windowSplashScreenAnimatedIcon'),
 }
 FRAMEWORK_XML_ATTRIBUTE_IDS = {
     'alpha': '0x0101031f',
@@ -405,8 +465,17 @@ FRAMEWORK_XML_ATTRIBUTE_IDS = {
     'visibility': '0x010100dc',
     'width': '0x01010159',
 }
+# All finite attribute identities were independently checked against the pinned
+# public symbol source, including the Manifest and values/style vocabulary.
+for _resource_id, (_resource_type, _resource_name) in FRAMEWORK_RESOURCES.items():
+    if _resource_type == 'attr':
+        require(FRAMEWORK_XML_ATTRIBUTE_IDS.get(_resource_name, _resource_id) == _resource_id,
+                'Conflicting finite framework attribute identity')
+        FRAMEWORK_XML_ATTRIBUTE_IDS[_resource_name] = _resource_id
 FRAMEWORK_RESOURCES.update({resource_id: ('attr', name)
                             for name, resource_id in FRAMEWORK_XML_ATTRIBUTE_IDS.items()})
+require(len(set(FRAMEWORK_RESOURCES.values())) == len(FRAMEWORK_RESOURCES),
+        'Conflicting finite framework resource symbols')
 FRAMEWORK_RESOURCE_IDS = {value: key for key, value in FRAMEWORK_RESOURCES.items()}
 FRAMEWORK_SYMBOL_SOURCE = {
     'status': 'finite_symbols_independently_checked',
@@ -430,7 +499,43 @@ FRAMEWORK_SYMBOL_SOURCE = {
         'sha256_of_raw_xml_bytes': 'c6e22e4bb074bede920e53a5032ada7f8e6d0ad02e8a6c767c796f565e0364a1',
         'verification': 'Fetched pinned raw GitHub mirror via HTTP in memory; SHA-256 computed over exact response bytes; parsed XML public elements. Google source endpoint for same pinned revision also returned HTTP 200 (base64 representation).',
     },
-    'attribute_selection': '52 android attribute names occurring in the 28 decoded res XML files; IDs independently read from pinned AOSP public symbols, then checked against original binary resource-map words by the strict verifier.',
+    'attribute_selection': 'Finite attributes used by compiled res XML, Manifest and values/style bags. Every selected ID/type/name was independently matched against pinned AOSP public-final.xml; compiled XML and Manifest then check those identities against original resource-map words.',
+    'independently_checked_resource_count': len(FRAMEWORK_RESOURCES),
+    'independently_checked_attribute_count': len(FRAMEWORK_XML_ATTRIBUTE_IDS),
+    'hidden_symbols_added': False,
+    'attribute_definitions_sources': [
+        {'revision': 'android-15.0.0_r1', 'path': 'core/res/res/values/attrs.xml',
+         'url': 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/core/res/res/values/attrs.xml',
+         'retrieved_bytes': 592975, 'sha256_of_raw_bytes': 'b65fdd09f96bbadcd391509d380677036f8272d35c85f1921bf6a1cc758ffe35'},
+        {'revision': 'android-15.0.0_r1', 'path': 'core/res/res/values/attrs_manifest.xml',
+         'url': 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/core/res/res/values/attrs_manifest.xml',
+         'retrieved_bytes': 233314, 'sha256_of_raw_bytes': '3c01d7fe10effde394ab3e8ebae25f66813fc9f0b86f552e8bf3f39caa90c163',
+         'checked': ['screenOrientation enums (-1 through 14)', 'protectionLevel.signature=2',
+                     'configChanges.uiMode=0x200', 'foregroundServiceType.specialUse=0x40000000']}],
+    'attribute_format_source': {'revision': 'android-15.0.0_r1',
+     'path': 'libs/androidfw/include/androidfw/ResourceTypes.h',
+     'url': 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/libs/androidfw/include/androidfw/ResourceTypes.h',
+     'retrieved_bytes': 86255,
+     'sha256_of_raw_bytes': '56b88bc4a34a9cf41323736a7a3ae935e46002515dc6a3f9109b2e408957c56f',
+     'mask_bits': {'reference': '0x00000001',
+                   'string': '0x00000002',
+                   'integer': '0x00000004',
+                   'boolean': '0x00000008',
+                   'color': '0x00000010',
+                   'float': '0x00000020',
+                   'dimension': '0x00000040',
+                   'fraction': '0x00000080',
+                   'enum': '0x00010000',
+                   'flags': '0x00020000'},
+     'checked_definition': 'ResTable_map TYPE_* constants and ATTR_TYPE pseudo-key',
+     'verification': 'Pinned source fetched in memory and independently checked; float=1<<5, '
+                     'dimension=1<<6. No decoded product XML used as authority.'},
+    'attribute_format_names_source': {
+        'revision': 'android-15.0.0_r1', 'path': 'tools/aapt2/ResourceParser.cpp',
+        'url': 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/tools/aapt2/ResourceParser.cpp',
+        'retrieved_bytes': 70915,
+        'sha256_of_raw_bytes': '578dee0a33c07ae058a42c5dced2e585ba730dae6c34319644220017621ac961',
+        'checked': 'ParseFormatType/ParseFormatTypeNoEnumsOrFlags: float, dimension and flags (plural); XML child is flag (singular).'},
     'framework_values_loaded': False,
 }
 
@@ -445,13 +550,23 @@ ENUM_ATTRIBUTES = {
     'scaleType': {'matrix': 0, 'fitXY': 1, 'fitStart': 2, 'fitCenter': 3, 'fitEnd': 4,
                   'center': 5, 'centerCrop': 6, 'centerInside': 7},
     'ellipsize': {'none': 0, 'start': 1, 'middle': 2, 'end': 3, 'marquee': 4},
+    'screenOrientation': {'unspecified': -1, 'landscape': 0, 'portrait': 1, 'user': 2,
+                          'behind': 3, 'sensor': 4, 'nosensor': 5, 'sensorLandscape': 6,
+                          'sensorPortrait': 7, 'reverseLandscape': 8, 'reversePortrait': 9,
+                          'fullSensor': 10, 'userLandscape': 11, 'userPortrait': 12,
+                          'fullUser': 13, 'locked': 14},
 }
 GRAVITY_FLAGS = {'top': 0x30, 'bottom': 0x50, 'left': 3, 'right': 5,
                  'center_vertical': 0x10, 'fill_vertical': 0x70,
                  'center_horizontal': 1, 'fill_horizontal': 7, 'center': 0x11,
                  'fill': 0x77, 'clip_vertical': 0x80, 'clip_horizontal': 8,
                  'start': 0x00800003, 'end': 0x00800005}
-FLAG_ATTRIBUTES = {'gravity': GRAVITY_FLAGS, 'layout_gravity': GRAVITY_FLAGS}
+# Only the observed Manifest flag names are supported; unknown names remain
+# unresolved. Values come from pinned attrs_manifest.xml, never target text.
+FLAG_ATTRIBUTES = {'gravity': GRAVITY_FLAGS, 'layout_gravity': GRAVITY_FLAGS,
+                   'protectionLevel': {'signature': 0x2},
+                   'configChanges': {'uiMode': 0x200},
+                   'foregroundServiceType': {'specialUse': 0x40000000}}
 
 
 def _enum_value(attr_name: str, value: str, attr_namespace: str | None = ANDROID_NS) -> dict | None:
@@ -1064,6 +1179,13 @@ def resource_table_value_evidence(table: dict) -> dict:
         'boundary': 'Raw typed words, exact string text, signed/complex numbers, bag parents and ordered maps are parsed. No comparison with decoded values*/XML, style inheritance evaluation, Android framework value dereference, compiled chunk roundtrip or runtime rendering is claimed.'}
 
 
+def decoded_values_paths(decoded_root: Path) -> dict[str, Path]:
+    """Inventory all actual values XML, independently of table resource names."""
+    root = extended(decoded_root)
+    return {path.relative_to(root).as_posix(): path
+            for path in sorted((root / 'res').glob('values*/*.xml')) if path.is_file()}
+
+
 def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                      expected_sha256: str = EXPECTED_APK_SHA256) -> dict:
     require(expected_sha256.lower() == EXPECTED_APK_SHA256, 'This verifier is pinned to the designated original APK')
@@ -1077,6 +1199,13 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
     require(len(inventory_entries) == len(inventory['entries']), 'Duplicate paths in binary inventory')
     public_path = decoded_root / 'res/values/public.xml'
     public_before = file_sha256(public_path)
+    values_paths = decoded_values_paths(decoded_root)
+    require('res/values/public.xml' in values_paths, 'Missing values/public.xml in decoded inputs')
+    decoded_paths = {**values_paths, 'AndroidManifest.xml': decoded_root / 'AndroidManifest.xml',
+                     'apktool.yml': decoded_root / 'apktool.yml'}
+    decoded_inputs = {name: extended(path).read_bytes() for name, path in sorted(decoded_paths.items())}
+    input_hashes = {name: sha256(data) for name, data in decoded_inputs.items()}
+    require(input_hashes['res/values/public.xml'] == public_before, 'public.xml changed while reading')
     members, mappings, xml_checks = [], [], []
     with zipfile.ZipFile(extended(apk), 'r') as archive:
         infos = archive.infolist()
@@ -1088,7 +1217,7 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
         expected_names = {n for n in inventory_entries if n.startswith('res/') or n == 'resources.arsc'}
         require(selected == expected_names, 'Resource ZIP members differ from binary inventory')
         contents = {}
-        for name in sorted(selected):
+        for name in sorted(selected | {'AndroidManifest.xml'}):
             info = archive.getinfo(name)
             require(info.file_size <= MAX_MEMBER_BYTES, 'Resource member exceeds memory bound')
             data = archive.read(info)
@@ -1096,12 +1225,22 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
             baseline = inventory_entries[name]
             matches = len(data) == baseline['size'] and sha256(data) == baseline['sha256']
             require(matches, f'Resource member differs from binary inventory: {name}')
-            members.append({'apk_member': name, 'size': len(data), 'sha256': sha256(data),
+            member_check = {'apk_member': name, 'size': len(data), 'sha256': sha256(data),
                             'inventory_size': baseline['size'], 'inventory_sha256': baseline['sha256'],
-                            'matches_inventory': matches})
+                            'matches_inventory': matches}
+            if name == 'AndroidManifest.xml':
+                manifest_member_check = member_check
+            else:
+                members.append(member_check)
         table = parse_resource_table(contents['resources.arsc'])
         resource_ids = {r['id']: r for r in table['resource_identities']}
-        public_checks = check_public_identities(table['resource_identities'], extended(public_path).read_bytes())
+        public_checks = check_public_identities(table['resource_identities'], decoded_inputs['res/values/public.xml'])
+        verifier = sys.modules[__name__]
+        values_comparison = compare_values(table, {name: decoded_inputs[name] for name in values_paths}, verifier)
+        manifest_comparison = compare_manifest_xml(contents['AndroidManifest.xml'],
+                                                   decoded_inputs['AndroidManifest.xml'], decoded_inputs['apktool.yml'],
+                                                   resource_ids, verifier)
+        manifest_comparison['original_member_inventory_check'] = manifest_member_check
         require({r['apk_member'] for r in table['file_records']} == names, 'Resource table file paths differ from res ZIP members')
         for record in table['file_records']:
             relative = decoded_relative_path(record)
@@ -1125,6 +1264,9 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
     after = file_sha256(apk)
     require(before == after and public_before == file_sha256(public_path), 'Source APK/public.xml changed during verification')
     require(sha256(inventory_data) == file_sha256(inventory_path), 'Binary inventory changed during verification')
+    require(set(values_paths) == set(decoded_values_paths(decoded_root)), 'Decoded values file set changed during verification')
+    input_hashes_after = {name: file_sha256(decoded_paths[name]) for name in input_hashes}
+    require(input_hashes_after == input_hashes, 'Decoded values/Manifest/metadata changed during verification')
     require(all(file_sha256(decoded_root.joinpath(*PurePosixPath(row['decoded_path']).parts)) == row['decoded_file_sha256']
                 for row in mappings), 'Decoded resource changed during verification')
     image_rows = [row for row in mappings if 'image' in row]
@@ -1139,19 +1281,62 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
     unresolved_xml = sum(row['status'] == 'unresolved' for row in xml_checks)
     value_evidence = resource_table_value_evidence(table)
     xml_different = sum(row['status'] == 'different' for row in xml_checks)
-    result = 'passed' if legacy_passed and all_xml_equal else ('failed' if not legacy_passed or xml_different else 'incomplete')
+    values_summary = values_comparison['summary']
+    non_file_values_equal = (values_comparison['status'] == 'passed'
+                            and values_summary['equal'] == values_summary['non_file_variants'])
+    excluded_files = {(row['id'], row['config_hex']) for row in values_comparison['variant_checks']
+                      if row['status'] == 'excluded_file'}
+    mapped_files = {(row['id'], row['config_hex']) for row in mappings}
+    require(excluded_files == mapped_files, 'Values/file-resource variant partition mismatch')
+    files_accounted_for = (values_summary['file_variants_excluded'] == len(mappings)
+                           and legacy_passed and all_xml_equal)
+    all_values_accounted_for = non_file_values_equal and files_accounted_for
+    value_evidence.update({
+        'status': 'statically_compared' if all_values_accounted_for else values_comparison['status'],
+        'all_values_compared_to_decoded_values': all_values_accounted_for,
+        'all_non_file_values_compared_to_decoded_values': non_file_values_equal,
+        'file_backed_variants_verified_by_member_checks': files_accounted_for,
+        'non_file_entry_variants': values_summary['non_file_variants'],
+        'file_backed_entry_variants': values_summary['file_variants_excluded'],
+        'comparison_scope': 'Non-file variants compare directly to values XML; file-path strings are separately accounted for by the existing resource member mapping/image/compiled XML checks, not treated as values declarations.',
+        'boundary': 'All raw variants and payloads are preserved. Equality is limited to explicit typed values, exact strings, supported configuration profiles, independently known reference identities, bag parents and ordered maps. Style inheritance, framework value dereference, compiled serialization and runtime rendering are not evaluated.'})
+    manifest_equal = manifest_comparison['status'] == 'equal' and manifest_comparison['semantic_equal']
+    check_results = {
+        'legacy_mapping_images_ninepatch': 'passed' if legacy_passed else 'failed',
+        'binary_xml_normalization': 'passed' if all_xml_equal else ('failed' if xml_different else 'incomplete'),
+        'resource_values_against_decoded_values': values_comparison['status'],
+        'manifest_combined_representation': 'passed' if manifest_equal else ('failed' if manifest_comparison['status'] == 'different' else 'incomplete')}
+    result = ('failed' if 'failed' in check_results.values() else
+              ('passed' if all(status == 'passed' for status in check_results.values()) else 'incomplete'))
+    # Share table configuration indices rather than repeating raw bytes per check.
+    config_indices = {row['config_hex']: row['index'] for row in value_evidence['configurations']}
+    comparison_profiles = {}
+    for row in values_comparison['variant_checks']:
+        config_hex = row.pop('config_hex', None)
+        if config_hex is not None:
+            index = config_indices[config_hex]
+            row['configuration_index'] = index
+            if 'profile' in row:
+                profile = {'configuration_index': index, 'profile': row.pop('profile'),
+                           'files': row.pop('files', [])}
+                require(index not in comparison_profiles or comparison_profiles[index] == profile,
+                        'Conflicting decoded values configuration profiles')
+                comparison_profiles[index] = profile
+    values_comparison['configuration_profiles'] = [comparison_profiles[index] for index in sorted(comparison_profiles)]
+    values_comparison['configuration_source'] = 'resource_table.value_evidence.configurations'
+    values_comparison['boundary'] = ('All non-file table variants and every decoded values declaration are accounted for. Public declarations are independently checked. File-backed variants are explicitly excluded and checked by resource_mappings, not missing values. Unknown configurations, syntax or identities cannot pass. No inherited style/framework value evaluation or runtime claim.')
     import PIL
     return {
-        'schema_version': 2, 'result': result,
-        'scope': 'Static member/identity mapping, image pixels/NinePatch markers, compiled XML normalization and typed resource-table parsing; no extraction/build/runtime execution. Parsed values are not verified against decoded values.',
-        'check_results': {'legacy_mapping_images_ninepatch': 'passed' if legacy_passed else 'failed',
-                          'binary_xml_normalization': 'passed' if all_xml_equal else ('failed' if xml_different else 'incomplete'),
-                          'resource_values_against_decoded_values': 'not_performed'},
+        'schema_version': 3, 'result': result,
+        'scope': 'Static member/identity mapping, image pixels/NinePatch markers, compiled res XML, all non-file values XML and Manifest+apktool scalar comparison; no extraction/build/runtime execution, style inheritance or framework value evaluation.',
+        'check_results': check_results,
         'input': {'apk_name': apk.name, 'apk_size': extended(apk).stat().st_size, 'apk_sha256_before': before,
                   'apk_sha256_after': after, 'expected_apk_sha256': expected_sha256, 'source_unchanged': before == after,
                   'inventory': 'evidence/apk-inventory.json', 'inventory_sha256': sha256(inventory_data),
                   'decoded_root': 'rebuild/apktool', 'decoded_public_xml_sha256': public_before,
-                  'decoded_mapped_resources_unchanged': True},
+                  'decoded_mapped_resources_unchanged': True,
+                  'decoded_values_manifest_metadata_unchanged': True, 'decoded_values_file_set_unchanged': True,
+                  'decoded_input_sha256_before': input_hashes, 'decoded_input_sha256_after': input_hashes_after},
         'dependencies': {'python': platform.python_version(), 'pillow': PIL.__version__},
         'reproduce': {'command': 'python -B tools/verify_resources.py <original.apk> --expected-sha256 ' + EXPECTED_APK_SHA256,
                       'optional_report_argument': '--output <report.json>', 'dependency': 'Python 3.11+ and Pillow',
@@ -1165,6 +1350,19 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                     'complex_entry_variants_parsed': value_evidence['complex_entry_variants'],
                     'complex_map_values_parsed': value_evidence['complex_map_values'],
                     'typed_values_parsed': value_evidence['typed_value_count'],
+                    'values_xml_files_read': len(values_paths),
+                    'values_non_file_variants': values_summary['non_file_variants'],
+                    'values_equal': values_summary['equal'], 'values_different': values_summary['different'],
+                    'values_unresolved': values_summary['unresolved'],
+                    'values_file_variants_excluded': values_summary['file_variants_excluded'],
+                    'values_decoded_declarations': values_summary['decoded_entries'],
+                    'values_source_issues': values_summary['source_issues'],
+                    'manifest_nodes_compared': manifest_comparison['binary_node_count'],
+                    'manifest_attributes_compared': manifest_comparison['attribute_count'],
+                    'manifest_compiled_attribute_identities_checked': manifest_comparison['resource_map_attributes_checked'],
+                    'manifest_non_resource_attributes': manifest_comparison['non_resource_attributes'],
+                    'manifest_metadata_fields_checked': len(manifest_comparison['normalization']['field_sources']),
+                    'manifest_metadata_fields_injected': manifest_comparison['normalization']['injected_field_count'],
                     'ordinary_images_member_sha_equal': sum(r['bytes_equal'] for r in image_rows if not r['apk_member'].endswith('.9.png')),
                     'binary_xml_files_mapped': xml_total, 'binary_xml_files_compared': len(xml_checks),
                     'binary_xml_semantic_equal': xml_equal, 'binary_xml_unresolved': unresolved_xml,
@@ -1188,17 +1386,22 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                               'enum_attributes': ENUM_ATTRIBUTES, 'flag_attributes': FLAG_ATTRIBUTES,
                               'checks': xml_checks,
                               'boundary': 'Compiled attribute IDs are independently checked; attributes without a compiled ID outside the Android namespace are compared by literal namespace/local name and counted separately. Only string-typed CDATA is supported. Finite framework symbol identities only; no framework value dereference. Unknown symbols/IDs and unsupported enum/flag names cannot compare equal. Resource-table values*/XML and AndroidManifest.xml are outside these compiled res/*.xml checks.'},
+        'values_comparison': values_comparison, 'manifest_comparison': manifest_comparison,
         'member_inventory_checks': members, 'public_id_checks': public_checks,
         'resource_mappings': mappings, 'ninepatch_checks': ninepatches,
         'remaining_uncertainties': {
             'binary_xml_content_normalization_verified': all_xml_equal,
-            'all_resource_table_values_and_bags_verified_against_decoded_values': False,
+            'all_resource_table_values_and_bags_verified_against_decoded_values': all_values_accounted_for,
+            'all_non_file_table_variants_verified_against_values_xml': non_file_values_equal,
+            'file_backed_variants_accounted_for_separately': files_accounted_for,
             'framework_resource_values_dereferenced': False,
-            'manifest_binary_xml_normalization_verified': False,
+            'manifest_binary_xml_normalization_verified': manifest_equal,
+            'manifest_verification_representation': 'decoded AndroidManifest.xml plus four observed apktool.yml SDK/version scalars',
+            'style_inheritance_evaluated': False,
             'ninepatch_compiled_chunk_roundtrip_verified': False,
             'android_runtime_rendering_verified': False,
             'cross_density_resampling_verified': False,
-            'note': 'XML normalization proves equality only within the documented static comparison scope. Parsing all typed table entries/bags does not prove decoded values, inherited styles, framework values, compiled npTc/npOl bytes or Android runtime equivalence.'}
+            'note': 'Static coverage compares explicit non-file values/bags and Manifest+sidecar scalars; file-path variants use separate member checks. These results do not evaluate inherited styles, framework values, compiled npTc/npOl bytes or Android runtime equivalence.'}
     }
 
 
