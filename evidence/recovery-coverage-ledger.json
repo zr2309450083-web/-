@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "ledger_name": "MajsoulMax Hook 0.9.8 recovery coverage ledger",
+  "phase": "第3–5工作日：全量恢复",
+  "generated_date": "2026-12-03",
+  "status": "static_source_and_coverage_audit_completed",
+  "scope": "以指定原始 APK 为只读唯一输入，复核 recovery-v0.9.8 中 DEX、Smali、资源、Lua、原生库和元数据的来源、覆盖与缺口；不把测试 APK 阅读稿当作原始源码。",
+  "source_policy": {
+    "primary": {
+      "path": "E:\\浏览器下载\\MajsoulMax-Hook-0.9.8-arm64-v8a.apk",
+      "artifact_name": "MajsoulMax-Hook-0.9.8-arm64-v8a.apk",
+      "size_bytes": 102878403,
+      "sha256": "749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f",
+      "read_only": true,
+      "hash_rechecked_this_phase": true,
+      "inventory_evidence": "publish-repo/evidence/apk-inventory.json:3-6"
+    },
+    "test_reference_only": {
+      "path": "input/MajsoulMax-Hook-0.9.8-test-installable.apk",
+      "sha256": "5802af5d15bd2650ed0844c0b010fe3bb330aa2055bfc52346c70cae320e0c1c",
+      "dex_evidence": "input/dex-extraction.json:2-18",
+      "purpose": "历史 JADX 阅读稿的参考来源；不可替代 primary APK，不能用于证明原始 DEX 或生产源码来源。"
+    }
+  },
+  "repository_baseline": {
+    "path": "publish-repo",
+    "maintenance_branch": "recovery-v0.9.8",
+    "head": "c7ad57fa6d5fe223643faf9b3a365a0a5eb751e6",
+    "working_tree_at_audit": "clean at phase start, before the five new audit files were created",
+    "working_tree_at_phase_close": "five untracked audit files only; no tracked-file or staged changes",
+    "phase_new_files": [
+      "docs/RECOVERY_COVERAGE_LEDGER.md",
+      "evidence/recovery-coverage-ledger.json",
+      "evidence/resource-verification.json",
+      "tests/test_verify_resources.py",
+      "tools/verify_resources.py"
+    ],
+    "decompiled_v0_9_8_branch": "absent locally and remotely; not recreated",
+    "release_or_other_remote_objects": "not touched",
+    "gradle_modules": [":core"],
+    "app_module": "not present; reserved for the later第6–10工作日维护工程阶段",
+    "state_evidence": "handoff-2026-12-03T06-22-09-905Z-6ca7b7d2.md:13-15,61-65"
+  },
+  "inventory": {
+    "apk_zip_entries": 147,
+    "category_counts": {
+      "classes_dex": 3,
+      "assets": 25,
+      "native_lib_members_under_lib": 7,
+      "res_members": 47,
+      "resources_arsc": 1,
+      "meta_inf": 54,
+      "other_members": 9,
+      "android_manifest": 1
+    },
+    "dex": [
+      {
+        "path": "classes.dex",
+        "size_bytes": 32337316,
+        "sha256": "d99ca9231ceb1b962dd7ac7a0d21d795c1b92be75f5ba0a872808a92a9acaddf",
+        "class_count": 17542,
+        "application_class_count": 0,
+        "descriptor_set_sha256": "ca1f73e4b31fa7d2e9579a84d779f3b75cad2443db0f69e0de9db3b7b81d3ac2"
+      },
+      {
+        "path": "classes2.dex",
+        "size_bytes": 9715152,
+        "sha256": "69a5e1db01db3d2f99ed3d9f2e4e9ccee9dac5dfd01a94125b445226b3b5623f",
+        "class_count": 8103,
+        "application_class_count": 977,
+        "descriptor_set_sha256": "7136bbde3d70d0cb1d7811d480d0b90dc0996dd06e307eff96049ace8f51f00f"
+      },
+      {
+        "path": "classes3.dex",
+        "size_bytes": 7836520,
+        "sha256": "f84d97d7888fdc3dfc3d71448d3517a8420355c60d9bd41bf36549d1d5f41b67",
+        "class_count": 7629,
+        "application_class_count": 0,
+        "descriptor_set_sha256": "4d88b8ec31c918aa5f5d8e9f894252f4590d3a20ea1e0eb6cd6e755d4adf33a5"
+      }
+    ],
+    "dex_total_classes": 33274,
+    "inventory_evidence": "publish-repo/evidence/apk-inventory.json:33-48,891-897,982-986,4979-4984"
+  },
+  "coverage": {
+    "dex_and_smali": {
+      "status": "covered_descriptor_level",
+      "fresh_audit": {
+        "apk_classes_parsed": 33274,
+        "smali_class_files_seen": 33274,
+        "smali_descriptors_unique": 33274,
+        "missing_apk_descriptors": 0,
+        "extra_smali_descriptors": 0,
+        "duplicate_smali_descriptors": 0,
+        "smali_without_class_or_unreadable": 0,
+        "application_package_smali_files": 977,
+        "application_package_location": "rebuild/apktool/smali_classes2/com/yefeng/majmax/hookprobe"
+      },
+      "decoded_tree_counts": {
+        "smali": 17542,
+        "smali_classes2": 8103,
+        "smali_classes3": 7629
+      },
+      "evidence": [
+        "publish-repo/evidence/apk-inventory.json:891-897,982-986,4979-4984",
+        "publish-repo/evidence/rebuild-verification.json:9-30",
+        "publish-repo/evidence/wrapper-build-verification.json:9-30",
+        "publish-repo/tools/maintain.py:131-146,175-186"
+      ],
+      "boundary": "当前阶段复核了类描述符集合与文件覆盖；历史重建也复核了描述符集合。两者都不能证明方法体、字段、DEX 指令逐字节一致或运行等价。"
+    },
+    "assets": {
+      "status": "byte_equal",
+      "apk_members": 25,
+      "mapped_and_sha256_equal": 25,
+      "missing_or_different": 0,
+      "notable_lua_members": [
+        "assets/liqi_config/ui/MajsoulMaxAutoDiscard.lua",
+        "assets/liqi_config/ui/MajsoulMaxNaming.lua",
+        "assets/liqi_config/ui/MajsoulMaxSettings.lua"
+      ],
+      "evidence": "publish-repo/evidence/apk-inventory.json:21-30,93-228; publish-repo/evidence/source-verification.log:1-19",
+      "boundary": "这是原始 APK assets 成员与恢复文件的字节哈希覆盖，不等于 Lua 业务语义测试。"
+    },
+    "native": {
+      "status": "byte_equal_for_recovered_members",
+      "apk_lib_members": 7,
+      "lib_members_mapped_and_sha256_equal": 7,
+      "lib_directory": "rebuild/apktool/lib/arm64-v8a",
+      "additional_asset_native_members": 4,
+      "additional_asset_native_paths": [
+        "assets/lspatch/so/arm64-v8a/liblspatch.so",
+        "assets/lspatch/so/armeabi-v7a/liblspatch.so",
+        "assets/lspatch/so/x86/liblspatch.so",
+        "assets/lspatch/so/x86_64/liblspatch.so"
+      ],
+      "static_elf_analysis": {
+        "scope": "APK ZIP members below lib/ only",
+        "elf_files_seen": 7,
+        "elf_files_analyzed": 7,
+        "parse_errors": 0,
+        "target_libraries": 4,
+        "target_architecture": "ELF64/AArch64",
+        "target_dwarf": false,
+        "target_build_id": false
+      },
+      "evidence": [
+        "publish-repo/evidence/native-report.json:3-28",
+        "publish-repo/docs/NATIVE_RECOVERY.md:11-20,65-75",
+        "publish-repo/evidence/source-verification.log:1-6"
+      ],
+      "boundary": "assets/lspatch/so 下的四个库虽被 assets 哈希覆盖，但不在 native-report.json 的 lib/ ELF 静态分析范围内；预编译 .so 不能还原原始 Rust/C++ 源码或构建工程。"
+    },
+    "resources_and_manifest": {
+      "status": "resource_path_id_and_ninepatch_metadata_verified_xml_and_values_semantics_open",
+      "apk_res_members": 47,
+      "decoded_res_files": 147,
+      "resource_table": {
+        "sha256": "458c9596a35c36825091fbb1e56e417eb0588c5f6d827ae0bfd5f6a2d47bf35e",
+        "unique_resource_ids": 283,
+        "configuration_entries": 7533,
+        "distinct_configurations": 97,
+        "file_path_records": 47,
+        "apk_res_members_unique_mapped": 47,
+        "ambiguous_file_mappings": 0,
+        "missing_file_mappings": 0,
+        "public_xml_id_type_name_matches": 283,
+        "public_xml_id_type_name_mismatches": 0
+      },
+      "images": {
+        "apk_image_members": 19,
+        "ordinary_png_webp_source_sha256_matches": 7,
+        "ninepatch_count": 12,
+        "ninepatch_interior_rgba_matches": 12,
+        "ninepatch_stretch_x_matches": 12,
+        "ninepatch_stretch_y_matches": 12,
+        "ninepatch_padding_matches": 12,
+        "ninepatch_valid_border_markers": 12,
+        "png_crc_verified": 24,
+        "recompiled_npTc_npOl_chunk_parity_verified": false
+      },
+      "xml": {
+        "apk_compiled_xml_members": 28,
+        "resource_path_mapping_closed": true,
+        "binary_xml_to_decoded_text_content_normalization_verified": false,
+        "known_decoded_xml_members_with_different_bytes": [
+          "res/color/vector_tint_color.xml",
+          "res/color/vector_tint_theme_color.xml"
+        ]
+      },
+      "resources_arsc": {
+        "present_in_apk": true,
+        "used_for_resource_id_name_config_and_file_path_mapping": true,
+        "decoded_as_same_zip_member": false,
+        "all_simple_and_complex_values_semantics_verified": false
+      },
+      "manifest": {
+        "decoded_present": true,
+        "decoded_xml_bytes_equal_to_binary_apk_member": false,
+        "package": "com.yefeng.majmax.hookprobe"
+      },
+      "evidence": [
+        "publish-repo/evidence/resource-verification.json",
+        "publish-repo/evidence/apk-inventory.json:603-889",
+        "publish-repo/evidence/rebuild-verification.json:7-8",
+        "publish-repo/docs/RECOVERY.md:19-29"
+      ],
+      "gap": "47/47资源路径/ID/配置映射和NinePatch内部像素、伸缩区及padding标记已核验。仍未归一化比较全部二进制XML与解码文本、未核对resources.arsc所有simple/bag value、未验证重编译后的npTc/npOl chunk字节及Android运行时渲染。"
+    },
+    "java_reference": {
+      "status": "reference_only_partial_historical_trace",
+      "tool": "JADX 1.5.7",
+      "input_name": "classes2.dex",
+      "java_files": 205,
+      "incomplete_methods": 19,
+      "files_with_incomplete_methods": 8,
+      "reference_only": true,
+      "output_integrity": {
+        "file_hashes_match_java_recovery_json": 205,
+        "java_recovery_manifest_matches_snapshot": true,
+        "java_recovery_manifest_matches_archive": true
+      },
+      "historical_source_indication": "original_apk",
+      "historical_trace": "Archived execution transcript records opening the primary APK path, extracting its classes2.dex to the temporary cache, and running JADX on that cache; the transcript is process-history evidence, not a hash-bound capture of the deleted intermediate file.",
+      "input_hash_link_verified": false,
+      "source_metadata_gap": "java-recovery.json does not store the primary APK SHA-256 or input DEX SHA-256, and the original temporary classes2.dex/JADX cache was later deleted. Thus historical origin is indicated by the recorded command chain but cannot be independently verified at input-byte hash level. The separate 5802af5d.../58c688e9... test APK chain belongs to second-round delivery outputs (975 files), not this 205-file reference set.",
+      "evidence": [
+        "publish-repo/evidence/java-recovery.json:2-24",
+        "publish-repo/evidence/jadx.log:41",
+        ".dsh/handoffs/handoff-2026-12-02T08-03-55-913Z-18296c1b.transcript.md:1680-1685",
+        "majsoulmax-reverse/snapshot/evidence/java-recovery.json",
+        "majsoulmax-reverse/repository.zip",
+        "input/dex-extraction.json:1-18",
+        "majsoulmax-reverse/delivery/evidence/jadx-structured.json:2-35"
+      ]
+    }
+  },
+  "historical_rebuild_evidence": {
+    "apktool_rebuild": "publish-repo/evidence/rebuild-verification.json",
+    "wrapper_rebuild": "publish-repo/evidence/wrapper-build-verification.json",
+    "both_result": "passed",
+    "both_dex_descriptor_checks": "all three class counts and descriptor sets matched recorded original inventory",
+    "both_asset_native_xposed_comparisons": 36,
+    "mismatches": [],
+    "limitations": [
+      "未证明指令级或运行时等价",
+      "输出未签名且未 zipalign",
+      "未做 Android 设备、Xposed 或游戏集成测试",
+      "两次构建 APK 整体 SHA 不同，不能声称字节级可复现"
+    ]
+  },
+  "unrecovered_or_not_yet_production_ready": [
+    "原始 Kotlin 源码、注释、设计历史和完整原始 Gradle 工程",
+    "原始 Rust/C++ 源码以及 Cargo/CMake 工程",
+    "资源二进制 XML 节点/typed values 与解码文本归一化、resources.arsc 全部 simple/complex values 内容级回归、NinePatch 重编译 npTc/npOl chunk parity、Android 运行时渲染验证",
+    "Android :app 正式模块；当前 Gradle 仅 include :core",
+    "完整应用源码迁移、JNI 适配、签名/zipalign 发布闭环",
+    "Android/Xposed/游戏内运行验证",
+    "JADX reference/java 的历史输入哈希链（历史命令指向原始 APK，但当时 DEX 哈希缺失且缓存已清理）"
+  ],
+  "phase_boundary": {
+    "completed_now": "以 primary APK 为唯一来源完成哈希重核、DEX/Smali 全类描述符覆盖复核、assets/Lua/native 成员哈希映射、47/47资源路径映射、283/283 public标识及12/12 NinePatch像素和伸缩/padding标记核验；追溯JADX历史来源并保留输入哈希缺口，落档五个审计新增文件。",
+    "not_started": "第6–10工作日维护工程：新增 :app、接回 :core、补正式构建入口和首个可检查版本。",
+    "next_authorized_step": "先完成五个新增审计文件的收尾复核；后续是否本地提交、补资源内容核验或进入 :app 工程化由用户明确指定。保持 recovery-v0.9.8 单一维护线，不自动推送。"
+  }
+}

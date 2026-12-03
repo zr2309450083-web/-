@@ -1,0 +1,6644 @@
+{
+  "schema_version": 1,
+  "result": "passed",
+  "scope": "Static member/identity mapping, image pixels and NinePatch markers; no extraction/build/runtime execution.",
+  "input": {
+    "apk_name": "MajsoulMax-Hook-0.9.8-arm64-v8a.apk",
+    "apk_size": 102878403,
+    "apk_sha256_before": "749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f",
+    "apk_sha256_after": "749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f",
+    "expected_apk_sha256": "749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f",
+    "source_unchanged": true,
+    "inventory": "evidence/apk-inventory.json",
+    "decoded_root": "rebuild/apktool",
+    "decoded_public_xml_sha256": "b743b72e31ea2835319d0ffa91cb3efbc4fd4b35ecd5fcc16188a6efe4f92f05"
+  },
+  "dependencies": {
+    "python": "3.12.14",
+    "pillow": "12.3.0"
+  },
+  "reproduce": {
+    "command": "python -B tools/verify_resources.py <original.apk> --expected-sha256 749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f",
+    "optional_report_argument": "--output <report.json>",
+    "dependency": "Python 3.11+ and Pillow",
+    "writes_without_output_argument": false,
+    "apk_members_extracted": false
+  },
+  "summary": {
+    "resource_members_checked": 48,
+    "resource_members_inventory_hash_matches": 48,
+    "apk_res_members": 47,
+    "resource_table_file_records": 47,
+    "unique_decoded_files_mapped": 47,
+    "public_ids": 283,
+    "public_id_type_name_matches": 283,
+    "typed_entry_variants": 7533,
+    "unique_configurations": 97,
+    "ordinary_images_member_sha_equal": 7,
+    "binary_xml_files_mapped": 28,
+    "ninepatch_count": 12,
+    "ninepatch_rgba_pixels_equal": 12,
+    "ninepatch_stretch_x_equal": 12,
+    "ninepatch_stretch_y_equal": 12,
+    "ninepatch_padding_equal": 12,
+    "ninepatch_border_only_opaque_black_or_transparent": 12,
+    "ninepatch_corners_transparent": 12,
+    "ninepatch_png_crc_verified_both_files": 12,
+    "ninepatch_png_files_crc_verified": 24
+  },
+  "resource_table": {
+    "packages": [
+      {
+        "id": 127,
+        "name": "com.yefeng.majmax.hookprobe",
+        "type_id_offset": 0
+      }
+    ],
+    "type_chunk_flags": {
+      "0": 107
+    },
+    "resources_arsc_sha256": "458c9596a35c36825091fbb1e56e417eb0588c5f6d827ae0bfd5f6a2d47bf35e"
+  },
+  "member_inventory_checks": [
+    {
+      "apk_member": "res/2K.9.png",
+      "size": 225,
+      "sha256": "42aee0b03883e94df5e543348a397d1302c1b8221895871a83b81899f5a9647b",
+      "inventory_size": 225,
+      "inventory_sha256": "42aee0b03883e94df5e543348a397d1302c1b8221895871a83b81899f5a9647b",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/4z.xml",
+      "size": 876,
+      "sha256": "0034556846afe7278a6d1264855405a0c3ae65a81a6a05f9ba4dc0136a589685",
+      "inventory_size": 876,
+      "inventory_sha256": "0034556846afe7278a6d1264855405a0c3ae65a81a6a05f9ba4dc0136a589685",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/5c.png",
+      "size": 138,
+      "sha256": "b44eeda34d7a529c2fe55719eb098fa29707caa91d18de06a7a775d6e6bcf973",
+      "inventory_size": 138,
+      "inventory_sha256": "b44eeda34d7a529c2fe55719eb098fa29707caa91d18de06a7a775d6e6bcf973",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/6M.webp",
+      "size": 66210,
+      "sha256": "57d303497344f17cb91a9672b793916886eb682107066df9ff604e1538ff94e2",
+      "inventory_size": 66210,
+      "inventory_sha256": "57d303497344f17cb91a9672b793916886eb682107066df9ff604e1538ff94e2",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/9m.xml",
+      "size": 304,
+      "sha256": "9dc0d38aa343416ef44b16a2626b84ff89809f05bf1366fd0c25739b4b89d9bd",
+      "inventory_size": 304,
+      "inventory_sha256": "9dc0d38aa343416ef44b16a2626b84ff89809f05bf1366fd0c25739b4b89d9bd",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/BW.xml",
+      "size": 448,
+      "sha256": "b6271f9c8ce01b9cd9c15f100d702f84c454d01d133c8e28632591dd2e9dee4d",
+      "inventory_size": 448,
+      "inventory_sha256": "b6271f9c8ce01b9cd9c15f100d702f84c454d01d133c8e28632591dd2e9dee4d",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/C_.9.png",
+      "size": 215,
+      "sha256": "a8676a1793ac8310ffb12986232df66df092d29c242aeedc2b73556c010d38dc",
+      "inventory_size": 215,
+      "inventory_sha256": "a8676a1793ac8310ffb12986232df66df092d29c242aeedc2b73556c010d38dc",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Ce.xml",
+      "size": 1320,
+      "sha256": "8f9acacabaf2dfb4bb53dab7ce7bec9c1451ce0a0219ffaa41760ea82da3d2d6",
+      "inventory_size": 1320,
+      "inventory_sha256": "8f9acacabaf2dfb4bb53dab7ce7bec9c1451ce0a0219ffaa41760ea82da3d2d6",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/IG.xml",
+      "size": 548,
+      "sha256": "20051022115b53032d98fa1367aec28791111e7eb9f42b21cb240fab6a694806",
+      "inventory_size": 548,
+      "inventory_sha256": "20051022115b53032d98fa1367aec28791111e7eb9f42b21cb240fab6a694806",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Ma.9.png",
+      "size": 247,
+      "sha256": "d27af435101ca4cbec0c840bd30687918cd39eb83aab1487420855623a45998b",
+      "inventory_size": 247,
+      "inventory_sha256": "d27af435101ca4cbec0c840bd30687918cd39eb83aab1487420855623a45998b",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/N3.xml",
+      "size": 736,
+      "sha256": "4a959580080ebb1d822a2459a4234d2abf0dd0b65d9c28bda8c258dafc888c51",
+      "inventory_size": 736,
+      "inventory_sha256": "4a959580080ebb1d822a2459a4234d2abf0dd0b65d9c28bda8c258dafc888c51",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Po.xml",
+      "size": 400,
+      "sha256": "5d87600b18c81157019288330dc7108470565fa56d93aaeb3d505ad446fef86c",
+      "inventory_size": 400,
+      "inventory_sha256": "5d87600b18c81157019288330dc7108470565fa56d93aaeb3d505ad446fef86c",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Qr.xml",
+      "size": 428,
+      "sha256": "49dea2a5043a62b91b77ca38b137fcd0394c5cb467ae0068a15f3a5d5278fec4",
+      "inventory_size": 428,
+      "inventory_sha256": "49dea2a5043a62b91b77ca38b137fcd0394c5cb467ae0068a15f3a5d5278fec4",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/S8.xml",
+      "size": 1052,
+      "sha256": "901d590f123b8299c9a7215d8f423e3a6ccc9ceefd17a41309d3d25c87292315",
+      "inventory_size": 1052,
+      "inventory_sha256": "901d590f123b8299c9a7215d8f423e3a6ccc9ceefd17a41309d3d25c87292315",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/TV.xml",
+      "size": 416,
+      "sha256": "0c6bdf3b9bd890befd6bcae71fa1eb6db3a4c1f771c0d506fcde7af96a4728bc",
+      "inventory_size": 416,
+      "inventory_sha256": "0c6bdf3b9bd890befd6bcae71fa1eb6db3a4c1f771c0d506fcde7af96a4728bc",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/TY.webp",
+      "size": 69016,
+      "sha256": "6851ca94d576ff47106d99afb5b3e0b224a155ae812d2745694a0e4f37c80ced",
+      "inventory_size": 69016,
+      "inventory_sha256": "6851ca94d576ff47106d99afb5b3e0b224a155ae812d2745694a0e4f37c80ced",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/U-.9.png",
+      "size": 223,
+      "sha256": "e17761ed280edd93d7141bd504b70f9e9e15a8652288d9e6333bf4ce964ef844",
+      "inventory_size": 223,
+      "inventory_sha256": "e17761ed280edd93d7141bd504b70f9e9e15a8652288d9e6333bf4ce964ef844",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Vy.xml",
+      "size": 428,
+      "sha256": "141c09ef7e1efee6a130f5543cd42aca213b8b104209240680dd06133fa6497b",
+      "inventory_size": 428,
+      "inventory_sha256": "141c09ef7e1efee6a130f5543cd42aca213b8b104209240680dd06133fa6497b",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/WU.xml",
+      "size": 772,
+      "sha256": "5d4cdaae5838ad9442c085f951b766b2808bff13b8c85a14e0bcf8571514492c",
+      "inventory_size": 772,
+      "inventory_sha256": "5d4cdaae5838ad9442c085f951b766b2808bff13b8c85a14e0bcf8571514492c",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Ws.xml",
+      "size": 1180,
+      "sha256": "2f768c089cefa18cf7f1fde7f602410bf38998de5f9073a15ea83106c25e3c30",
+      "inventory_size": 1180,
+      "inventory_sha256": "2f768c089cefa18cf7f1fde7f602410bf38998de5f9073a15ea83106c25e3c30",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/Xk.xml",
+      "size": 1492,
+      "sha256": "c8321364802409baf4d76e2a84e303871585bdc95b0395040c5ecea0e2051105",
+      "inventory_size": 1492,
+      "inventory_sha256": "c8321364802409baf4d76e2a84e303871585bdc95b0395040c5ecea0e2051105",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/YO.webp",
+      "size": 145712,
+      "sha256": "f8c45b3ac59b671f0724e4b1a66398fd81c37de8d57dd0af28fb1a44c3fd3b64",
+      "inventory_size": 145712,
+      "inventory_sha256": "f8c45b3ac59b671f0724e4b1a66398fd81c37de8d57dd0af28fb1a44c3fd3b64",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/_y.xml",
+      "size": 612,
+      "sha256": "edd4e27b3f2407a02248205a2eb50288170e4201249bfeac074749ea60390103",
+      "inventory_size": 612,
+      "inventory_sha256": "edd4e27b3f2407a02248205a2eb50288170e4201249bfeac074749ea60390103",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/a0.xml",
+      "size": 1228,
+      "sha256": "0079fa370b4a645b1e3bf05af0c4a5b20d2caa9269e98c8c80f2fe4c5f91f372",
+      "inventory_size": 1228,
+      "inventory_sha256": "0079fa370b4a645b1e3bf05af0c4a5b20d2caa9269e98c8c80f2fe4c5f91f372",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/bX.xml",
+      "size": 1356,
+      "sha256": "5f6376dfe199d8a6e40033d3e623989d052c9b2f974d00c824fbb8b76fc6fde8",
+      "inventory_size": 1356,
+      "inventory_sha256": "5f6376dfe199d8a6e40033d3e623989d052c9b2f974d00c824fbb8b76fc6fde8",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/c6.xml",
+      "size": 372,
+      "sha256": "a85a3c192888ce506538e69b0a26aa80b8fcca8d1cbde9776689e9a96bc3e46e",
+      "inventory_size": 372,
+      "inventory_sha256": "a85a3c192888ce506538e69b0a26aa80b8fcca8d1cbde9776689e9a96bc3e46e",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/cV.xml",
+      "size": 440,
+      "sha256": "d5696c74ba34867ff5cc76d8b8cab53ae37c3c638bf6ca36d75cbaf72fe14796",
+      "inventory_size": 440,
+      "inventory_sha256": "d5696c74ba34867ff5cc76d8b8cab53ae37c3c638bf6ca36d75cbaf72fe14796",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/color/vector_tint_color.xml",
+      "size": 340,
+      "sha256": "4bbb4ef3e0e3db260a05d794047a1765e420d699ee5673e90b57ff682a2fe34e",
+      "inventory_size": 340,
+      "inventory_sha256": "4bbb4ef3e0e3db260a05d794047a1765e420d699ee5673e90b57ff682a2fe34e",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/color/vector_tint_theme_color.xml",
+      "size": 340,
+      "sha256": "cf34dc5bdb4a6d1568143e115ac4e34448383ac772862ef0fdbb7fe8936c6dd3",
+      "inventory_size": 340,
+      "inventory_sha256": "cf34dc5bdb4a6d1568143e115ac4e34448383ac772862ef0fdbb7fe8936c6dd3",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/cr.xml",
+      "size": 364,
+      "sha256": "37ff040591f96786bfaf9d3d937fedf2f2f97e218c06beb3e7fe8a2442a181a8",
+      "inventory_size": 364,
+      "inventory_sha256": "37ff040591f96786bfaf9d3d937fedf2f2f97e218c06beb3e7fe8a2442a181a8",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/df.xml",
+      "size": 532,
+      "sha256": "1cbf81b6bc6cfe04bbe8cf240eed4b511279f0aabb3ac57b1864e9659900a71c",
+      "inventory_size": 532,
+      "inventory_sha256": "1cbf81b6bc6cfe04bbe8cf240eed4b511279f0aabb3ac57b1864e9659900a71c",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/gK.9.png",
+      "size": 215,
+      "sha256": "2f7fbda0ba6e53e9a47e2fc0e24e32c447c613a5808c2d6285dc651e83a07ad7",
+      "inventory_size": 215,
+      "inventory_sha256": "2f7fbda0ba6e53e9a47e2fc0e24e32c447c613a5808c2d6285dc651e83a07ad7",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/iQ.xml",
+      "size": 988,
+      "sha256": "97d5723ad66c683d88d57918e197cb33d2dc1628aa77299e42e132622c2c948e",
+      "inventory_size": 988,
+      "inventory_sha256": "97d5723ad66c683d88d57918e197cb33d2dc1628aa77299e42e132622c2c948e",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/je.9.png",
+      "size": 212,
+      "sha256": "21f0b55280be10b187ceff8edef4a5a7047683e6e9fcf47de410aa3839f41094",
+      "inventory_size": 212,
+      "inventory_sha256": "21f0b55280be10b187ceff8edef4a5a7047683e6e9fcf47de410aa3839f41094",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/lR.xml",
+      "size": 440,
+      "sha256": "7f47bacae3ec5cf6a7bcc8b354ac614da044ea540b88614135b7fcb555d2fe79",
+      "inventory_size": 440,
+      "inventory_sha256": "7f47bacae3ec5cf6a7bcc8b354ac614da044ea540b88614135b7fcb555d2fe79",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/nz.xml",
+      "size": 532,
+      "sha256": "3884bccb8fa7fad351754b950d2cf6f1fb398c239758154528c90a825b6a4ec5",
+      "inventory_size": 532,
+      "inventory_sha256": "3884bccb8fa7fad351754b950d2cf6f1fb398c239758154528c90a825b6a4ec5",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/o_.9.png",
+      "size": 252,
+      "sha256": "20343222f9f79dd565c3a2248494d452e70820ac1c437173c38badd45f962afd",
+      "inventory_size": 252,
+      "inventory_sha256": "20343222f9f79dd565c3a2248494d452e70820ac1c437173c38badd45f962afd",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/pY.png",
+      "size": 107,
+      "sha256": "8430ec003e003f3f2ba2f78d48fd150e25407667e530e82e87a7d4841c0fd676",
+      "inventory_size": 107,
+      "inventory_sha256": "8430ec003e003f3f2ba2f78d48fd150e25407667e530e82e87a7d4841c0fd676",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/pu.png",
+      "size": 909,
+      "sha256": "aa00088d0d9fd97bd92ed9ffd29b54bb69a48a984aa73448ce553fb9d812be41",
+      "inventory_size": 909,
+      "inventory_sha256": "aa00088d0d9fd97bd92ed9ffd29b54bb69a48a984aa73448ce553fb9d812be41",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/s4.png",
+      "size": 98,
+      "sha256": "0d773e62c756422313262846c787e58f67e0ee87e45e1ae9942002e816c4cb9e",
+      "inventory_size": 98,
+      "inventory_sha256": "0d773e62c756422313262846c787e58f67e0ee87e45e1ae9942002e816c4cb9e",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/sA.9.png",
+      "size": 212,
+      "sha256": "0c6328c7b2420570a7ec38b3beb3bac9a29d895ac1ab7239315aba7266418593",
+      "inventory_size": 212,
+      "inventory_sha256": "0c6328c7b2420570a7ec38b3beb3bac9a29d895ac1ab7239315aba7266418593",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/vL.9.png",
+      "size": 223,
+      "sha256": "99c14d6855b8be296d58017d3751b8dc849c47b6d1d80ab614ff9075080e461b",
+      "inventory_size": 223,
+      "inventory_sha256": "99c14d6855b8be296d58017d3751b8dc849c47b6d1d80ab614ff9075080e461b",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/wN.9.png",
+      "size": 225,
+      "sha256": "18b328d8017e677d5aad3dbd66bae356b5cac978c6f0670938ea648e51d0eb66",
+      "inventory_size": 225,
+      "inventory_sha256": "18b328d8017e677d5aad3dbd66bae356b5cac978c6f0670938ea648e51d0eb66",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/x4.xml",
+      "size": 1528,
+      "sha256": "2d825b79cce60203492ff09a04826db0ac8d9eb9bc0fb9fb139ae1aa5cde0f67",
+      "inventory_size": 1528,
+      "inventory_sha256": "2d825b79cce60203492ff09a04826db0ac8d9eb9bc0fb9fb139ae1aa5cde0f67",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/xN.xml",
+      "size": 2456,
+      "sha256": "240953137c2850d4d00eba1db0b80dc68196a0eaf4d6bff716a8ef53e0882b4f",
+      "inventory_size": 2456,
+      "inventory_sha256": "240953137c2850d4d00eba1db0b80dc68196a0eaf4d6bff716a8ef53e0882b4f",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/xa.9.png",
+      "size": 221,
+      "sha256": "3e09afa21c45372c035598c017c8fb405a6d678e6cb84dc857581cb3b40e482d",
+      "inventory_size": 221,
+      "inventory_sha256": "3e09afa21c45372c035598c017c8fb405a6d678e6cb84dc857581cb3b40e482d",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "res/z-.9.png",
+      "size": 221,
+      "sha256": "559bf783d765c02338e97952bdc9c6689c7ff99090b8c9813369118da8b080f0",
+      "inventory_size": 221,
+      "inventory_sha256": "559bf783d765c02338e97952bdc9c6689c7ff99090b8c9813369118da8b080f0",
+      "matches_inventory": true
+    },
+    {
+      "apk_member": "resources.arsc",
+      "size": 418140,
+      "sha256": "458c9596a35c36825091fbb1e56e417eb0588c5f6d827ae0bfd5f6a2d47bf35e",
+      "inventory_size": 418140,
+      "inventory_sha256": "458c9596a35c36825091fbb1e56e417eb0588c5f6d827ae0bfd5f6a2d47bf35e",
+      "matches_inventory": true
+    }
+  ],
+  "public_id_checks": [
+    {
+      "id": "0x7f010000",
+      "type": "attr",
+      "name": "alpha",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "alpha",
+      "matches": true
+    },
+    {
+      "id": "0x7f010001",
+      "type": "attr",
+      "name": "font",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "font",
+      "matches": true
+    },
+    {
+      "id": "0x7f010002",
+      "type": "attr",
+      "name": "fontProviderAuthority",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderAuthority",
+      "matches": true
+    },
+    {
+      "id": "0x7f010003",
+      "type": "attr",
+      "name": "fontProviderCerts",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderCerts",
+      "matches": true
+    },
+    {
+      "id": "0x7f010004",
+      "type": "attr",
+      "name": "fontProviderFallbackQuery",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderFallbackQuery",
+      "matches": true
+    },
+    {
+      "id": "0x7f010005",
+      "type": "attr",
+      "name": "fontProviderFetchStrategy",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderFetchStrategy",
+      "matches": true
+    },
+    {
+      "id": "0x7f010006",
+      "type": "attr",
+      "name": "fontProviderFetchTimeout",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderFetchTimeout",
+      "matches": true
+    },
+    {
+      "id": "0x7f010007",
+      "type": "attr",
+      "name": "fontProviderPackage",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderPackage",
+      "matches": true
+    },
+    {
+      "id": "0x7f010008",
+      "type": "attr",
+      "name": "fontProviderQuery",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderQuery",
+      "matches": true
+    },
+    {
+      "id": "0x7f010009",
+      "type": "attr",
+      "name": "fontProviderSystemFontFamily",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontProviderSystemFontFamily",
+      "matches": true
+    },
+    {
+      "id": "0x7f01000a",
+      "type": "attr",
+      "name": "fontStyle",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontStyle",
+      "matches": true
+    },
+    {
+      "id": "0x7f01000b",
+      "type": "attr",
+      "name": "fontVariationSettings",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontVariationSettings",
+      "matches": true
+    },
+    {
+      "id": "0x7f01000c",
+      "type": "attr",
+      "name": "fontWeight",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "fontWeight",
+      "matches": true
+    },
+    {
+      "id": "0x7f01000d",
+      "type": "attr",
+      "name": "lStar",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "lStar",
+      "matches": true
+    },
+    {
+      "id": "0x7f01000e",
+      "type": "attr",
+      "name": "nestedScrollViewStyle",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "nestedScrollViewStyle",
+      "matches": true
+    },
+    {
+      "id": "0x7f01000f",
+      "type": "attr",
+      "name": "queryPatterns",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "queryPatterns",
+      "matches": true
+    },
+    {
+      "id": "0x7f010010",
+      "type": "attr",
+      "name": "shortcutMatchRequired",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "shortcutMatchRequired",
+      "matches": true
+    },
+    {
+      "id": "0x7f010011",
+      "type": "attr",
+      "name": "ttcIndex",
+      "decoded_public_type": "attr",
+      "decoded_public_name": "ttcIndex",
+      "matches": true
+    },
+    {
+      "id": "0x7f020000",
+      "type": "color",
+      "name": "androidx_core_ripple_material_light",
+      "decoded_public_type": "color",
+      "decoded_public_name": "androidx_core_ripple_material_light",
+      "matches": true
+    },
+    {
+      "id": "0x7f020001",
+      "type": "color",
+      "name": "androidx_core_secondary_text_default_material_light",
+      "decoded_public_type": "color",
+      "decoded_public_name": "androidx_core_secondary_text_default_material_light",
+      "matches": true
+    },
+    {
+      "id": "0x7f020002",
+      "type": "color",
+      "name": "brand_cream",
+      "decoded_public_type": "color",
+      "decoded_public_name": "brand_cream",
+      "matches": true
+    },
+    {
+      "id": "0x7f020003",
+      "type": "color",
+      "name": "brand_green",
+      "decoded_public_type": "color",
+      "decoded_public_name": "brand_green",
+      "matches": true
+    },
+    {
+      "id": "0x7f020004",
+      "type": "color",
+      "name": "call_notification_answer_color",
+      "decoded_public_type": "color",
+      "decoded_public_name": "call_notification_answer_color",
+      "matches": true
+    },
+    {
+      "id": "0x7f020005",
+      "type": "color",
+      "name": "call_notification_decline_color",
+      "decoded_public_type": "color",
+      "decoded_public_name": "call_notification_decline_color",
+      "matches": true
+    },
+    {
+      "id": "0x7f020006",
+      "type": "color",
+      "name": "manager_background",
+      "decoded_public_type": "color",
+      "decoded_public_name": "manager_background",
+      "matches": true
+    },
+    {
+      "id": "0x7f020007",
+      "type": "color",
+      "name": "manager_launch_background",
+      "decoded_public_type": "color",
+      "decoded_public_name": "manager_launch_background",
+      "matches": true
+    },
+    {
+      "id": "0x7f020008",
+      "type": "color",
+      "name": "manager_primary",
+      "decoded_public_type": "color",
+      "decoded_public_name": "manager_primary",
+      "matches": true
+    },
+    {
+      "id": "0x7f020009",
+      "type": "color",
+      "name": "notification_action_color_filter",
+      "decoded_public_type": "color",
+      "decoded_public_name": "notification_action_color_filter",
+      "matches": true
+    },
+    {
+      "id": "0x7f02000a",
+      "type": "color",
+      "name": "notification_icon_bg_color",
+      "decoded_public_type": "color",
+      "decoded_public_name": "notification_icon_bg_color",
+      "matches": true
+    },
+    {
+      "id": "0x7f02000b",
+      "type": "color",
+      "name": "vector_tint_color",
+      "decoded_public_type": "color",
+      "decoded_public_name": "vector_tint_color",
+      "matches": true
+    },
+    {
+      "id": "0x7f02000c",
+      "type": "color",
+      "name": "vector_tint_theme_color",
+      "decoded_public_type": "color",
+      "decoded_public_name": "vector_tint_theme_color",
+      "matches": true
+    },
+    {
+      "id": "0x7f030000",
+      "type": "dimen",
+      "name": "compat_button_inset_horizontal_material",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_button_inset_horizontal_material",
+      "matches": true
+    },
+    {
+      "id": "0x7f030001",
+      "type": "dimen",
+      "name": "compat_button_inset_vertical_material",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_button_inset_vertical_material",
+      "matches": true
+    },
+    {
+      "id": "0x7f030002",
+      "type": "dimen",
+      "name": "compat_button_padding_horizontal_material",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_button_padding_horizontal_material",
+      "matches": true
+    },
+    {
+      "id": "0x7f030003",
+      "type": "dimen",
+      "name": "compat_button_padding_vertical_material",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_button_padding_vertical_material",
+      "matches": true
+    },
+    {
+      "id": "0x7f030004",
+      "type": "dimen",
+      "name": "compat_control_corner_material",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_control_corner_material",
+      "matches": true
+    },
+    {
+      "id": "0x7f030005",
+      "type": "dimen",
+      "name": "compat_notification_large_icon_max_height",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_notification_large_icon_max_height",
+      "matches": true
+    },
+    {
+      "id": "0x7f030006",
+      "type": "dimen",
+      "name": "compat_notification_large_icon_max_width",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "compat_notification_large_icon_max_width",
+      "matches": true
+    },
+    {
+      "id": "0x7f030007",
+      "type": "dimen",
+      "name": "notification_action_icon_size",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_action_icon_size",
+      "matches": true
+    },
+    {
+      "id": "0x7f030008",
+      "type": "dimen",
+      "name": "notification_action_text_size",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_action_text_size",
+      "matches": true
+    },
+    {
+      "id": "0x7f030009",
+      "type": "dimen",
+      "name": "notification_big_circle_margin",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_big_circle_margin",
+      "matches": true
+    },
+    {
+      "id": "0x7f03000a",
+      "type": "dimen",
+      "name": "notification_content_margin_start",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_content_margin_start",
+      "matches": true
+    },
+    {
+      "id": "0x7f03000b",
+      "type": "dimen",
+      "name": "notification_large_icon_height",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_large_icon_height",
+      "matches": true
+    },
+    {
+      "id": "0x7f03000c",
+      "type": "dimen",
+      "name": "notification_large_icon_width",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_large_icon_width",
+      "matches": true
+    },
+    {
+      "id": "0x7f03000d",
+      "type": "dimen",
+      "name": "notification_main_column_padding_top",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_main_column_padding_top",
+      "matches": true
+    },
+    {
+      "id": "0x7f03000e",
+      "type": "dimen",
+      "name": "notification_media_narrow_margin",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_media_narrow_margin",
+      "matches": true
+    },
+    {
+      "id": "0x7f03000f",
+      "type": "dimen",
+      "name": "notification_right_icon_size",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_right_icon_size",
+      "matches": true
+    },
+    {
+      "id": "0x7f030010",
+      "type": "dimen",
+      "name": "notification_right_side_padding_top",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_right_side_padding_top",
+      "matches": true
+    },
+    {
+      "id": "0x7f030011",
+      "type": "dimen",
+      "name": "notification_small_icon_background_padding",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_small_icon_background_padding",
+      "matches": true
+    },
+    {
+      "id": "0x7f030012",
+      "type": "dimen",
+      "name": "notification_small_icon_size_as_large",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_small_icon_size_as_large",
+      "matches": true
+    },
+    {
+      "id": "0x7f030013",
+      "type": "dimen",
+      "name": "notification_subtext_size",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_subtext_size",
+      "matches": true
+    },
+    {
+      "id": "0x7f030014",
+      "type": "dimen",
+      "name": "notification_top_pad",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_top_pad",
+      "matches": true
+    },
+    {
+      "id": "0x7f030015",
+      "type": "dimen",
+      "name": "notification_top_pad_large_text",
+      "decoded_public_type": "dimen",
+      "decoded_public_name": "notification_top_pad_large_text",
+      "matches": true
+    },
+    {
+      "id": "0x7f040000",
+      "type": "drawable",
+      "name": "app_icon",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "app_icon",
+      "matches": true
+    },
+    {
+      "id": "0x7f040001",
+      "type": "drawable",
+      "name": "app_logo",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "app_logo",
+      "matches": true
+    },
+    {
+      "id": "0x7f040002",
+      "type": "drawable",
+      "name": "app_monochrome",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "app_monochrome",
+      "matches": true
+    },
+    {
+      "id": "0x7f040003",
+      "type": "drawable",
+      "name": "ic_call_answer",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_call_answer",
+      "matches": true
+    },
+    {
+      "id": "0x7f040004",
+      "type": "drawable",
+      "name": "ic_call_answer_low",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_call_answer_low",
+      "matches": true
+    },
+    {
+      "id": "0x7f040005",
+      "type": "drawable",
+      "name": "ic_call_answer_video",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_call_answer_video",
+      "matches": true
+    },
+    {
+      "id": "0x7f040006",
+      "type": "drawable",
+      "name": "ic_call_answer_video_low",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_call_answer_video_low",
+      "matches": true
+    },
+    {
+      "id": "0x7f040007",
+      "type": "drawable",
+      "name": "ic_call_decline",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_call_decline",
+      "matches": true
+    },
+    {
+      "id": "0x7f040008",
+      "type": "drawable",
+      "name": "ic_call_decline_low",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_call_decline_low",
+      "matches": true
+    },
+    {
+      "id": "0x7f040009",
+      "type": "drawable",
+      "name": "ic_launcher_foreground",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_launcher_foreground",
+      "matches": true
+    },
+    {
+      "id": "0x7f04000a",
+      "type": "drawable",
+      "name": "ic_launcher_monochrome",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "ic_launcher_monochrome",
+      "matches": true
+    },
+    {
+      "id": "0x7f04000b",
+      "type": "drawable",
+      "name": "notification_action_background",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_action_background",
+      "matches": true
+    },
+    {
+      "id": "0x7f04000c",
+      "type": "drawable",
+      "name": "notification_bg",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_bg",
+      "matches": true
+    },
+    {
+      "id": "0x7f04000d",
+      "type": "drawable",
+      "name": "notification_bg_low",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_bg_low",
+      "matches": true
+    },
+    {
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_bg_low_normal",
+      "matches": true
+    },
+    {
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_bg_low_pressed",
+      "matches": true
+    },
+    {
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_bg_normal",
+      "matches": true
+    },
+    {
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_bg_normal_pressed",
+      "matches": true
+    },
+    {
+      "id": "0x7f040012",
+      "type": "drawable",
+      "name": "notification_icon_background",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_icon_background",
+      "matches": true
+    },
+    {
+      "id": "0x7f040013",
+      "type": "drawable",
+      "name": "notification_oversize_large_icon_bg",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_oversize_large_icon_bg",
+      "matches": true
+    },
+    {
+      "id": "0x7f040014",
+      "type": "drawable",
+      "name": "notification_template_icon_bg",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_template_icon_bg",
+      "matches": true
+    },
+    {
+      "id": "0x7f040015",
+      "type": "drawable",
+      "name": "notification_template_icon_low_bg",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_template_icon_low_bg",
+      "matches": true
+    },
+    {
+      "id": "0x7f040016",
+      "type": "drawable",
+      "name": "notification_tile_bg",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notification_tile_bg",
+      "matches": true
+    },
+    {
+      "id": "0x7f040017",
+      "type": "drawable",
+      "name": "notify_panel_notification_icon_bg",
+      "decoded_public_type": "drawable",
+      "decoded_public_name": "notify_panel_notification_icon_bg",
+      "matches": true
+    },
+    {
+      "id": "0x7f050000",
+      "type": "id",
+      "name": "accessibility_action_clickable_span",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_action_clickable_span",
+      "matches": true
+    },
+    {
+      "id": "0x7f050001",
+      "type": "id",
+      "name": "accessibility_custom_action_0",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_0",
+      "matches": true
+    },
+    {
+      "id": "0x7f050002",
+      "type": "id",
+      "name": "accessibility_custom_action_1",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_1",
+      "matches": true
+    },
+    {
+      "id": "0x7f050003",
+      "type": "id",
+      "name": "accessibility_custom_action_10",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_10",
+      "matches": true
+    },
+    {
+      "id": "0x7f050004",
+      "type": "id",
+      "name": "accessibility_custom_action_11",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_11",
+      "matches": true
+    },
+    {
+      "id": "0x7f050005",
+      "type": "id",
+      "name": "accessibility_custom_action_12",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_12",
+      "matches": true
+    },
+    {
+      "id": "0x7f050006",
+      "type": "id",
+      "name": "accessibility_custom_action_13",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_13",
+      "matches": true
+    },
+    {
+      "id": "0x7f050007",
+      "type": "id",
+      "name": "accessibility_custom_action_14",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_14",
+      "matches": true
+    },
+    {
+      "id": "0x7f050008",
+      "type": "id",
+      "name": "accessibility_custom_action_15",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_15",
+      "matches": true
+    },
+    {
+      "id": "0x7f050009",
+      "type": "id",
+      "name": "accessibility_custom_action_16",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_16",
+      "matches": true
+    },
+    {
+      "id": "0x7f05000a",
+      "type": "id",
+      "name": "accessibility_custom_action_17",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_17",
+      "matches": true
+    },
+    {
+      "id": "0x7f05000b",
+      "type": "id",
+      "name": "accessibility_custom_action_18",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_18",
+      "matches": true
+    },
+    {
+      "id": "0x7f05000c",
+      "type": "id",
+      "name": "accessibility_custom_action_19",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_19",
+      "matches": true
+    },
+    {
+      "id": "0x7f05000d",
+      "type": "id",
+      "name": "accessibility_custom_action_2",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_2",
+      "matches": true
+    },
+    {
+      "id": "0x7f05000e",
+      "type": "id",
+      "name": "accessibility_custom_action_20",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_20",
+      "matches": true
+    },
+    {
+      "id": "0x7f05000f",
+      "type": "id",
+      "name": "accessibility_custom_action_21",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_21",
+      "matches": true
+    },
+    {
+      "id": "0x7f050010",
+      "type": "id",
+      "name": "accessibility_custom_action_22",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_22",
+      "matches": true
+    },
+    {
+      "id": "0x7f050011",
+      "type": "id",
+      "name": "accessibility_custom_action_23",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_23",
+      "matches": true
+    },
+    {
+      "id": "0x7f050012",
+      "type": "id",
+      "name": "accessibility_custom_action_24",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_24",
+      "matches": true
+    },
+    {
+      "id": "0x7f050013",
+      "type": "id",
+      "name": "accessibility_custom_action_25",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_25",
+      "matches": true
+    },
+    {
+      "id": "0x7f050014",
+      "type": "id",
+      "name": "accessibility_custom_action_26",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_26",
+      "matches": true
+    },
+    {
+      "id": "0x7f050015",
+      "type": "id",
+      "name": "accessibility_custom_action_27",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_27",
+      "matches": true
+    },
+    {
+      "id": "0x7f050016",
+      "type": "id",
+      "name": "accessibility_custom_action_28",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_28",
+      "matches": true
+    },
+    {
+      "id": "0x7f050017",
+      "type": "id",
+      "name": "accessibility_custom_action_29",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_29",
+      "matches": true
+    },
+    {
+      "id": "0x7f050018",
+      "type": "id",
+      "name": "accessibility_custom_action_3",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_3",
+      "matches": true
+    },
+    {
+      "id": "0x7f050019",
+      "type": "id",
+      "name": "accessibility_custom_action_30",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_30",
+      "matches": true
+    },
+    {
+      "id": "0x7f05001a",
+      "type": "id",
+      "name": "accessibility_custom_action_31",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_31",
+      "matches": true
+    },
+    {
+      "id": "0x7f05001b",
+      "type": "id",
+      "name": "accessibility_custom_action_4",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_4",
+      "matches": true
+    },
+    {
+      "id": "0x7f05001c",
+      "type": "id",
+      "name": "accessibility_custom_action_5",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_5",
+      "matches": true
+    },
+    {
+      "id": "0x7f05001d",
+      "type": "id",
+      "name": "accessibility_custom_action_6",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_6",
+      "matches": true
+    },
+    {
+      "id": "0x7f05001e",
+      "type": "id",
+      "name": "accessibility_custom_action_7",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_7",
+      "matches": true
+    },
+    {
+      "id": "0x7f05001f",
+      "type": "id",
+      "name": "accessibility_custom_action_8",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_8",
+      "matches": true
+    },
+    {
+      "id": "0x7f050020",
+      "type": "id",
+      "name": "accessibility_custom_action_9",
+      "decoded_public_type": "id",
+      "decoded_public_name": "accessibility_custom_action_9",
+      "matches": true
+    },
+    {
+      "id": "0x7f050021",
+      "type": "id",
+      "name": "action_container",
+      "decoded_public_type": "id",
+      "decoded_public_name": "action_container",
+      "matches": true
+    },
+    {
+      "id": "0x7f050022",
+      "type": "id",
+      "name": "action_divider",
+      "decoded_public_type": "id",
+      "decoded_public_name": "action_divider",
+      "matches": true
+    },
+    {
+      "id": "0x7f050023",
+      "type": "id",
+      "name": "action_image",
+      "decoded_public_type": "id",
+      "decoded_public_name": "action_image",
+      "matches": true
+    },
+    {
+      "id": "0x7f050024",
+      "type": "id",
+      "name": "action_text",
+      "decoded_public_type": "id",
+      "decoded_public_name": "action_text",
+      "matches": true
+    },
+    {
+      "id": "0x7f050025",
+      "type": "id",
+      "name": "actions",
+      "decoded_public_type": "id",
+      "decoded_public_name": "actions",
+      "matches": true
+    },
+    {
+      "id": "0x7f050026",
+      "type": "id",
+      "name": "androidx_compose_ui_view_composition_context",
+      "decoded_public_type": "id",
+      "decoded_public_name": "androidx_compose_ui_view_composition_context",
+      "matches": true
+    },
+    {
+      "id": "0x7f050027",
+      "type": "id",
+      "name": "async",
+      "decoded_public_type": "id",
+      "decoded_public_name": "async",
+      "matches": true
+    },
+    {
+      "id": "0x7f050028",
+      "type": "id",
+      "name": "blocking",
+      "decoded_public_type": "id",
+      "decoded_public_name": "blocking",
+      "matches": true
+    },
+    {
+      "id": "0x7f050029",
+      "type": "id",
+      "name": "chronometer",
+      "decoded_public_type": "id",
+      "decoded_public_name": "chronometer",
+      "matches": true
+    },
+    {
+      "id": "0x7f05002a",
+      "type": "id",
+      "name": "compose_view_saveable_id_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "compose_view_saveable_id_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f05002b",
+      "type": "id",
+      "name": "consume_window_insets_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "consume_window_insets_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f05002c",
+      "type": "id",
+      "name": "dialog_button",
+      "decoded_public_type": "id",
+      "decoded_public_name": "dialog_button",
+      "matches": true
+    },
+    {
+      "id": "0x7f05002d",
+      "type": "id",
+      "name": "edit_text_id",
+      "decoded_public_type": "id",
+      "decoded_public_name": "edit_text_id",
+      "matches": true
+    },
+    {
+      "id": "0x7f05002e",
+      "type": "id",
+      "name": "forever",
+      "decoded_public_type": "id",
+      "decoded_public_name": "forever",
+      "matches": true
+    },
+    {
+      "id": "0x7f05002f",
+      "type": "id",
+      "name": "hide_graphics_layer_in_inspector_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "hide_graphics_layer_in_inspector_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f050030",
+      "type": "id",
+      "name": "hide_ime_id",
+      "decoded_public_type": "id",
+      "decoded_public_name": "hide_ime_id",
+      "matches": true
+    },
+    {
+      "id": "0x7f050031",
+      "type": "id",
+      "name": "hide_in_inspector_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "hide_in_inspector_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f050032",
+      "type": "id",
+      "name": "icon",
+      "decoded_public_type": "id",
+      "decoded_public_name": "icon",
+      "matches": true
+    },
+    {
+      "id": "0x7f050033",
+      "type": "id",
+      "name": "icon_group",
+      "decoded_public_type": "id",
+      "decoded_public_name": "icon_group",
+      "matches": true
+    },
+    {
+      "id": "0x7f050034",
+      "type": "id",
+      "name": "info",
+      "decoded_public_type": "id",
+      "decoded_public_name": "info",
+      "matches": true
+    },
+    {
+      "id": "0x7f050035",
+      "type": "id",
+      "name": "inspection_slot_table_set",
+      "decoded_public_type": "id",
+      "decoded_public_name": "inspection_slot_table_set",
+      "matches": true
+    },
+    {
+      "id": "0x7f050036",
+      "type": "id",
+      "name": "is_pooling_container_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "is_pooling_container_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f050037",
+      "type": "id",
+      "name": "italic",
+      "decoded_public_type": "id",
+      "decoded_public_name": "italic",
+      "matches": true
+    },
+    {
+      "id": "0x7f050038",
+      "type": "id",
+      "name": "line1",
+      "decoded_public_type": "id",
+      "decoded_public_name": "line1",
+      "matches": true
+    },
+    {
+      "id": "0x7f050039",
+      "type": "id",
+      "name": "line3",
+      "decoded_public_type": "id",
+      "decoded_public_name": "line3",
+      "matches": true
+    },
+    {
+      "id": "0x7f05003a",
+      "type": "id",
+      "name": "normal",
+      "decoded_public_type": "id",
+      "decoded_public_name": "normal",
+      "matches": true
+    },
+    {
+      "id": "0x7f05003b",
+      "type": "id",
+      "name": "notification_background",
+      "decoded_public_type": "id",
+      "decoded_public_name": "notification_background",
+      "matches": true
+    },
+    {
+      "id": "0x7f05003c",
+      "type": "id",
+      "name": "notification_main_column",
+      "decoded_public_type": "id",
+      "decoded_public_name": "notification_main_column",
+      "matches": true
+    },
+    {
+      "id": "0x7f05003d",
+      "type": "id",
+      "name": "notification_main_column_container",
+      "decoded_public_type": "id",
+      "decoded_public_name": "notification_main_column_container",
+      "matches": true
+    },
+    {
+      "id": "0x7f05003e",
+      "type": "id",
+      "name": "pooling_container_listener_holder_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "pooling_container_listener_holder_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f05003f",
+      "type": "id",
+      "name": "report_drawn",
+      "decoded_public_type": "id",
+      "decoded_public_name": "report_drawn",
+      "matches": true
+    },
+    {
+      "id": "0x7f050040",
+      "type": "id",
+      "name": "right_icon",
+      "decoded_public_type": "id",
+      "decoded_public_name": "right_icon",
+      "matches": true
+    },
+    {
+      "id": "0x7f050041",
+      "type": "id",
+      "name": "right_side",
+      "decoded_public_type": "id",
+      "decoded_public_name": "right_side",
+      "matches": true
+    },
+    {
+      "id": "0x7f050042",
+      "type": "id",
+      "name": "tag_accessibility_actions",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_accessibility_actions",
+      "matches": true
+    },
+    {
+      "id": "0x7f050043",
+      "type": "id",
+      "name": "tag_accessibility_clickable_spans",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_accessibility_clickable_spans",
+      "matches": true
+    },
+    {
+      "id": "0x7f050044",
+      "type": "id",
+      "name": "tag_accessibility_heading",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_accessibility_heading",
+      "matches": true
+    },
+    {
+      "id": "0x7f050045",
+      "type": "id",
+      "name": "tag_accessibility_pane_title",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_accessibility_pane_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f050046",
+      "type": "id",
+      "name": "tag_on_apply_window_listener",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_on_apply_window_listener",
+      "matches": true
+    },
+    {
+      "id": "0x7f050047",
+      "type": "id",
+      "name": "tag_on_receive_content_listener",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_on_receive_content_listener",
+      "matches": true
+    },
+    {
+      "id": "0x7f050048",
+      "type": "id",
+      "name": "tag_on_receive_content_mime_types",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_on_receive_content_mime_types",
+      "matches": true
+    },
+    {
+      "id": "0x7f050049",
+      "type": "id",
+      "name": "tag_screen_reader_focusable",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_screen_reader_focusable",
+      "matches": true
+    },
+    {
+      "id": "0x7f05004a",
+      "type": "id",
+      "name": "tag_state_description",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_state_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f05004b",
+      "type": "id",
+      "name": "tag_transition_group",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_transition_group",
+      "matches": true
+    },
+    {
+      "id": "0x7f05004c",
+      "type": "id",
+      "name": "tag_unhandled_key_event_manager",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_unhandled_key_event_manager",
+      "matches": true
+    },
+    {
+      "id": "0x7f05004d",
+      "type": "id",
+      "name": "tag_unhandled_key_listeners",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_unhandled_key_listeners",
+      "matches": true
+    },
+    {
+      "id": "0x7f05004e",
+      "type": "id",
+      "name": "tag_window_insets_animation_callback",
+      "decoded_public_type": "id",
+      "decoded_public_name": "tag_window_insets_animation_callback",
+      "matches": true
+    },
+    {
+      "id": "0x7f05004f",
+      "type": "id",
+      "name": "text",
+      "decoded_public_type": "id",
+      "decoded_public_name": "text",
+      "matches": true
+    },
+    {
+      "id": "0x7f050050",
+      "type": "id",
+      "name": "text2",
+      "decoded_public_type": "id",
+      "decoded_public_name": "text2",
+      "matches": true
+    },
+    {
+      "id": "0x7f050051",
+      "type": "id",
+      "name": "time",
+      "decoded_public_type": "id",
+      "decoded_public_name": "time",
+      "matches": true
+    },
+    {
+      "id": "0x7f050052",
+      "type": "id",
+      "name": "title",
+      "decoded_public_type": "id",
+      "decoded_public_name": "title",
+      "matches": true
+    },
+    {
+      "id": "0x7f050053",
+      "type": "id",
+      "name": "view_tree_lifecycle_owner",
+      "decoded_public_type": "id",
+      "decoded_public_name": "view_tree_lifecycle_owner",
+      "matches": true
+    },
+    {
+      "id": "0x7f050054",
+      "type": "id",
+      "name": "view_tree_on_back_pressed_dispatcher_owner",
+      "decoded_public_type": "id",
+      "decoded_public_name": "view_tree_on_back_pressed_dispatcher_owner",
+      "matches": true
+    },
+    {
+      "id": "0x7f050055",
+      "type": "id",
+      "name": "view_tree_saved_state_registry_owner",
+      "decoded_public_type": "id",
+      "decoded_public_name": "view_tree_saved_state_registry_owner",
+      "matches": true
+    },
+    {
+      "id": "0x7f050056",
+      "type": "id",
+      "name": "view_tree_view_model_store_owner",
+      "decoded_public_type": "id",
+      "decoded_public_name": "view_tree_view_model_store_owner",
+      "matches": true
+    },
+    {
+      "id": "0x7f050057",
+      "type": "id",
+      "name": "wrapped_composition_tag",
+      "decoded_public_type": "id",
+      "decoded_public_name": "wrapped_composition_tag",
+      "matches": true
+    },
+    {
+      "id": "0x7f060000",
+      "type": "integer",
+      "name": "m3c_window_layout_in_display_cutout_mode",
+      "decoded_public_type": "integer",
+      "decoded_public_name": "m3c_window_layout_in_display_cutout_mode",
+      "matches": true
+    },
+    {
+      "id": "0x7f060001",
+      "type": "integer",
+      "name": "status_bar_notification_info_maxnum",
+      "decoded_public_type": "integer",
+      "decoded_public_name": "status_bar_notification_info_maxnum",
+      "matches": true
+    },
+    {
+      "id": "0x7f070000",
+      "type": "layout",
+      "name": "custom_dialog",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "custom_dialog",
+      "matches": true
+    },
+    {
+      "id": "0x7f070001",
+      "type": "layout",
+      "name": "ime_base_split_test_activity",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "ime_base_split_test_activity",
+      "matches": true
+    },
+    {
+      "id": "0x7f070002",
+      "type": "layout",
+      "name": "ime_secondary_split_test_activity",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "ime_secondary_split_test_activity",
+      "matches": true
+    },
+    {
+      "id": "0x7f070003",
+      "type": "layout",
+      "name": "notification_action",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "notification_action",
+      "matches": true
+    },
+    {
+      "id": "0x7f070004",
+      "type": "layout",
+      "name": "notification_action_tombstone",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "notification_action_tombstone",
+      "matches": true
+    },
+    {
+      "id": "0x7f070005",
+      "type": "layout",
+      "name": "notification_template_custom_big",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "notification_template_custom_big",
+      "matches": true
+    },
+    {
+      "id": "0x7f070006",
+      "type": "layout",
+      "name": "notification_template_icon_group",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "notification_template_icon_group",
+      "matches": true
+    },
+    {
+      "id": "0x7f070007",
+      "type": "layout",
+      "name": "notification_template_part_chronometer",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "notification_template_part_chronometer",
+      "matches": true
+    },
+    {
+      "id": "0x7f070008",
+      "type": "layout",
+      "name": "notification_template_part_time",
+      "decoded_public_type": "layout",
+      "decoded_public_name": "notification_template_part_time",
+      "matches": true
+    },
+    {
+      "id": "0x7f080000",
+      "type": "mipmap",
+      "name": "ic_launcher",
+      "decoded_public_type": "mipmap",
+      "decoded_public_name": "ic_launcher",
+      "matches": true
+    },
+    {
+      "id": "0x7f090000",
+      "type": "string",
+      "name": "androidx_startup",
+      "decoded_public_type": "string",
+      "decoded_public_name": "androidx_startup",
+      "matches": true
+    },
+    {
+      "id": "0x7f090001",
+      "type": "string",
+      "name": "call_notification_answer_action",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_answer_action",
+      "matches": true
+    },
+    {
+      "id": "0x7f090002",
+      "type": "string",
+      "name": "call_notification_answer_video_action",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_answer_video_action",
+      "matches": true
+    },
+    {
+      "id": "0x7f090003",
+      "type": "string",
+      "name": "call_notification_decline_action",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_decline_action",
+      "matches": true
+    },
+    {
+      "id": "0x7f090004",
+      "type": "string",
+      "name": "call_notification_hang_up_action",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_hang_up_action",
+      "matches": true
+    },
+    {
+      "id": "0x7f090005",
+      "type": "string",
+      "name": "call_notification_incoming_text",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_incoming_text",
+      "matches": true
+    },
+    {
+      "id": "0x7f090006",
+      "type": "string",
+      "name": "call_notification_ongoing_text",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_ongoing_text",
+      "matches": true
+    },
+    {
+      "id": "0x7f090007",
+      "type": "string",
+      "name": "call_notification_screening_text",
+      "decoded_public_type": "string",
+      "decoded_public_name": "call_notification_screening_text",
+      "matches": true
+    },
+    {
+      "id": "0x7f090008",
+      "type": "string",
+      "name": "close_drawer",
+      "decoded_public_type": "string",
+      "decoded_public_name": "close_drawer",
+      "matches": true
+    },
+    {
+      "id": "0x7f090009",
+      "type": "string",
+      "name": "close_sheet",
+      "decoded_public_type": "string",
+      "decoded_public_name": "close_sheet",
+      "matches": true
+    },
+    {
+      "id": "0x7f09000a",
+      "type": "string",
+      "name": "default_error_message",
+      "decoded_public_type": "string",
+      "decoded_public_name": "default_error_message",
+      "matches": true
+    },
+    {
+      "id": "0x7f09000b",
+      "type": "string",
+      "name": "default_popup_window_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "default_popup_window_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f09000c",
+      "type": "string",
+      "name": "dropdown_menu",
+      "decoded_public_type": "string",
+      "decoded_public_name": "dropdown_menu",
+      "matches": true
+    },
+    {
+      "id": "0x7f09000d",
+      "type": "string",
+      "name": "in_progress",
+      "decoded_public_type": "string",
+      "decoded_public_name": "in_progress",
+      "matches": true
+    },
+    {
+      "id": "0x7f09000e",
+      "type": "string",
+      "name": "indeterminate",
+      "decoded_public_type": "string",
+      "decoded_public_name": "indeterminate",
+      "matches": true
+    },
+    {
+      "id": "0x7f09000f",
+      "type": "string",
+      "name": "m3c_bottom_sheet_collapse_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_bottom_sheet_collapse_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090010",
+      "type": "string",
+      "name": "m3c_bottom_sheet_dismiss_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_bottom_sheet_dismiss_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090011",
+      "type": "string",
+      "name": "m3c_bottom_sheet_drag_handle_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_bottom_sheet_drag_handle_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090012",
+      "type": "string",
+      "name": "m3c_bottom_sheet_expand_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_bottom_sheet_expand_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090013",
+      "type": "string",
+      "name": "m3c_bottom_sheet_pane_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_bottom_sheet_pane_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f090014",
+      "type": "string",
+      "name": "m3c_date_input_headline",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_headline",
+      "matches": true
+    },
+    {
+      "id": "0x7f090015",
+      "type": "string",
+      "name": "m3c_date_input_headline_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_headline_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090016",
+      "type": "string",
+      "name": "m3c_date_input_invalid_for_pattern",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_invalid_for_pattern",
+      "matches": true
+    },
+    {
+      "id": "0x7f090017",
+      "type": "string",
+      "name": "m3c_date_input_invalid_not_allowed",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_invalid_not_allowed",
+      "matches": true
+    },
+    {
+      "id": "0x7f090018",
+      "type": "string",
+      "name": "m3c_date_input_invalid_year_range",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_invalid_year_range",
+      "matches": true
+    },
+    {
+      "id": "0x7f090019",
+      "type": "string",
+      "name": "m3c_date_input_label",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_label",
+      "matches": true
+    },
+    {
+      "id": "0x7f09001a",
+      "type": "string",
+      "name": "m3c_date_input_no_input_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_no_input_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f09001b",
+      "type": "string",
+      "name": "m3c_date_input_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_input_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f09001c",
+      "type": "string",
+      "name": "m3c_date_picker_headline",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_headline",
+      "matches": true
+    },
+    {
+      "id": "0x7f09001d",
+      "type": "string",
+      "name": "m3c_date_picker_headline_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_headline_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f09001e",
+      "type": "string",
+      "name": "m3c_date_picker_navigate_to_year_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_navigate_to_year_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f09001f",
+      "type": "string",
+      "name": "m3c_date_picker_no_selection_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_no_selection_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090020",
+      "type": "string",
+      "name": "m3c_date_picker_scroll_to_earlier_years",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_scroll_to_earlier_years",
+      "matches": true
+    },
+    {
+      "id": "0x7f090021",
+      "type": "string",
+      "name": "m3c_date_picker_scroll_to_later_years",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_scroll_to_later_years",
+      "matches": true
+    },
+    {
+      "id": "0x7f090022",
+      "type": "string",
+      "name": "m3c_date_picker_switch_to_calendar_mode",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_switch_to_calendar_mode",
+      "matches": true
+    },
+    {
+      "id": "0x7f090023",
+      "type": "string",
+      "name": "m3c_date_picker_switch_to_day_selection",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_switch_to_day_selection",
+      "matches": true
+    },
+    {
+      "id": "0x7f090024",
+      "type": "string",
+      "name": "m3c_date_picker_switch_to_input_mode",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_switch_to_input_mode",
+      "matches": true
+    },
+    {
+      "id": "0x7f090025",
+      "type": "string",
+      "name": "m3c_date_picker_switch_to_next_month",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_switch_to_next_month",
+      "matches": true
+    },
+    {
+      "id": "0x7f090026",
+      "type": "string",
+      "name": "m3c_date_picker_switch_to_previous_month",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_switch_to_previous_month",
+      "matches": true
+    },
+    {
+      "id": "0x7f090027",
+      "type": "string",
+      "name": "m3c_date_picker_switch_to_year_selection",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_switch_to_year_selection",
+      "matches": true
+    },
+    {
+      "id": "0x7f090028",
+      "type": "string",
+      "name": "m3c_date_picker_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f090029",
+      "type": "string",
+      "name": "m3c_date_picker_today_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_today_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f09002a",
+      "type": "string",
+      "name": "m3c_date_picker_year_picker_pane_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_picker_year_picker_pane_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f09002b",
+      "type": "string",
+      "name": "m3c_date_range_input_invalid_range_input",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_input_invalid_range_input",
+      "matches": true
+    },
+    {
+      "id": "0x7f09002c",
+      "type": "string",
+      "name": "m3c_date_range_input_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_input_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f09002d",
+      "type": "string",
+      "name": "m3c_date_range_picker_day_in_range",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_picker_day_in_range",
+      "matches": true
+    },
+    {
+      "id": "0x7f09002e",
+      "type": "string",
+      "name": "m3c_date_range_picker_end_headline",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_picker_end_headline",
+      "matches": true
+    },
+    {
+      "id": "0x7f09002f",
+      "type": "string",
+      "name": "m3c_date_range_picker_scroll_to_next_month",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_picker_scroll_to_next_month",
+      "matches": true
+    },
+    {
+      "id": "0x7f090030",
+      "type": "string",
+      "name": "m3c_date_range_picker_scroll_to_previous_month",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_picker_scroll_to_previous_month",
+      "matches": true
+    },
+    {
+      "id": "0x7f090031",
+      "type": "string",
+      "name": "m3c_date_range_picker_start_headline",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_picker_start_headline",
+      "matches": true
+    },
+    {
+      "id": "0x7f090032",
+      "type": "string",
+      "name": "m3c_date_range_picker_title",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_date_range_picker_title",
+      "matches": true
+    },
+    {
+      "id": "0x7f090033",
+      "type": "string",
+      "name": "m3c_dialog",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_dialog",
+      "matches": true
+    },
+    {
+      "id": "0x7f090034",
+      "type": "string",
+      "name": "m3c_dropdown_menu_collapsed",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_dropdown_menu_collapsed",
+      "matches": true
+    },
+    {
+      "id": "0x7f090035",
+      "type": "string",
+      "name": "m3c_dropdown_menu_expanded",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_dropdown_menu_expanded",
+      "matches": true
+    },
+    {
+      "id": "0x7f090036",
+      "type": "string",
+      "name": "m3c_dropdown_menu_toggle",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_dropdown_menu_toggle",
+      "matches": true
+    },
+    {
+      "id": "0x7f090037",
+      "type": "string",
+      "name": "m3c_search_bar_search",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_search_bar_search",
+      "matches": true
+    },
+    {
+      "id": "0x7f090038",
+      "type": "string",
+      "name": "m3c_snackbar_dismiss",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_snackbar_dismiss",
+      "matches": true
+    },
+    {
+      "id": "0x7f090039",
+      "type": "string",
+      "name": "m3c_suggestions_available",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_suggestions_available",
+      "matches": true
+    },
+    {
+      "id": "0x7f09003a",
+      "type": "string",
+      "name": "m3c_time_picker_am",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_am",
+      "matches": true
+    },
+    {
+      "id": "0x7f09003b",
+      "type": "string",
+      "name": "m3c_time_picker_hour",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_hour",
+      "matches": true
+    },
+    {
+      "id": "0x7f09003c",
+      "type": "string",
+      "name": "m3c_time_picker_hour_24h_suffix",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_hour_24h_suffix",
+      "matches": true
+    },
+    {
+      "id": "0x7f09003d",
+      "type": "string",
+      "name": "m3c_time_picker_hour_selection",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_hour_selection",
+      "matches": true
+    },
+    {
+      "id": "0x7f09003e",
+      "type": "string",
+      "name": "m3c_time_picker_hour_suffix",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_hour_suffix",
+      "matches": true
+    },
+    {
+      "id": "0x7f09003f",
+      "type": "string",
+      "name": "m3c_time_picker_hour_text_field",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_hour_text_field",
+      "matches": true
+    },
+    {
+      "id": "0x7f090040",
+      "type": "string",
+      "name": "m3c_time_picker_minute",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_minute",
+      "matches": true
+    },
+    {
+      "id": "0x7f090041",
+      "type": "string",
+      "name": "m3c_time_picker_minute_selection",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_minute_selection",
+      "matches": true
+    },
+    {
+      "id": "0x7f090042",
+      "type": "string",
+      "name": "m3c_time_picker_minute_suffix",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_minute_suffix",
+      "matches": true
+    },
+    {
+      "id": "0x7f090043",
+      "type": "string",
+      "name": "m3c_time_picker_minute_text_field",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_minute_text_field",
+      "matches": true
+    },
+    {
+      "id": "0x7f090044",
+      "type": "string",
+      "name": "m3c_time_picker_period_toggle_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_period_toggle_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090045",
+      "type": "string",
+      "name": "m3c_time_picker_pm",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_time_picker_pm",
+      "matches": true
+    },
+    {
+      "id": "0x7f090046",
+      "type": "string",
+      "name": "m3c_tooltip_long_press_label",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_tooltip_long_press_label",
+      "matches": true
+    },
+    {
+      "id": "0x7f090047",
+      "type": "string",
+      "name": "m3c_tooltip_pane_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "m3c_tooltip_pane_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090048",
+      "type": "string",
+      "name": "manager_app_name",
+      "decoded_public_type": "string",
+      "decoded_public_name": "manager_app_name",
+      "matches": true
+    },
+    {
+      "id": "0x7f090049",
+      "type": "string",
+      "name": "module_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "module_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f09004a",
+      "type": "string",
+      "name": "module_name",
+      "decoded_public_type": "string",
+      "decoded_public_name": "module_name",
+      "matches": true
+    },
+    {
+      "id": "0x7f09004b",
+      "type": "string",
+      "name": "navigation_menu",
+      "decoded_public_type": "string",
+      "decoded_public_name": "navigation_menu",
+      "matches": true
+    },
+    {
+      "id": "0x7f09004c",
+      "type": "string",
+      "name": "not_selected",
+      "decoded_public_type": "string",
+      "decoded_public_name": "not_selected",
+      "matches": true
+    },
+    {
+      "id": "0x7f09004d",
+      "type": "string",
+      "name": "range_end",
+      "decoded_public_type": "string",
+      "decoded_public_name": "range_end",
+      "matches": true
+    },
+    {
+      "id": "0x7f09004e",
+      "type": "string",
+      "name": "range_start",
+      "decoded_public_type": "string",
+      "decoded_public_name": "range_start",
+      "matches": true
+    },
+    {
+      "id": "0x7f09004f",
+      "type": "string",
+      "name": "selected",
+      "decoded_public_type": "string",
+      "decoded_public_name": "selected",
+      "matches": true
+    },
+    {
+      "id": "0x7f090050",
+      "type": "string",
+      "name": "state_empty",
+      "decoded_public_type": "string",
+      "decoded_public_name": "state_empty",
+      "matches": true
+    },
+    {
+      "id": "0x7f090051",
+      "type": "string",
+      "name": "state_off",
+      "decoded_public_type": "string",
+      "decoded_public_name": "state_off",
+      "matches": true
+    },
+    {
+      "id": "0x7f090052",
+      "type": "string",
+      "name": "state_on",
+      "decoded_public_type": "string",
+      "decoded_public_name": "state_on",
+      "matches": true
+    },
+    {
+      "id": "0x7f090053",
+      "type": "string",
+      "name": "status_bar_notification_info_overflow",
+      "decoded_public_type": "string",
+      "decoded_public_name": "status_bar_notification_info_overflow",
+      "matches": true
+    },
+    {
+      "id": "0x7f090054",
+      "type": "string",
+      "name": "switch_role",
+      "decoded_public_type": "string",
+      "decoded_public_name": "switch_role",
+      "matches": true
+    },
+    {
+      "id": "0x7f090055",
+      "type": "string",
+      "name": "tab",
+      "decoded_public_type": "string",
+      "decoded_public_name": "tab",
+      "matches": true
+    },
+    {
+      "id": "0x7f090056",
+      "type": "string",
+      "name": "template_percent",
+      "decoded_public_type": "string",
+      "decoded_public_name": "template_percent",
+      "matches": true
+    },
+    {
+      "id": "0x7f090057",
+      "type": "string",
+      "name": "tooltip_description",
+      "decoded_public_type": "string",
+      "decoded_public_name": "tooltip_description",
+      "matches": true
+    },
+    {
+      "id": "0x7f090058",
+      "type": "string",
+      "name": "tooltip_label",
+      "decoded_public_type": "string",
+      "decoded_public_name": "tooltip_label",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0000",
+      "type": "style",
+      "name": "DialogWindowTheme",
+      "decoded_public_type": "style",
+      "decoded_public_name": "DialogWindowTheme",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0001",
+      "type": "style",
+      "name": "EdgeToEdgeFloatingDialogTheme",
+      "decoded_public_type": "style",
+      "decoded_public_name": "EdgeToEdgeFloatingDialogTheme",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0002",
+      "type": "style",
+      "name": "EdgeToEdgeFloatingDialogWindowTheme",
+      "decoded_public_type": "style",
+      "decoded_public_name": "EdgeToEdgeFloatingDialogWindowTheme",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0003",
+      "type": "style",
+      "name": "FloatingDialogTheme",
+      "decoded_public_type": "style",
+      "decoded_public_name": "FloatingDialogTheme",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0004",
+      "type": "style",
+      "name": "FloatingDialogWindowTheme",
+      "decoded_public_type": "style",
+      "decoded_public_name": "FloatingDialogWindowTheme",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0005",
+      "type": "style",
+      "name": "TextAppearance.Compat.Notification",
+      "decoded_public_type": "style",
+      "decoded_public_name": "TextAppearance.Compat.Notification",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0006",
+      "type": "style",
+      "name": "TextAppearance.Compat.Notification.Info",
+      "decoded_public_type": "style",
+      "decoded_public_name": "TextAppearance.Compat.Notification.Info",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0007",
+      "type": "style",
+      "name": "TextAppearance.Compat.Notification.Line2",
+      "decoded_public_type": "style",
+      "decoded_public_name": "TextAppearance.Compat.Notification.Line2",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0008",
+      "type": "style",
+      "name": "TextAppearance.Compat.Notification.Time",
+      "decoded_public_type": "style",
+      "decoded_public_name": "TextAppearance.Compat.Notification.Time",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a0009",
+      "type": "style",
+      "name": "TextAppearance.Compat.Notification.Title",
+      "decoded_public_type": "style",
+      "decoded_public_name": "TextAppearance.Compat.Notification.Title",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a000a",
+      "type": "style",
+      "name": "Theme.MajsoulHook",
+      "decoded_public_type": "style",
+      "decoded_public_name": "Theme.MajsoulHook",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a000b",
+      "type": "style",
+      "name": "Theme.MajsoulHook.Base",
+      "decoded_public_type": "style",
+      "decoded_public_name": "Theme.MajsoulHook.Base",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a000c",
+      "type": "style",
+      "name": "Theme.Material.DayNight.NoActionBar",
+      "decoded_public_type": "style",
+      "decoded_public_name": "Theme.Material.DayNight.NoActionBar",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a000d",
+      "type": "style",
+      "name": "Widget.Compat.NotificationActionContainer",
+      "decoded_public_type": "style",
+      "decoded_public_name": "Widget.Compat.NotificationActionContainer",
+      "matches": true
+    },
+    {
+      "id": "0x7f0a000e",
+      "type": "style",
+      "name": "Widget.Compat.NotificationActionText",
+      "decoded_public_type": "style",
+      "decoded_public_name": "Widget.Compat.NotificationActionText",
+      "matches": true
+    },
+    {
+      "id": "0x7f0c0000",
+      "type": "xml",
+      "name": "diagnostics_paths",
+      "decoded_public_type": "xml",
+      "decoded_public_name": "diagnostics_paths",
+      "matches": true
+    },
+    {
+      "id": "0x7f0c0001",
+      "type": "xml",
+      "name": "update_paths",
+      "decoded_public_type": "xml",
+      "decoded_public_name": "update_paths",
+      "matches": true
+    }
+  ],
+  "resource_mappings": [
+    {
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "apk_member": "res/2K.9.png",
+      "density": 240,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-hdpi/notification_bg_low_pressed.9.png",
+      "original_size": 225,
+      "decoded_size": 112,
+      "original_member_sha256": "42aee0b03883e94df5e543348a397d1302c1b8221895871a83b81899f5a9647b",
+      "decoded_file_sha256": "ffdaf3fe1d1c462c355765095d7a888b1cdb8d39196535d6cfeb13120f0cfd64",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          12,
+          12
+        ],
+        "decoded_dimensions": [
+          14,
+          14
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "4a0a8911d2c6b415e244ebeded5a66cf117ca7fca2d43d921bf1ee790c57d211",
+        "decoded_content_rgba_sha256": "4a0a8911d2c6b415e244ebeded5a66cf117ca7fca2d43d921bf1ee790c57d211",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            6,
+            9
+          ],
+          "y_divs": [
+            6,
+            9
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165"
+          ]
+        },
+        "top_border_x_divs": [
+          6,
+          9
+        ],
+        "left_border_y_divs": [
+          6,
+          9
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          12
+        ],
+        "right_border_content_intervals": [
+          0,
+          12
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 36
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 55
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f070002",
+      "type": "layout",
+      "name": "ime_secondary_split_test_activity",
+      "apk_member": "res/4z.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/ime_secondary_split_test_activity.xml",
+      "original_size": 876,
+      "decoded_size": 632,
+      "original_member_sha256": "0034556846afe7278a6d1264855405a0c3ae65a81a6a05f9ba4dc0136a589685",
+      "decoded_file_sha256": "8618913bfb54204cfa5c266a8b29114d60b70b6b8176a6e841107de3e1f517ce",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040017",
+      "type": "drawable",
+      "name": "notify_panel_notification_icon_bg",
+      "apk_member": "res/5c.png",
+      "density": 320,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000004001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-xhdpi/notify_panel_notification_icon_bg.png",
+      "original_size": 138,
+      "decoded_size": 138,
+      "original_member_sha256": "b44eeda34d7a529c2fe55719eb098fa29707caa91d18de06a7a775d6e6bcf973",
+      "decoded_file_sha256": "b44eeda34d7a529c2fe55719eb098fa29707caa91d18de06a7a775d6e6bcf973",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          30,
+          30
+        ],
+        "decoded_dimensions": [
+          30,
+          30
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "c9b32ed5716b51b085558a77493dd2e14eda8248342c1c1f8ceddafbb005fd38",
+        "decoded_content_rgba_sha256": "c9b32ed5716b51b085558a77493dd2e14eda8248342c1c1f8ceddafbb005fd38",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f040000",
+      "type": "drawable",
+      "name": "app_icon",
+      "apk_member": "res/6M.webp",
+      "density": 65535,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-nodpi/app_icon.webp",
+      "original_size": 66210,
+      "decoded_size": 66210,
+      "original_member_sha256": "57d303497344f17cb91a9672b793916886eb682107066df9ff604e1538ff94e2",
+      "decoded_file_sha256": "57d303497344f17cb91a9672b793916886eb682107066df9ff604e1538ff94e2",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          1254,
+          1254
+        ],
+        "decoded_dimensions": [
+          1254,
+          1254
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "f2ec2f7d5117c5e33d3e5a94f27ddf4dc1f5a035fe151c40491acc61908a74f6",
+        "decoded_content_rgba_sha256": "f2ec2f7d5117c5e33d3e5a94f27ddf4dc1f5a035fe151c40491acc61908a74f6",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f040016",
+      "type": "drawable",
+      "name": "notification_tile_bg",
+      "apk_member": "res/9m.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/notification_tile_bg.xml",
+      "original_size": 304,
+      "decoded_size": 198,
+      "original_member_sha256": "9dc0d38aa343416ef44b16a2626b84ff89809f05bf1366fd0c25739b4b89d9bd",
+      "decoded_file_sha256": "b8d66312976764c6d528a9fa74b8714b7461c82e6f8bf2ee9a8ef953a4268937",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f080000",
+      "type": "mipmap",
+      "name": "ic_launcher",
+      "apk_member": "res/BW.xml",
+      "density": 65534,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000feff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/mipmap-anydpi/ic_launcher.xml",
+      "original_size": 448,
+      "decoded_size": 281,
+      "original_member_sha256": "b6271f9c8ce01b9cd9c15f100d702f84c454d01d133c8e28632591dd2e9dee4d",
+      "decoded_file_sha256": "823ea68f44089f33bb2a5eee6eef48b7d1750f1571eb8c8b286235106cc47d0b",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "apk_member": "res/C_.9.png",
+      "density": 160,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-mdpi/notification_bg_normal.9.png",
+      "original_size": 215,
+      "decoded_size": 109,
+      "original_member_sha256": "a8676a1793ac8310ffb12986232df66df092d29c242aeedc2b73556c010d38dc",
+      "decoded_file_sha256": "2937664237bbe63c6a3a000360b2138827e74513bf96b9ec35268ca3cc4b4205",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          8,
+          8
+        ],
+        "decoded_dimensions": [
+          10,
+          10
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "2203dd757b2a2951baad72e1fa1752d99beeea842953753310c8dc1a9a12cbee",
+        "decoded_content_rgba_sha256": "2203dd757b2a2951baad72e1fa1752d99beeea842953753310c8dc1a9a12cbee",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            4,
+            6
+          ],
+          "y_divs": [
+            4,
+            6
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818"
+          ]
+        },
+        "top_border_x_divs": [
+          4,
+          6
+        ],
+        "left_border_y_divs": [
+          4,
+          6
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          8
+        ],
+        "right_border_content_intervals": [
+          0,
+          8
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 26
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 52
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040004",
+      "type": "drawable",
+      "name": "ic_call_answer_low",
+      "apk_member": "res/Ce.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_call_answer_low.xml",
+      "original_size": 1320,
+      "decoded_size": 1047,
+      "original_member_sha256": "8f9acacabaf2dfb4bb53dab7ce7bec9c1451ce0a0219ffaa41760ea82da3d2d6",
+      "decoded_file_sha256": "ea458646d4f8b0b38401572175708ff4276fd81c44c7716bf0144bb5fe9213ce",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f080000",
+      "type": "mipmap",
+      "name": "ic_launcher",
+      "apk_member": "res/IG.xml",
+      "density": 65534,
+      "sdk": 33,
+      "config_hex": "4000000000000000000000000000feff000000000000000021000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/mipmap-anydpi-v33/ic_launcher.xml",
+      "original_size": 548,
+      "decoded_size": 353,
+      "original_member_sha256": "20051022115b53032d98fa1367aec28791111e7eb9f42b21cb240fab6a694806",
+      "decoded_file_sha256": "9b29e97f1ed6a520d5771dc7c1628b7e00f91d74a34c7ed061cb1a9048e48ea3",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "apk_member": "res/Ma.9.png",
+      "density": 320,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000004001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-xhdpi/notification_bg_normal_pressed.9.png",
+      "original_size": 247,
+      "decoded_size": 136,
+      "original_member_sha256": "d27af435101ca4cbec0c840bd30687918cd39eb83aab1487420855623a45998b",
+      "decoded_file_sha256": "4e7b88e177b8e327fcede1b6956dc01daa994723b138cf59798b5962a9b24ab3",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          16,
+          16
+        ],
+        "decoded_dimensions": [
+          18,
+          18
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "4c4c5a88c83db292fafb6bdc9fceeea8bbbe9bc5d1037c1d5f5fccadce346e85",
+        "decoded_content_rgba_sha256": "4c4c5a88c83db292fafb6bdc9fceeea8bbbe9bc5d1037c1d5f5fccadce346e85",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            8,
+            12
+          ],
+          "y_divs": [
+            8,
+            12
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f"
+          ]
+        },
+        "top_border_x_divs": [
+          8,
+          12
+        ],
+        "left_border_y_divs": [
+          8,
+          12
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          16
+        ],
+        "right_border_content_intervals": [
+          0,
+          16
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 58
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 79
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040006",
+      "type": "drawable",
+      "name": "ic_call_answer_video_low",
+      "apk_member": "res/N3.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_call_answer_video_low.xml",
+      "original_size": 736,
+      "decoded_size": 463,
+      "original_member_sha256": "4a959580080ebb1d822a2459a4234d2abf0dd0b65d9c28bda8c258dafc888c51",
+      "decoded_file_sha256": "1c46f08148cc40f428002995821275ae6f3f4774e66027c23d9ea837a109aabb",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f0c0001",
+      "type": "xml",
+      "name": "update_paths",
+      "apk_member": "res/Po.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/xml/update_paths.xml",
+      "original_size": 400,
+      "decoded_size": 176,
+      "original_member_sha256": "5d87600b18c81157019288330dc7108470565fa56d93aaeb3d505ad446fef86c",
+      "decoded_file_sha256": "12b7254797714d8db79a7aead8ed755a1db2c7c1d0dfeaca51fb3e20b118cab4",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040009",
+      "type": "drawable",
+      "name": "ic_launcher_foreground",
+      "apk_member": "res/Qr.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_launcher_foreground.xml",
+      "original_size": 428,
+      "decoded_size": 261,
+      "original_member_sha256": "49dea2a5043a62b91b77ca38b137fcd0394c5cb467ae0068a15f3a5d5278fec4",
+      "decoded_file_sha256": "bf2faa1ffcf8401de2abda62d7ddf94a28006aa85a8d02dadb5441bb821e5156",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f070003",
+      "type": "layout",
+      "name": "notification_action",
+      "apk_member": "res/S8.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/notification_action.xml",
+      "original_size": 1052,
+      "decoded_size": 932,
+      "original_member_sha256": "901d590f123b8299c9a7215d8f423e3a6ccc9ceefd17a41309d3d25c87292315",
+      "decoded_file_sha256": "1337d372530608a2a16b1e9e43f6304f93be7fef1c178f3ebe5d5c0dfd506f57",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f0c0000",
+      "type": "xml",
+      "name": "diagnostics_paths",
+      "apk_member": "res/TV.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/xml/diagnostics_paths.xml",
+      "original_size": 416,
+      "decoded_size": 192,
+      "original_member_sha256": "0c6bdf3b9bd890befd6bcae71fa1eb6db3a4c1f771c0d506fcde7af96a4728bc",
+      "decoded_file_sha256": "d9887a7a9e34c88c957aed0ffd3bc0ddf16fffc72232162598fad37c2afe0eb0",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040002",
+      "type": "drawable",
+      "name": "app_monochrome",
+      "apk_member": "res/TY.webp",
+      "density": 65535,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-nodpi/app_monochrome.webp",
+      "original_size": 69016,
+      "decoded_size": 69016,
+      "original_member_sha256": "6851ca94d576ff47106d99afb5b3e0b224a155ae812d2745694a0e4f37c80ced",
+      "decoded_file_sha256": "6851ca94d576ff47106d99afb5b3e0b224a155ae812d2745694a0e4f37c80ced",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          512,
+          512
+        ],
+        "decoded_dimensions": [
+          512,
+          512
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "f662df94a8ae66a82bac93daf20d8c8ae22d7087ea3662eb31ea168cec4766f2",
+        "decoded_content_rgba_sha256": "f662df94a8ae66a82bac93daf20d8c8ae22d7087ea3662eb31ea168cec4766f2",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "apk_member": "res/U-.9.png",
+      "density": 160,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-mdpi/notification_bg_low_pressed.9.png",
+      "original_size": 223,
+      "decoded_size": 109,
+      "original_member_sha256": "e17761ed280edd93d7141bd504b70f9e9e15a8652288d9e6333bf4ce964ef844",
+      "decoded_file_sha256": "58431f17c9b3ad2c068d848786400b5e5e645aed1115ea8ddd40af52ec53c6e2",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          8,
+          8
+        ],
+        "decoded_dimensions": [
+          10,
+          10
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "31e21dab5d03bf27e49c5653ddb568de2869fc20015288c5ccd5d517d9ab09ea",
+        "decoded_content_rgba_sha256": "31e21dab5d03bf27e49c5653ddb568de2869fc20015288c5ccd5d517d9ab09ea",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            4,
+            6
+          ],
+          "y_divs": [
+            4,
+            6
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165"
+          ]
+        },
+        "top_border_x_divs": [
+          4,
+          6
+        ],
+        "left_border_y_divs": [
+          4,
+          6
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          8
+        ],
+        "right_border_content_intervals": [
+          0,
+          8
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 34
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 52
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f04000a",
+      "type": "drawable",
+      "name": "ic_launcher_monochrome",
+      "apk_member": "res/Vy.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_launcher_monochrome.xml",
+      "original_size": 428,
+      "decoded_size": 267,
+      "original_member_sha256": "141c09ef7e1efee6a130f5543cd42aca213b8b104209240680dd06133fa6497b",
+      "decoded_file_sha256": "44c0913e41ce4bad439700d181119b31cf0b2b31513ed4e6365a5cf2d899a56f",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040005",
+      "type": "drawable",
+      "name": "ic_call_answer_video",
+      "apk_member": "res/WU.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_call_answer_video.xml",
+      "original_size": 772,
+      "decoded_size": 506,
+      "original_member_sha256": "5d4cdaae5838ad9442c085f951b766b2808bff13b8c85a14e0bcf8571514492c",
+      "decoded_file_sha256": "9261be7cd53e15c504caeaae33dc01027fbfcf13f3558be0eeed76585c2ff1c1",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000b",
+      "type": "drawable",
+      "name": "notification_action_background",
+      "apk_member": "res/Ws.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/notification_action_background.xml",
+      "original_size": 1180,
+      "decoded_size": 1038,
+      "original_member_sha256": "2f768c089cefa18cf7f1fde7f602410bf38998de5f9073a15ea83106c25e3c30",
+      "decoded_file_sha256": "8649e82f4bbd58f99a4d23abf12f3272b449fda7606a2187782e6d16ab48717d",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040008",
+      "type": "drawable",
+      "name": "ic_call_decline_low",
+      "apk_member": "res/Xk.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_call_decline_low.xml",
+      "original_size": 1492,
+      "decoded_size": 1221,
+      "original_member_sha256": "c8321364802409baf4d76e2a84e303871585bdc95b0395040c5ecea0e2051105",
+      "decoded_file_sha256": "90afd084c4f9c39e3e037cb9ad12b27769254f4d711be2e93ac8bbaa7c514439",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040001",
+      "type": "drawable",
+      "name": "app_logo",
+      "apk_member": "res/YO.webp",
+      "density": 65535,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-nodpi/app_logo.webp",
+      "original_size": 145712,
+      "decoded_size": 145712,
+      "original_member_sha256": "f8c45b3ac59b671f0724e4b1a66398fd81c37de8d57dd0af28fb1a44c3fd3b64",
+      "decoded_file_sha256": "f8c45b3ac59b671f0724e4b1a66398fd81c37de8d57dd0af28fb1a44c3fd3b64",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          1254,
+          1254
+        ],
+        "decoded_dimensions": [
+          1254,
+          1254
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "9f2a237133ee293748a6b8a9b077792d21c97128e2641caeee562ea3edcf9c6e",
+        "decoded_content_rgba_sha256": "9f2a237133ee293748a6b8a9b077792d21c97128e2641caeee562ea3edcf9c6e",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f070000",
+      "type": "layout",
+      "name": "custom_dialog",
+      "apk_member": "res/_y.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/custom_dialog.xml",
+      "original_size": 612,
+      "decoded_size": 415,
+      "original_member_sha256": "edd4e27b3f2407a02248205a2eb50288170e4201249bfeac074749ea60390103",
+      "decoded_file_sha256": "160ec6a7c4cec089ea86cec5a8fdd2953c9ad8607842430c7daad87ff636d6f1",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f070004",
+      "type": "layout",
+      "name": "notification_action_tombstone",
+      "apk_member": "res/a0.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/notification_action_tombstone.xml",
+      "original_size": 1228,
+      "decoded_size": 1071,
+      "original_member_sha256": "0079fa370b4a645b1e3bf05af0c4a5b20d2caa9269e98c8c80f2fe4c5f91f372",
+      "decoded_file_sha256": "c69c3f1da86d1b9d9d84572148620523cafb01ee631bbbc2f45498268f45ca6c",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040003",
+      "type": "drawable",
+      "name": "ic_call_answer",
+      "apk_member": "res/bX.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_call_answer.xml",
+      "original_size": 1356,
+      "decoded_size": 1090,
+      "original_member_sha256": "5f6376dfe199d8a6e40033d3e623989d052c9b2f974d00c824fbb8b76fc6fde8",
+      "decoded_file_sha256": "5c0cbf024d3a57ae5a8b54028467ea0fac5382bd66137017eb368c6cd8e8cf93",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f040012",
+      "type": "drawable",
+      "name": "notification_icon_background",
+      "apk_member": "res/c6.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/notification_icon_background.xml",
+      "original_size": 372,
+      "decoded_size": 207,
+      "original_member_sha256": "a85a3c192888ce506538e69b0a26aa80b8fcca8d1cbde9776689e9a96bc3e46e",
+      "decoded_file_sha256": "bcf04de75bfd54c90056dd676b0c69f5661efb5e2969ed420a842badbff58ac7",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f070008",
+      "type": "layout",
+      "name": "notification_template_part_time",
+      "apk_member": "res/cV.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/notification_template_part_time.xml",
+      "original_size": 440,
+      "decoded_size": 313,
+      "original_member_sha256": "d5696c74ba34867ff5cc76d8b8cab53ae37c3c638bf6ca36d75cbaf72fe14796",
+      "decoded_file_sha256": "72da188725e57f2c03276bdf96fdc6ab894ae3ce8019ce17c58746938b520836",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f02000b",
+      "type": "color",
+      "name": "vector_tint_color",
+      "apk_member": "res/color/vector_tint_color.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/color/vector_tint_color.xml",
+      "original_size": 340,
+      "decoded_size": 165,
+      "original_member_sha256": "4bbb4ef3e0e3db260a05d794047a1765e420d699ee5673e90b57ff682a2fe34e",
+      "decoded_file_sha256": "97ea744a097f0419e3b8540571b27779c729478187670e95eb464430cb3c6e66",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f02000c",
+      "type": "color",
+      "name": "vector_tint_theme_color",
+      "apk_member": "res/color/vector_tint_theme_color.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/color/vector_tint_theme_color.xml",
+      "original_size": 340,
+      "decoded_size": 178,
+      "original_member_sha256": "cf34dc5bdb4a6d1568143e115ac4e34448383ac772862ef0fdbb7fe8936c6dd3",
+      "decoded_file_sha256": "1b7c0d2b52e18c056c66200e59ad27fcbcb16405c1f2d6cb36cc0884bb76876b",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f070001",
+      "type": "layout",
+      "name": "ime_base_split_test_activity",
+      "apk_member": "res/cr.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/ime_base_split_test_activity.xml",
+      "original_size": 364,
+      "decoded_size": 224,
+      "original_member_sha256": "37ff040591f96786bfaf9d3d937fedf2f2f97e218c06beb3e7fe8a2442a181a8",
+      "decoded_file_sha256": "b09d9fb51965a76bf2c0f1a8c12b188814427d977bc8488c532c008960b5c312",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000d",
+      "type": "drawable",
+      "name": "notification_bg_low",
+      "apk_member": "res/df.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/notification_bg_low.xml",
+      "original_size": 532,
+      "decoded_size": 393,
+      "original_member_sha256": "1cbf81b6bc6cfe04bbe8cf240eed4b511279f0aabb3ac57b1864e9659900a71c",
+      "decoded_file_sha256": "4f35e61bdf5e049f85cc8c1d6fcfe3ba80f1b78ae728f7f808d022782882e2ee",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "apk_member": "res/gK.9.png",
+      "density": 160,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-mdpi/notification_bg_low_normal.9.png",
+      "original_size": 215,
+      "decoded_size": 109,
+      "original_member_sha256": "2f7fbda0ba6e53e9a47e2fc0e24e32c447c613a5808c2d6285dc651e83a07ad7",
+      "decoded_file_sha256": "97fd481d5bcfd03e30b08fa349b631bacdb1914ac61dbf5e9be532fbd4d5a51a",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          8,
+          8
+        ],
+        "decoded_dimensions": [
+          10,
+          10
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "080a705a686229dd150000687f386f041d5acd6e78af87ad6fe1be9deb701466",
+        "decoded_content_rgba_sha256": "080a705a686229dd150000687f386f041d5acd6e78af87ad6fe1be9deb701466",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            4,
+            6
+          ],
+          "y_divs": [
+            4,
+            6
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f"
+          ]
+        },
+        "top_border_x_divs": [
+          4,
+          6
+        ],
+        "left_border_y_divs": [
+          4,
+          6
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          8
+        ],
+        "right_border_content_intervals": [
+          0,
+          8
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 26
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 52
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f070006",
+      "type": "layout",
+      "name": "notification_template_icon_group",
+      "apk_member": "res/iQ.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/notification_template_icon_group.xml",
+      "original_size": 988,
+      "decoded_size": 1025,
+      "original_member_sha256": "97d5723ad66c683d88d57918e197cb33d2dc1628aa77299e42e132622c2c948e",
+      "decoded_file_sha256": "cc07b18b06774bf231e134ae520af2b8760e04f520a801814c287017c947b22b",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "apk_member": "res/je.9.png",
+      "density": 240,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-hdpi/notification_bg_low_normal.9.png",
+      "original_size": 212,
+      "decoded_size": 112,
+      "original_member_sha256": "21f0b55280be10b187ceff8edef4a5a7047683e6e9fcf47de410aa3839f41094",
+      "decoded_file_sha256": "210c0e7351b6d7d7096fcb6afdb267a0415fc43e3ca9dd43e0f38fc75fc8f67f",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          12,
+          12
+        ],
+        "decoded_dimensions": [
+          14,
+          14
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "4f5faae8e86d1328c6f11ccd9eef25ff44a1e3736f517b631272740e3bb7303c",
+        "decoded_content_rgba_sha256": "4f5faae8e86d1328c6f11ccd9eef25ff44a1e3736f517b631272740e3bb7303c",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            6,
+            9
+          ],
+          "y_divs": [
+            6,
+            9
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f"
+          ]
+        },
+        "top_border_x_divs": [
+          6,
+          9
+        ],
+        "left_border_y_divs": [
+          6,
+          9
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          12
+        ],
+        "right_border_content_intervals": [
+          0,
+          12
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 23
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 55
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f070007",
+      "type": "layout",
+      "name": "notification_template_part_chronometer",
+      "apk_member": "res/lR.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/notification_template_part_chronometer.xml",
+      "original_size": 440,
+      "decoded_size": 319,
+      "original_member_sha256": "7f47bacae3ec5cf6a7bcc8b354ac614da044ea540b88614135b7fcb555d2fe79",
+      "decoded_file_sha256": "82cb83e348ddd3fd83f2d2da40a6ef3e81f99c75899c8e182bf93b8dbb5e7846",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000c",
+      "type": "drawable",
+      "name": "notification_bg",
+      "apk_member": "res/nz.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/notification_bg.xml",
+      "original_size": 532,
+      "decoded_size": 392,
+      "original_member_sha256": "3884bccb8fa7fad351754b950d2cf6f1fb398c239758154528c90a825b6a4ec5",
+      "decoded_file_sha256": "f33d5f007bdced2a98d4b69fbca7155f0532bc56e3db26828eb3361113e6e7e7",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "apk_member": "res/o_.9.png",
+      "density": 320,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000004001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-xhdpi/notification_bg_low_pressed.9.png",
+      "original_size": 252,
+      "decoded_size": 141,
+      "original_member_sha256": "20343222f9f79dd565c3a2248494d452e70820ac1c437173c38badd45f962afd",
+      "decoded_file_sha256": "a3dbacab52ea06296d8e1e639e629102b570fea4252ebf7321f4027c3924b7d5",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          16,
+          16
+        ],
+        "decoded_dimensions": [
+          18,
+          18
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "0f30ef0650309205a9c38a8fc567625e986927ff5f6b4be8786dd48833ad8865",
+        "decoded_content_rgba_sha256": "0f30ef0650309205a9c38a8fc567625e986927ff5f6b4be8786dd48833ad8865",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            8,
+            12
+          ],
+          "y_divs": [
+            8,
+            12
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165",
+            "0xff1d5165"
+          ]
+        },
+        "top_border_x_divs": [
+          8,
+          12
+        ],
+        "left_border_y_divs": [
+          8,
+          12
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          16
+        ],
+        "right_border_content_intervals": [
+          0,
+          16
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 63
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 84
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040017",
+      "type": "drawable",
+      "name": "notify_panel_notification_icon_bg",
+      "apk_member": "res/pY.png",
+      "density": 240,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-hdpi/notify_panel_notification_icon_bg.png",
+      "original_size": 107,
+      "decoded_size": 107,
+      "original_member_sha256": "8430ec003e003f3f2ba2f78d48fd150e25407667e530e82e87a7d4841c0fd676",
+      "decoded_file_sha256": "8430ec003e003f3f2ba2f78d48fd150e25407667e530e82e87a7d4841c0fd676",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          14,
+          14
+        ],
+        "decoded_dimensions": [
+          14,
+          14
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "3a05a8aa9498ac976e7f4993ba07fe9636b564804bbe339e77175c665296e7d2",
+        "decoded_content_rgba_sha256": "3a05a8aa9498ac976e7f4993ba07fe9636b564804bbe339e77175c665296e7d2",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f040013",
+      "type": "drawable",
+      "name": "notification_oversize_large_icon_bg",
+      "apk_member": "res/pu.png",
+      "density": 240,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-hdpi/notification_oversize_large_icon_bg.png",
+      "original_size": 909,
+      "decoded_size": 909,
+      "original_member_sha256": "aa00088d0d9fd97bd92ed9ffd29b54bb69a48a984aa73448ce553fb9d812be41",
+      "decoded_file_sha256": "aa00088d0d9fd97bd92ed9ffd29b54bb69a48a984aa73448ce553fb9d812be41",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          860,
+          860
+        ],
+        "decoded_dimensions": [
+          860,
+          860
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "89eca0c399878de0c5359ee9600a16b7773717a638c61c4b9f806990ad642469",
+        "decoded_content_rgba_sha256": "89eca0c399878de0c5359ee9600a16b7773717a638c61c4b9f806990ad642469",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f040017",
+      "type": "drawable",
+      "name": "notify_panel_notification_icon_bg",
+      "apk_member": "res/s4.png",
+      "density": 160,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-mdpi/notify_panel_notification_icon_bg.png",
+      "original_size": 98,
+      "decoded_size": 98,
+      "original_member_sha256": "0d773e62c756422313262846c787e58f67e0ee87e45e1ae9942002e816c4cb9e",
+      "decoded_file_sha256": "0d773e62c756422313262846c787e58f67e0ee87e45e1ae9942002e816c4cb9e",
+      "bytes_equal": true,
+      "image": {
+        "original_dimensions": [
+          15,
+          15
+        ],
+        "decoded_dimensions": [
+          15,
+          15
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "88a359b793853650a93a4d842504ba879fc42e65b833b123539c666c7e6c8a6e",
+        "decoded_content_rgba_sha256": "88a359b793853650a93a4d842504ba879fc42e65b833b123539c666c7e6c8a6e",
+        "resampling_performed": false
+      }
+    },
+    {
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "apk_member": "res/sA.9.png",
+      "density": 240,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-hdpi/notification_bg_normal.9.png",
+      "original_size": 212,
+      "decoded_size": 112,
+      "original_member_sha256": "0c6328c7b2420570a7ec38b3beb3bac9a29d895ac1ab7239315aba7266418593",
+      "decoded_file_sha256": "98639d4f0ea744a1a92ea010b4ad2ac6c4fe6ec4fcac0e92ab6b577eb7b49076",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          12,
+          12
+        ],
+        "decoded_dimensions": [
+          14,
+          14
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "2135f4d5a1ab70f817395fc8e1ae6adc7ebbe1fc1fda517931e94ab214398870",
+        "decoded_content_rgba_sha256": "2135f4d5a1ab70f817395fc8e1ae6adc7ebbe1fc1fda517931e94ab214398870",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            6,
+            9
+          ],
+          "y_divs": [
+            6,
+            9
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818"
+          ]
+        },
+        "top_border_x_divs": [
+          6,
+          9
+        ],
+        "left_border_y_divs": [
+          6,
+          9
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          12
+        ],
+        "right_border_content_intervals": [
+          0,
+          12
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 23
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 55
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "apk_member": "res/vL.9.png",
+      "density": 160,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-mdpi/notification_bg_normal_pressed.9.png",
+      "original_size": 223,
+      "decoded_size": 109,
+      "original_member_sha256": "99c14d6855b8be296d58017d3751b8dc849c47b6d1d80ab614ff9075080e461b",
+      "decoded_file_sha256": "0a408162d7374fbb4f0eb45f4f0f44833f4aed397db7c3b2f72cead3d5977e79",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          8,
+          8
+        ],
+        "decoded_dimensions": [
+          10,
+          10
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "3795faf9ecb55629d03054603e664b2c8a8276fba5f51f445ad27ec6ed309afa",
+        "decoded_content_rgba_sha256": "3795faf9ecb55629d03054603e664b2c8a8276fba5f51f445ad27ec6ed309afa",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            4,
+            6
+          ],
+          "y_divs": [
+            4,
+            6
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f"
+          ]
+        },
+        "top_border_x_divs": [
+          4,
+          6
+        ],
+        "left_border_y_divs": [
+          4,
+          6
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          8
+        ],
+        "right_border_content_intervals": [
+          0,
+          8
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 34
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 52
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "apk_member": "res/wN.9.png",
+      "density": 240,
+      "sdk": 0,
+      "config_hex": "4000000000000000000000000000f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-hdpi/notification_bg_normal_pressed.9.png",
+      "original_size": 225,
+      "decoded_size": 112,
+      "original_member_sha256": "18b328d8017e677d5aad3dbd66bae356b5cac978c6f0670938ea648e51d0eb66",
+      "decoded_file_sha256": "e60f0e4e3924523cab9acfbe4edaec21a93bf2dc57ae80e92d80a8f36b0d554c",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          12,
+          12
+        ],
+        "decoded_dimensions": [
+          14,
+          14
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "21b6a06f64724a8aa5e35b33ead31de9d0f95dc5824f06de7b6ef674d6d24e42",
+        "decoded_content_rgba_sha256": "21b6a06f64724a8aa5e35b33ead31de9d0f95dc5824f06de7b6ef674d6d24e42",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            6,
+            9
+          ],
+          "y_divs": [
+            6,
+            9
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f",
+            "0xff26677f"
+          ]
+        },
+        "top_border_x_divs": [
+          6,
+          9
+        ],
+        "left_border_y_divs": [
+          6,
+          9
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          12
+        ],
+        "right_border_content_intervals": [
+          0,
+          12
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 36
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 55
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040007",
+      "type": "drawable",
+      "name": "ic_call_decline",
+      "apk_member": "res/x4.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable/ic_call_decline.xml",
+      "original_size": 1528,
+      "decoded_size": 1264,
+      "original_member_sha256": "2d825b79cce60203492ff09a04826db0ac8d9eb9bc0fb9fb139ae1aa5cde0f67",
+      "decoded_file_sha256": "0c0a91f555e1b40c2e0a82231d8108e859245394a1b4f6559772dea236450822",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f070005",
+      "type": "layout",
+      "name": "notification_template_custom_big",
+      "apk_member": "res/xN.xml",
+      "density": 0,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/layout/notification_template_custom_big.xml",
+      "original_size": 2456,
+      "decoded_size": 2621,
+      "original_member_sha256": "240953137c2850d4d00eba1db0b80dc68196a0eaf4d6bff716a8ef53e0882b4f",
+      "decoded_file_sha256": "d25b7d1381dc05d2d954c912b1532d2d17396ce2289216fe071d0d4464be387c",
+      "bytes_equal": false
+    },
+    {
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "apk_member": "res/xa.9.png",
+      "density": 320,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000004001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-xhdpi/notification_bg_low_normal.9.png",
+      "original_size": 221,
+      "decoded_size": 130,
+      "original_member_sha256": "3e09afa21c45372c035598c017c8fb405a6d678e6cb84dc857581cb3b40e482d",
+      "decoded_file_sha256": "5f6472f4e9b0fbc66dda6726d8d8cc22825da9a3fbd2c7fba68bc1818d5d7e9c",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          16,
+          16
+        ],
+        "decoded_dimensions": [
+          18,
+          18
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "98328035ca460490ac4bb1ec168a2c378da06976644b4cd21eae8f1f125e8d60",
+        "decoded_content_rgba_sha256": "98328035ca460490ac4bb1ec168a2c378da06976644b4cd21eae8f1f125e8d60",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            8,
+            12
+          ],
+          "y_divs": [
+            8,
+            12
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f",
+            "0xff0f0f0f"
+          ]
+        },
+        "top_border_x_divs": [
+          8,
+          12
+        ],
+        "left_border_y_divs": [
+          8,
+          12
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          16
+        ],
+        "right_border_content_intervals": [
+          0,
+          16
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 32
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 73
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    },
+    {
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "apk_member": "res/z-.9.png",
+      "density": 320,
+      "sdk": 0,
+      "config_hex": "40000000000000000000000000004001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "decoded_path": "res/drawable-xhdpi/notification_bg_normal.9.png",
+      "original_size": 221,
+      "decoded_size": 130,
+      "original_member_sha256": "559bf783d765c02338e97952bdc9c6689c7ff99090b8c9813369118da8b080f0",
+      "decoded_file_sha256": "8446015e7c09f652e50175039322d84a34987ad97336c01ffbd738ed82ccc873",
+      "bytes_equal": false,
+      "image": {
+        "original_dimensions": [
+          16,
+          16
+        ],
+        "decoded_dimensions": [
+          18,
+          18
+        ],
+        "rgba_dimensions_equal": true,
+        "rgba_pixels_equal": true,
+        "original_rgba_sha256": "cd4cfb2680f61c604dc9f0eeec07e33edeb94d097634981fa6a502758f2d112a",
+        "decoded_content_rgba_sha256": "cd4cfb2680f61c604dc9f0eeec07e33edeb94d097634981fa6a502758f2d112a",
+        "resampling_performed": false,
+        "crop_border_pixels_per_side": 1,
+        "npTc": {
+          "serialized_flag": 0,
+          "x_divs": [
+            8,
+            12
+          ],
+          "y_divs": [
+            8,
+            12
+          ],
+          "padding_left_right_top_bottom": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "color_count": 9,
+          "colors_hex": [
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818",
+            "0xff181818"
+          ]
+        },
+        "top_border_x_divs": [
+          8,
+          12
+        ],
+        "left_border_y_divs": [
+          8,
+          12
+        ],
+        "bottom_border_content_intervals": [
+          0,
+          16
+        ],
+        "right_border_content_intervals": [
+          0,
+          16
+        ],
+        "border_padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stretch_x_equal": true,
+        "stretch_y_equal": true,
+        "padding_equal": true,
+        "border_only_opaque_black_or_transparent": true,
+        "corners_transparent": true,
+        "border_rgba_colors": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        "original_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "npOl",
+            "size": 24
+          },
+          {
+            "type": "npTc",
+            "size": 84
+          },
+          {
+            "type": "IDAT",
+            "size": 32
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "decoded_png_chunks": [
+          {
+            "type": "IHDR",
+            "size": 13
+          },
+          {
+            "type": "IDAT",
+            "size": 73
+          },
+          {
+            "type": "IEND",
+            "size": 0
+          }
+        ],
+        "png_crc_verified_both_files": true,
+        "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+        "compiled_chunk_roundtrip_verified": false
+      }
+    }
+  ],
+  "ninepatch_checks": [
+    {
+      "apk_member": "res/2K.9.png",
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "density": 240,
+      "sdk": 0,
+      "decoded_path": "res/drawable-hdpi/notification_bg_low_pressed.9.png",
+      "original_member_sha256": "42aee0b03883e94df5e543348a397d1302c1b8221895871a83b81899f5a9647b",
+      "decoded_file_sha256": "ffdaf3fe1d1c462c355765095d7a888b1cdb8d39196535d6cfeb13120f0cfd64",
+      "original_dimensions": [
+        12,
+        12
+      ],
+      "decoded_dimensions": [
+        14,
+        14
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "4a0a8911d2c6b415e244ebeded5a66cf117ca7fca2d43d921bf1ee790c57d211",
+      "decoded_content_rgba_sha256": "4a0a8911d2c6b415e244ebeded5a66cf117ca7fca2d43d921bf1ee790c57d211",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          6,
+          9
+        ],
+        "y_divs": [
+          6,
+          9
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165"
+        ]
+      },
+      "top_border_x_divs": [
+        6,
+        9
+      ],
+      "left_border_y_divs": [
+        6,
+        9
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        12
+      ],
+      "right_border_content_intervals": [
+        0,
+        12
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 36
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 55
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/C_.9.png",
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "density": 160,
+      "sdk": 0,
+      "decoded_path": "res/drawable-mdpi/notification_bg_normal.9.png",
+      "original_member_sha256": "a8676a1793ac8310ffb12986232df66df092d29c242aeedc2b73556c010d38dc",
+      "decoded_file_sha256": "2937664237bbe63c6a3a000360b2138827e74513bf96b9ec35268ca3cc4b4205",
+      "original_dimensions": [
+        8,
+        8
+      ],
+      "decoded_dimensions": [
+        10,
+        10
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "2203dd757b2a2951baad72e1fa1752d99beeea842953753310c8dc1a9a12cbee",
+      "decoded_content_rgba_sha256": "2203dd757b2a2951baad72e1fa1752d99beeea842953753310c8dc1a9a12cbee",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          4,
+          6
+        ],
+        "y_divs": [
+          4,
+          6
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818"
+        ]
+      },
+      "top_border_x_divs": [
+        4,
+        6
+      ],
+      "left_border_y_divs": [
+        4,
+        6
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        8
+      ],
+      "right_border_content_intervals": [
+        0,
+        8
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 26
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 52
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/Ma.9.png",
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "density": 320,
+      "sdk": 0,
+      "decoded_path": "res/drawable-xhdpi/notification_bg_normal_pressed.9.png",
+      "original_member_sha256": "d27af435101ca4cbec0c840bd30687918cd39eb83aab1487420855623a45998b",
+      "decoded_file_sha256": "4e7b88e177b8e327fcede1b6956dc01daa994723b138cf59798b5962a9b24ab3",
+      "original_dimensions": [
+        16,
+        16
+      ],
+      "decoded_dimensions": [
+        18,
+        18
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "4c4c5a88c83db292fafb6bdc9fceeea8bbbe9bc5d1037c1d5f5fccadce346e85",
+      "decoded_content_rgba_sha256": "4c4c5a88c83db292fafb6bdc9fceeea8bbbe9bc5d1037c1d5f5fccadce346e85",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          8,
+          12
+        ],
+        "y_divs": [
+          8,
+          12
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f"
+        ]
+      },
+      "top_border_x_divs": [
+        8,
+        12
+      ],
+      "left_border_y_divs": [
+        8,
+        12
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        16
+      ],
+      "right_border_content_intervals": [
+        0,
+        16
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 58
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 79
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/U-.9.png",
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "density": 160,
+      "sdk": 0,
+      "decoded_path": "res/drawable-mdpi/notification_bg_low_pressed.9.png",
+      "original_member_sha256": "e17761ed280edd93d7141bd504b70f9e9e15a8652288d9e6333bf4ce964ef844",
+      "decoded_file_sha256": "58431f17c9b3ad2c068d848786400b5e5e645aed1115ea8ddd40af52ec53c6e2",
+      "original_dimensions": [
+        8,
+        8
+      ],
+      "decoded_dimensions": [
+        10,
+        10
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "31e21dab5d03bf27e49c5653ddb568de2869fc20015288c5ccd5d517d9ab09ea",
+      "decoded_content_rgba_sha256": "31e21dab5d03bf27e49c5653ddb568de2869fc20015288c5ccd5d517d9ab09ea",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          4,
+          6
+        ],
+        "y_divs": [
+          4,
+          6
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165"
+        ]
+      },
+      "top_border_x_divs": [
+        4,
+        6
+      ],
+      "left_border_y_divs": [
+        4,
+        6
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        8
+      ],
+      "right_border_content_intervals": [
+        0,
+        8
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 34
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 52
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/gK.9.png",
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "density": 160,
+      "sdk": 0,
+      "decoded_path": "res/drawable-mdpi/notification_bg_low_normal.9.png",
+      "original_member_sha256": "2f7fbda0ba6e53e9a47e2fc0e24e32c447c613a5808c2d6285dc651e83a07ad7",
+      "decoded_file_sha256": "97fd481d5bcfd03e30b08fa349b631bacdb1914ac61dbf5e9be532fbd4d5a51a",
+      "original_dimensions": [
+        8,
+        8
+      ],
+      "decoded_dimensions": [
+        10,
+        10
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "080a705a686229dd150000687f386f041d5acd6e78af87ad6fe1be9deb701466",
+      "decoded_content_rgba_sha256": "080a705a686229dd150000687f386f041d5acd6e78af87ad6fe1be9deb701466",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          4,
+          6
+        ],
+        "y_divs": [
+          4,
+          6
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f"
+        ]
+      },
+      "top_border_x_divs": [
+        4,
+        6
+      ],
+      "left_border_y_divs": [
+        4,
+        6
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        8
+      ],
+      "right_border_content_intervals": [
+        0,
+        8
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 26
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 52
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/je.9.png",
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "density": 240,
+      "sdk": 0,
+      "decoded_path": "res/drawable-hdpi/notification_bg_low_normal.9.png",
+      "original_member_sha256": "21f0b55280be10b187ceff8edef4a5a7047683e6e9fcf47de410aa3839f41094",
+      "decoded_file_sha256": "210c0e7351b6d7d7096fcb6afdb267a0415fc43e3ca9dd43e0f38fc75fc8f67f",
+      "original_dimensions": [
+        12,
+        12
+      ],
+      "decoded_dimensions": [
+        14,
+        14
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "4f5faae8e86d1328c6f11ccd9eef25ff44a1e3736f517b631272740e3bb7303c",
+      "decoded_content_rgba_sha256": "4f5faae8e86d1328c6f11ccd9eef25ff44a1e3736f517b631272740e3bb7303c",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          6,
+          9
+        ],
+        "y_divs": [
+          6,
+          9
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f"
+        ]
+      },
+      "top_border_x_divs": [
+        6,
+        9
+      ],
+      "left_border_y_divs": [
+        6,
+        9
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        12
+      ],
+      "right_border_content_intervals": [
+        0,
+        12
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 23
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 55
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/o_.9.png",
+      "id": "0x7f04000f",
+      "type": "drawable",
+      "name": "notification_bg_low_pressed",
+      "density": 320,
+      "sdk": 0,
+      "decoded_path": "res/drawable-xhdpi/notification_bg_low_pressed.9.png",
+      "original_member_sha256": "20343222f9f79dd565c3a2248494d452e70820ac1c437173c38badd45f962afd",
+      "decoded_file_sha256": "a3dbacab52ea06296d8e1e639e629102b570fea4252ebf7321f4027c3924b7d5",
+      "original_dimensions": [
+        16,
+        16
+      ],
+      "decoded_dimensions": [
+        18,
+        18
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "0f30ef0650309205a9c38a8fc567625e986927ff5f6b4be8786dd48833ad8865",
+      "decoded_content_rgba_sha256": "0f30ef0650309205a9c38a8fc567625e986927ff5f6b4be8786dd48833ad8865",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          8,
+          12
+        ],
+        "y_divs": [
+          8,
+          12
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165",
+          "0xff1d5165"
+        ]
+      },
+      "top_border_x_divs": [
+        8,
+        12
+      ],
+      "left_border_y_divs": [
+        8,
+        12
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        16
+      ],
+      "right_border_content_intervals": [
+        0,
+        16
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 63
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 84
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/sA.9.png",
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "density": 240,
+      "sdk": 0,
+      "decoded_path": "res/drawable-hdpi/notification_bg_normal.9.png",
+      "original_member_sha256": "0c6328c7b2420570a7ec38b3beb3bac9a29d895ac1ab7239315aba7266418593",
+      "decoded_file_sha256": "98639d4f0ea744a1a92ea010b4ad2ac6c4fe6ec4fcac0e92ab6b577eb7b49076",
+      "original_dimensions": [
+        12,
+        12
+      ],
+      "decoded_dimensions": [
+        14,
+        14
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "2135f4d5a1ab70f817395fc8e1ae6adc7ebbe1fc1fda517931e94ab214398870",
+      "decoded_content_rgba_sha256": "2135f4d5a1ab70f817395fc8e1ae6adc7ebbe1fc1fda517931e94ab214398870",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          6,
+          9
+        ],
+        "y_divs": [
+          6,
+          9
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818"
+        ]
+      },
+      "top_border_x_divs": [
+        6,
+        9
+      ],
+      "left_border_y_divs": [
+        6,
+        9
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        12
+      ],
+      "right_border_content_intervals": [
+        0,
+        12
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 23
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 55
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/vL.9.png",
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "density": 160,
+      "sdk": 0,
+      "decoded_path": "res/drawable-mdpi/notification_bg_normal_pressed.9.png",
+      "original_member_sha256": "99c14d6855b8be296d58017d3751b8dc849c47b6d1d80ab614ff9075080e461b",
+      "decoded_file_sha256": "0a408162d7374fbb4f0eb45f4f0f44833f4aed397db7c3b2f72cead3d5977e79",
+      "original_dimensions": [
+        8,
+        8
+      ],
+      "decoded_dimensions": [
+        10,
+        10
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "3795faf9ecb55629d03054603e664b2c8a8276fba5f51f445ad27ec6ed309afa",
+      "decoded_content_rgba_sha256": "3795faf9ecb55629d03054603e664b2c8a8276fba5f51f445ad27ec6ed309afa",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          4,
+          6
+        ],
+        "y_divs": [
+          4,
+          6
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f"
+        ]
+      },
+      "top_border_x_divs": [
+        4,
+        6
+      ],
+      "left_border_y_divs": [
+        4,
+        6
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        8
+      ],
+      "right_border_content_intervals": [
+        0,
+        8
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 34
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 52
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/wN.9.png",
+      "id": "0x7f040011",
+      "type": "drawable",
+      "name": "notification_bg_normal_pressed",
+      "density": 240,
+      "sdk": 0,
+      "decoded_path": "res/drawable-hdpi/notification_bg_normal_pressed.9.png",
+      "original_member_sha256": "18b328d8017e677d5aad3dbd66bae356b5cac978c6f0670938ea648e51d0eb66",
+      "decoded_file_sha256": "e60f0e4e3924523cab9acfbe4edaec21a93bf2dc57ae80e92d80a8f36b0d554c",
+      "original_dimensions": [
+        12,
+        12
+      ],
+      "decoded_dimensions": [
+        14,
+        14
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "21b6a06f64724a8aa5e35b33ead31de9d0f95dc5824f06de7b6ef674d6d24e42",
+      "decoded_content_rgba_sha256": "21b6a06f64724a8aa5e35b33ead31de9d0f95dc5824f06de7b6ef674d6d24e42",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          6,
+          9
+        ],
+        "y_divs": [
+          6,
+          9
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f",
+          "0xff26677f"
+        ]
+      },
+      "top_border_x_divs": [
+        6,
+        9
+      ],
+      "left_border_y_divs": [
+        6,
+        9
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        12
+      ],
+      "right_border_content_intervals": [
+        0,
+        12
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 36
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 55
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/xa.9.png",
+      "id": "0x7f04000e",
+      "type": "drawable",
+      "name": "notification_bg_low_normal",
+      "density": 320,
+      "sdk": 0,
+      "decoded_path": "res/drawable-xhdpi/notification_bg_low_normal.9.png",
+      "original_member_sha256": "3e09afa21c45372c035598c017c8fb405a6d678e6cb84dc857581cb3b40e482d",
+      "decoded_file_sha256": "5f6472f4e9b0fbc66dda6726d8d8cc22825da9a3fbd2c7fba68bc1818d5d7e9c",
+      "original_dimensions": [
+        16,
+        16
+      ],
+      "decoded_dimensions": [
+        18,
+        18
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "98328035ca460490ac4bb1ec168a2c378da06976644b4cd21eae8f1f125e8d60",
+      "decoded_content_rgba_sha256": "98328035ca460490ac4bb1ec168a2c378da06976644b4cd21eae8f1f125e8d60",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          8,
+          12
+        ],
+        "y_divs": [
+          8,
+          12
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f",
+          "0xff0f0f0f"
+        ]
+      },
+      "top_border_x_divs": [
+        8,
+        12
+      ],
+      "left_border_y_divs": [
+        8,
+        12
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        16
+      ],
+      "right_border_content_intervals": [
+        0,
+        16
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 32
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 73
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    },
+    {
+      "apk_member": "res/z-.9.png",
+      "id": "0x7f040010",
+      "type": "drawable",
+      "name": "notification_bg_normal",
+      "density": 320,
+      "sdk": 0,
+      "decoded_path": "res/drawable-xhdpi/notification_bg_normal.9.png",
+      "original_member_sha256": "559bf783d765c02338e97952bdc9c6689c7ff99090b8c9813369118da8b080f0",
+      "decoded_file_sha256": "8446015e7c09f652e50175039322d84a34987ad97336c01ffbd738ed82ccc873",
+      "original_dimensions": [
+        16,
+        16
+      ],
+      "decoded_dimensions": [
+        18,
+        18
+      ],
+      "rgba_dimensions_equal": true,
+      "rgba_pixels_equal": true,
+      "original_rgba_sha256": "cd4cfb2680f61c604dc9f0eeec07e33edeb94d097634981fa6a502758f2d112a",
+      "decoded_content_rgba_sha256": "cd4cfb2680f61c604dc9f0eeec07e33edeb94d097634981fa6a502758f2d112a",
+      "resampling_performed": false,
+      "crop_border_pixels_per_side": 1,
+      "npTc": {
+        "serialized_flag": 0,
+        "x_divs": [
+          8,
+          12
+        ],
+        "y_divs": [
+          8,
+          12
+        ],
+        "padding_left_right_top_bottom": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "color_count": 9,
+        "colors_hex": [
+          "0x00000001",
+          "0x00000001",
+          "0x00000001",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818",
+          "0xff181818"
+        ]
+      },
+      "top_border_x_divs": [
+        8,
+        12
+      ],
+      "left_border_y_divs": [
+        8,
+        12
+      ],
+      "bottom_border_content_intervals": [
+        0,
+        16
+      ],
+      "right_border_content_intervals": [
+        0,
+        16
+      ],
+      "border_padding_left_right_top_bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stretch_x_equal": true,
+      "stretch_y_equal": true,
+      "padding_equal": true,
+      "border_only_opaque_black_or_transparent": true,
+      "corners_transparent": true,
+      "border_rgba_colors": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "original_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "npOl",
+          "size": 24
+        },
+        {
+          "type": "npTc",
+          "size": 84
+        },
+        {
+          "type": "IDAT",
+          "size": 32
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "decoded_png_chunks": [
+        {
+          "type": "IHDR",
+          "size": 13
+        },
+        {
+          "type": "IDAT",
+          "size": 73
+        },
+        {
+          "type": "IEND",
+          "size": 0
+        }
+      ],
+      "png_crc_verified_both_files": true,
+      "npOl_hex": "0000000000000000000000000000000000000000ff000000",
+      "compiled_chunk_roundtrip_verified": false
+    }
+  ],
+  "remaining_uncertainties": {
+    "binary_xml_content_normalization_verified": false,
+    "all_resource_table_values_and_bags_verified_against_decoded_values": false,
+    "ninepatch_compiled_chunk_roundtrip_verified": false,
+    "android_runtime_rendering_verified": false,
+    "cross_density_resampling_verified": false,
+    "note": "Matching RGBA interiors/stretch/padding does not prove compiled npTc color tables/npOl bytes, full resource semantics, or runtime equivalence."
+  }
+}
