@@ -1,4 +1,4 @@
-"""Verify original APK resource mapping and decoded NinePatch evidence, read-only.
+"""Verify original APK mappings, compiled XML and typed value evidence, read-only.
 
 Python 3.11+ and Pillow are required. No APK member is extracted, executed, or
 modified. The default CLI prints JSON; only an explicit --output writes a report.
@@ -11,9 +11,11 @@ from collections import Counter
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import platform
+import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
@@ -55,6 +57,79 @@ def safe_member(name: str) -> PurePosixPath:
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+VALUE_TYPES = {
+    0: 'null', 1: 'reference', 2: 'attribute', 3: 'string', 4: 'float',
+    5: 'dimension', 6: 'fraction', 0x10: 'int_dec', 0x11: 'int_hex',
+    0x12: 'boolean', 0x1c: 'color_argb8', 0x1d: 'color_rgb8',
+    0x1e: 'color_argb4', 0x1f: 'color_rgb4',
+}
+DIMENSION_UNITS = ('px', 'dp', 'sp', 'pt', 'in', 'mm')
+FRACTION_UNITS = ('%', '%p')
+
+
+def typed_value(data: bytes, offset: int, strings: list[str] | None = None) -> dict:
+    require(offset >= 0 and offset + 8 <= len(data), 'Truncated typed resource value')
+    value_size, reserved, value_type, value = struct.unpack_from('<HBBI', data, offset)
+    require(value_size == 8 and reserved == 0, 'Invalid resource value header')
+    result = {'type': value_type, 'type_name': VALUE_TYPES.get(value_type, f'0x{value_type:02x}'),
+              'data': value}
+    if value_type == 3:
+        require(strings is not None and value < len(strings), 'Global string value index outside pool')
+        result['text'] = strings[value]
+    return result
+
+
+def complex_float(value: int) -> float:
+    mantissa = (value >> 8) & 0x00ffffff
+    if mantissa & 0x00800000:
+        mantissa -= 0x01000000
+    radix = (value >> 4) & 0x3
+    return mantissa * (1.0, 1.0 / (1 << 7), 1.0 / (1 << 15), 1.0 / (1 << 23))[radix]
+
+
+def typed_value_semantics(value: dict, strings: list[str] | None = None,
+                          resource_ids: dict[str, dict] | None = None) -> dict:
+    result = dict(value)
+    kind = value['type']
+    raw = value['data']
+    require(kind in VALUE_TYPES, f'Unsupported typed value type: 0x{kind:02x}')
+    if kind == 0:
+        require(raw in (0, 1), 'Unsupported null resource value')
+        result['value'] = 'empty' if raw else 'undefined'
+    elif kind == 3:
+        require(strings is not None and raw < len(strings), 'String value index outside pool')
+        result['value'] = strings[raw]
+    elif kind in (1, 2):
+        rid = f'0x{raw:08x}'
+        result['resource_id'] = rid
+        identity = (resource_ids or {}).get(rid)
+        framework_identity = FRAMEWORK_RESOURCES.get(rid)
+        if identity:
+            result['resource'] = identity
+        elif framework_identity:
+            result['resource'] = {'id': rid, 'type': framework_identity[0], 'name': framework_identity[1],
+                                  'package': 'android'}
+        elif not (kind == 1 and raw == 0):
+            result['unresolved_framework'] = (raw >> 24) == 1
+            result['unresolved_reference'] = True
+    elif kind == 4:
+        result['value'] = struct.unpack('<f', struct.pack('<I', raw))[0]
+        require(math.isfinite(result['value']), 'Non-finite resource float')
+    elif kind in (5, 6):
+        unit = raw & 0xf
+        units = DIMENSION_UNITS if kind == 5 else FRACTION_UNITS
+        require(unit < len(units), 'Unsupported complex resource unit')
+        result['value'] = complex_float(raw)
+        result['unit'] = units[unit]
+    elif kind == 0x12:
+        result['value'] = bool(raw)
+    elif kind in (0x1c, 0x1d, 0x1e, 0x1f):
+        result['value'] = f'0x{raw:08x}'
+    elif kind in (0x10, 0x11):
+        result['value'] = (raw if raw < 0x80000000 else raw - 0x100000000) if kind == 0x10 else f'0x{raw:08x}'
+    return result
 
 
 def chunk_header(data: bytes, offset: int, limit: int | None = None) -> tuple[int, int, int]:
@@ -119,8 +194,11 @@ def parse_resource_table(data: bytes) -> dict:
         if kind == 1:
             require(strings is None, 'Duplicate global string pool')
             strings = string_pool(data, offset, size)
+            global_pool_offset = offset
         elif kind == 0x200:
             packages_raw.append((offset, child_header, child_size))
+        else:
+            raise ValueError(f'Unsupported resource table top-level chunk: 0x{kind:04x}')
         offset += child_size
     require(offset == size and strings is not None and len(packages_raw) == expected_packages,
             'Resource table package/string-pool count mismatch')
@@ -130,6 +208,10 @@ def parse_resource_table(data: bytes) -> dict:
     configs = set()
     type_flags = Counter()
     entry_variants = 0
+    entry_values = []
+    value_type_counts = Counter()
+    seen_variants = set()
+    unhandled_chunks = []
     for base, package_header, package_size in packages_raw:
         end = base + package_size
         require(package_header >= 284, 'Unsupported package header')
@@ -147,6 +229,8 @@ def parse_resource_table(data: bytes) -> dict:
         while offset < end:
             kind, type_header, type_size = chunk_header(data, offset, end)
             if kind != 0x201:
+                if kind not in (1, 0x202):
+                    unhandled_chunks.append({'type': f'0x{kind:04x}', 'offset': offset, 'size': type_size})
                 offset += type_size
                 continue
             require(type_header >= 48, 'Truncated type configuration')
@@ -179,6 +263,11 @@ def parse_resource_table(data: bytes) -> dict:
                     value = struct.unpack_from(format_code, data, offset + type_header + index * width)[0]
                     if value != absent:
                         pairs.append((index, value * 4 if width == 2 else value))
+            require(len({relative for _, relative in pairs}) == len(pairs), 'Aliased resource entry offsets')
+            ordered_offsets = sorted(relative for _, relative in pairs)
+            entry_limits = {relative: offset + entries_start + ordered_offsets[i + 1]
+                            if i + 1 < len(ordered_offsets) else offset + type_size
+                            for i, relative in enumerate(ordered_offsets)}
             for index, relative in pairs:
                 require(index <= 65535, 'Resource entry ID exceeds 16 bits')
                 at = offset + entries_start + relative
@@ -186,34 +275,592 @@ def parse_resource_table(data: bytes) -> dict:
                 entry_size, entry_flags, key_index = struct.unpack_from('<HHI', data, at)
                 require(entry_size >= 8 and at + entry_size <= offset + type_size and key_index < len(keys),
                         'Invalid resource entry header/key')
-                require(not entry_flags & 8, 'Compact resource entries are not supported')
+                require(not entry_flags & ~7, 'Compact/unknown resource entry flags are not supported')
+                entry_limit = entry_limits[relative]
+                require(at + entry_size <= entry_limit, 'Resource entry header overlaps next entry')
                 resource_id = f'0x{((package_id << 24) | ((type_id + type_id_offset) << 16) | index):08x}'
                 identity = {'id': resource_id, 'type': types[type_id - 1], 'name': keys[key_index]}
                 require(resource_id not in resources or resources[resource_id] == identity,
                         'Conflicting resource identity across configurations')
                 resources[resource_id] = identity
+                variant_key = (resource_id, config.hex())
+                require(variant_key not in seen_variants, 'Duplicate resource configuration variant')
+                seen_variants.add(variant_key)
                 entry_variants += 1
+                base_value = {**identity, 'density': density, 'sdk': sdk,
+                              'config_hex': config.hex(), 'entry_flags': entry_flags, 'entry_offset': at}
                 if entry_flags & 1:
                     require(entry_size >= 16, 'Invalid complex entry header')
+                    parent = struct.unpack_from('<I', data, at + 8)[0]
                     map_count = struct.unpack_from('<I', data, at + 12)[0]
-                    require(map_count <= (offset + type_size - at - entry_size) // 12, 'Complex value outside type')
+                    require(map_count <= (entry_limit - at - entry_size) // 12, 'Complex value outside type/next entry')
+                    maps = []
+                    for map_index in range(map_count):
+                        map_at = at + entry_size + map_index * 12
+                        map_name = struct.unpack_from('<I', data, map_at)[0]
+                        require(map_at + 12 <= offset + type_size, 'Complex map outside type')
+                        value = typed_value(data, map_at + 4, strings)
+                        value_type_counts[value['type_name']] += 1
+                        maps.append({'name_id': f'0x{map_name:08x}',
+                                     'value': typed_value_semantics(value, strings)})
+                    require(len({m['name_id'] for m in maps}) == len(maps), 'Duplicate complex map name')
+                    entry_values.append({**base_value, 'kind': 'complex',
+                                         'entry_bytes_sha256': sha256(data[at:at + entry_size + map_count * 12]),
+                                         'parent_id': f'0x{parent:08x}', 'maps': maps})
                     continue
                 value_at = at + entry_size
-                require(value_at + 8 <= offset + type_size, 'Resource value outside type')
-                value_size, reserved, value_type, value = struct.unpack_from('<HBBI', data, value_at)
-                require(value_size == 8 and reserved == 0, 'Invalid resource value header')
-                if value_type == 3:
-                    require(value < len(strings), 'Global string value index outside pool')
-                    if strings[value].startswith('res/'):
-                        safe_member(strings[value])
-                        files.append({**identity, 'apk_member': strings[value], 'density': density,
+                require(value_at + 8 <= entry_limit, 'Resource value outside type/next entry')
+                value = typed_value(data, value_at, strings)
+                value_type_counts[value['type_name']] += 1
+                entry_values.append({**base_value, 'kind': 'simple', 'entry_bytes_sha256': sha256(data[at:value_at + 8]),
+                                     'value': typed_value_semantics(value, strings)})
+                if value['type'] == 3:
+                    if strings[value['data']].startswith('res/'):
+                        safe_member(strings[value['data']])
+                        files.append({**identity, 'apk_member': strings[value['data']], 'density': density,
                                       'sdk': sdk, 'config_hex': config.hex()})
             offset += type_size
         require(offset == end, 'Package chunks do not end at package boundary')
+    for entry in entry_values:
+        values = [entry['value']] if entry['kind'] == 'simple' else [m['value'] for m in entry['maps']]
+        for i, value in enumerate(values):
+            resolved = typed_value_semantics({k: v for k, v in value.items() if k in ('type', 'type_name', 'data', 'text')}, strings, resources)
+            if entry['kind'] == 'simple':
+                entry['value'] = resolved
+            else:
+                entry['maps'][i]['value'] = resolved
     return {'packages': packages, 'resource_identities': sorted(resources.values(), key=lambda r: r['id']),
             'file_records': sorted(files, key=lambda r: (r['apk_member'], r['id'], r['config_hex'])),
             'entry_variants': entry_variants, 'unique_configuration_count': len(configs),
-            'type_chunk_flags': {str(k): v for k, v in sorted(type_flags.items())}}
+            'type_chunk_flags': {str(k): v for k, v in sorted(type_flags.items())},
+            'resource_values': sorted(entry_values, key=lambda r: (r['id'], r['config_hex'])),
+            'value_type_counts': dict(sorted(value_type_counts.items())),
+            'unhandled_package_chunks': unhandled_chunks,
+            'global_string_pool': {'string_count': len(strings),
+                                   'style_count': struct.unpack_from('<I', data, global_pool_offset + 12)[0],
+                                   'style_spans_decoded': False}}
+
+
+ANDROID_NS = 'http://schemas.android.com/apk/res/android'
+# Finite symbol set; independent source references are recorded below.
+# Unknown IDs and symbols remain unresolved and cannot compare equal.
+FRAMEWORK_RESOURCES = {
+    '0x01010435': ('attr', 'colorAccent'),
+    '0x01010429': ('attr', 'colorControlNormal'),
+    '0x0102002e': ('id', 'mask'),
+    '0x0106000b': ('color', 'white'),
+    '0x010e0001': ('integer', 'config_mediumAnimTime'),
+}
+FRAMEWORK_XML_ATTRIBUTE_IDS = {
+    'alpha': '0x0101031f',
+    'autoMirrored': '0x010103ea',
+    'background': '0x010100d4',
+    'bottom': '0x010101b0',
+    'clickable': '0x010100e5',
+    'color': '0x010101a5',
+    'drawable': '0x01010199',
+    'ellipsize': '0x010100ab',
+    'enabled': '0x0101000e',
+    'exitFadeDuration': '0x0101030d',
+    'fillColor': '0x01010404',
+    'gravity': '0x010100af',
+    'height': '0x01010155',
+    'id': '0x010100d0',
+    'inputType': '0x01010220',
+    'insetBottom': '0x010101ba',
+    'insetLeft': '0x010101b7',
+    'insetRight': '0x010101b8',
+    'insetTop': '0x010101b9',
+    'layout': '0x010100f2',
+    'layout_gravity': '0x010100b3',
+    'layout_height': '0x010100f5',
+    'layout_marginBottom': '0x010100fa',
+    'layout_marginEnd': '0x010103b6',
+    'layout_marginRight': '0x010100f9',
+    'layout_marginStart': '0x010103b5',
+    'layout_marginTop': '0x010100f8',
+    'layout_weight': '0x01010181',
+    'layout_width': '0x010100f4',
+    'left': '0x010101ad',
+    'minHeight': '0x01010140',
+    'orientation': '0x010100c4',
+    'paddingStart': '0x010103b3',
+    'paddingTop': '0x010100d7',
+    'pathData': '0x01010405',
+    'radius': '0x010101a8',
+    'right': '0x010101af',
+    'scaleType': '0x0101011d',
+    'shape': '0x0101019a',
+    'singleLine': '0x0101015d',
+    'src': '0x01010119',
+    'state_pressed': '0x010100a7',
+    'text': '0x0101014f',
+    'textAllCaps': '0x0101038c',
+    'textAppearance': '0x01010034',
+    'tileMode': '0x01010201',
+    'tint': '0x01010121',
+    'top': '0x010101ae',
+    'viewportHeight': '0x01010403',
+    'viewportWidth': '0x01010402',
+    'visibility': '0x010100dc',
+    'width': '0x01010159',
+}
+FRAMEWORK_RESOURCES.update({resource_id: ('attr', name)
+                            for name, resource_id in FRAMEWORK_XML_ATTRIBUTE_IDS.items()})
+FRAMEWORK_RESOURCE_IDS = {value: key for key, value in FRAMEWORK_RESOURCES.items()}
+FRAMEWORK_SYMBOL_SOURCE = {
+    'status': 'finite_symbols_independently_checked',
+    'kind': 'Android public API constants and AOSP attribute definitions',
+    'references': [
+        'https://developer.android.com/reference/android/R.attr#colorAccent',
+        'https://developer.android.com/reference/android/R.attr#colorControlNormal',
+        'https://developer.android.com/reference/android/R.id#mask',
+        'https://developer.android.com/reference/android/R.color#white',
+        'https://developer.android.com/reference/android/R.integer#config_mediumAnimTime',
+        'https://developer.android.com/guide/topics/resources/string-resource#escaping_quotes',
+        'https://android.googlesource.com/platform/frameworks/base/+/f8b88cd8b842ebea15f4053b6800f3e6b010a6da/core/res/res/values/attrs.xml',
+    ],
+    'public_symbols_source': {
+        'project': 'AOSP platform/frameworks/base',
+        'revision': 'android-15.0.0_r1',
+        'path': 'core/res/res/values/public-final.xml',
+        'url': 'https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/core/res/res/values/public-final.xml',
+        'alternate_url': 'https://android.googlesource.com/platform/frameworks/base/+/android-15.0.0_r1/core/res/res/values/public-final.xml?format=TEXT',
+        'retrieved_bytes': 253180,
+        'sha256_of_raw_xml_bytes': 'c6e22e4bb074bede920e53a5032ada7f8e6d0ad02e8a6c767c796f565e0364a1',
+        'verification': 'Fetched pinned raw GitHub mirror via HTTP in memory; SHA-256 computed over exact response bytes; parsed XML public elements. Google source endpoint for same pinned revision also returned HTTP 200 (base64 representation).',
+    },
+    'attribute_selection': '52 android attribute names occurring in the 28 decoded res XML files; IDs independently read from pinned AOSP public symbols, then checked against original binary resource-map words by the strict verifier.',
+    'framework_values_loaded': False,
+}
+
+ENUM_ATTRIBUTES = {
+    'orientation': {'horizontal': 0, 'vertical': 1},
+    'layout_width': {'match_parent': -1, 'fill_parent': -1, 'wrap_content': -2},
+    'layout_height': {'match_parent': -1, 'fill_parent': -1, 'wrap_content': -2},
+    'tileMode': {'disabled': -1, 'clamp': 0, 'repeat': 1, 'mirror': 2},
+    'inputType': {'none': 0, 'text': 1},
+    'shape': {'rectangle': 0, 'oval': 1, 'line': 2, 'ring': 3},
+    'visibility': {'visible': 0, 'invisible': 1, 'gone': 2},
+    'scaleType': {'matrix': 0, 'fitXY': 1, 'fitStart': 2, 'fitCenter': 3, 'fitEnd': 4,
+                  'center': 5, 'centerCrop': 6, 'centerInside': 7},
+    'ellipsize': {'none': 0, 'start': 1, 'middle': 2, 'end': 3, 'marquee': 4},
+}
+GRAVITY_FLAGS = {'top': 0x30, 'bottom': 0x50, 'left': 3, 'right': 5,
+                 'center_vertical': 0x10, 'fill_vertical': 0x70,
+                 'center_horizontal': 1, 'fill_horizontal': 7, 'center': 0x11,
+                 'fill': 0x77, 'clip_vertical': 0x80, 'clip_horizontal': 8,
+                 'start': 0x00800003, 'end': 0x00800005}
+FLAG_ATTRIBUTES = {'gravity': GRAVITY_FLAGS, 'layout_gravity': GRAVITY_FLAGS}
+
+
+def _enum_value(attr_name: str, value: str, attr_namespace: str | None = ANDROID_NS) -> dict | None:
+    if attr_namespace != ANDROID_NS:
+        return None
+    if attr_name in ENUM_ATTRIBUTES and value in ENUM_ATTRIBUTES[attr_name]:
+        return {'kind': 'integer', 'value': ENUM_ATTRIBUTES[attr_name][value]}
+    table = FLAG_ATTRIBUTES.get(attr_name)
+    if table:
+        names = [part.strip() for part in value.split('|')]
+        if names and all(name in table for name in names):
+            result = 0
+            for name in names:
+                result |= table[name]
+            return {'kind': 'integer', 'value': result}
+    return None
+
+
+def resource_id_lookup(resource_ids: dict[str, dict] | None) -> dict[tuple[str, str], str]:
+    result = {}
+    for resource_id, identity in (resource_ids or {}).items():
+        key = (identity['type'], identity['name'])
+        require(key not in result or result[key] == resource_id, 'Ambiguous resource symbol')
+        result[key] = resource_id
+    return result
+
+
+def reference_value(kind: str, resource_id: str | None,
+                    resource_ids: dict[str, dict] | None = None,
+                    symbol: tuple[str, str] | None = None, framework: bool = False) -> dict:
+    identity = (resource_ids or {}).get(resource_id)
+    framework_identity = FRAMEWORK_RESOURCES.get(resource_id)
+    if identity:
+        symbol = (identity['type'], identity['name'])
+    elif framework_identity:
+        symbol = framework_identity
+    resolved = identity is not None or framework_identity is not None
+    if resource_id:
+        framework = int(resource_id, 16) >> 24 == 1
+    return {'kind': kind, 'resource_id': resource_id,
+            'resource_type': symbol[0] if symbol else None,
+            'resource_name': symbol[1] if symbol else None,
+            'resolved': resolved, 'unresolved_reference': not resolved,
+            'unresolved_framework': framework and not resolved}
+
+
+def float32(value: float) -> float:
+    require(math.isfinite(value), 'Non-finite XML numeric value')
+    result = struct.unpack('<f', struct.pack('<f', value))[0]
+    require(math.isfinite(result), 'XML numeric value overflows float32')
+    return result
+
+
+def decoded_xml_string(text: str) -> str:
+    # Apktool escapes resource string metacharacters. Do not collapse whitespace.
+    def unescape(match: re.Match) -> str:
+        char = match.group(1)
+        return {'n': '\n', 't': '\t', 'r': '\r'}.get(char, char)
+    return re.sub(r'\\([\\@?\'"ntr])', unescape, text)
+
+
+def text_xml_value(value: str, resource_ids: dict[str, dict] | None = None,
+                   attr_name: str | None = None, attr_namespace: str | None = ANDROID_NS,
+                   expected_kind: str | None = None) -> dict:
+    if expected_kind == 'string' and not value.lstrip().startswith(('@', '?')):
+        return {'kind': 'string', 'value': decoded_xml_string(value)}
+    text = value.strip()
+    if attr_name:
+        enum = _enum_value(attr_name, text, attr_namespace)
+        if enum:
+            return enum
+    if text in ('@null', '@empty'):
+        return {'kind': 'null', 'value': 'empty' if text == '@empty' else 'null'}
+    numeric_reference = re.fullmatch(r'([@?])(?:0[xX]([0-9a-fA-F]{1,8})|([0-9]+))', text)
+    if numeric_reference:
+        marker, hex_value, decimal = numeric_reference.groups()
+        raw = int(hex_value, 16) if hex_value else int(decimal)
+        require(raw <= 0xffffffff, 'XML resource ID exceeds uint32')
+        if marker == '@' and raw == 0:
+            return {'kind': 'null', 'value': 'null'}
+        return reference_value('attribute' if marker == '?' else 'reference', f'0x{raw:08x}', resource_ids)
+    match = re.fullmatch(r'([@?])(\+)?(?:(android):)?(?:(\w+)/)?([A-Za-z0-9_.]+)', text)
+    if match:
+        marker, creating, framework, value_type, name = match.groups()
+        if creating and marker != '@':
+            return {'kind': 'unresolved', 'text': text, 'reason': 'Invalid attribute reference creation syntax'}
+        if value_type is None and marker == '@':
+            return {'kind': 'unresolved', 'text': text, 'reason': 'reference without resource type'}
+        value_type = value_type or 'attr'
+        symbol = (value_type, name)
+        lookup = FRAMEWORK_RESOURCE_IDS if framework else resource_id_lookup(resource_ids)
+        return reference_value('attribute' if marker == '?' else 'reference', lookup.get(symbol),
+                               resource_ids, symbol, bool(framework))
+    if text.startswith(('@', '?')):
+        return {'kind': 'unresolved', 'text': text, 'reason': 'Unsupported unescaped resource reference syntax'}
+    if re.fullmatch(r'#[0-9a-fA-F]+', text) and len(text) in (4, 5, 7, 9):
+        digits = text[1:]
+        if len(digits) in (3, 4):
+            digits = ''.join(ch * 2 for ch in digits)
+        if len(digits) == 6:
+            digits = 'ff' + digits
+        return {'kind': 'color', 'value': '0x' + digits.lower()}
+    match = re.fullmatch(r'(-?(?:\d+(?:\.\d*)?|\.\d+))(dip|dp|sp|px|pt|in|mm)', text)
+    if match:
+        return {'kind': 'dimension', 'value': float32(float(match.group(1))),
+                'unit': 'dp' if match.group(2) == 'dip' else match.group(2)}
+    match = re.fullmatch(r'(-?(?:\d+(?:\.\d*)?|\.\d+))(%p?)', text)
+    if match:
+        return {'kind': 'fraction', 'value': float32(float(match.group(1)) / 100), 'unit': match.group(2)}
+    if text in ('true', 'false'):
+        return {'kind': 'boolean', 'value': text == 'true'}
+    if re.fullmatch(r'-?0[xX][0-9a-fA-F]+|-?\d+', text):
+        raw = int(text, 16 if 'x' in text.lower() else 10)
+        if 0x80000000 <= raw <= 0xffffffff:
+            raw -= 0x100000000
+        return {'kind': 'integer', 'value': raw}
+    if re.fullmatch(r'-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?', text):
+        return {'kind': 'float', 'value': float32(float(text))}
+    if attr_namespace == ANDROID_NS and attr_name in (ENUM_ATTRIBUTES.keys() | FLAG_ATTRIBUTES.keys()):
+        return {'kind': 'unresolved', 'text': text, 'reason': 'unsupported Android enum/flag symbol'}
+    return {'kind': 'string', 'value': decoded_xml_string(value)}
+
+
+def binary_xml_value(value: dict, strings: list[str], resource_ids: dict[str, dict] | None = None,
+                     attr_name: str | None = None, attr_namespace: str | None = ANDROID_NS) -> dict:
+    kind, raw = value['type'], value['data']
+    require(kind in VALUE_TYPES, f'Unsupported binary XML value type: 0x{kind:02x}')
+    if kind == 0:
+        require(raw in (0, 1), 'Unsupported binary XML null value')
+        return {'kind': 'null', 'value': 'empty' if raw else 'undefined'}
+    if kind == 3:
+        require(raw < len(strings), 'Binary XML string value index outside pool')
+        return {'kind': 'string', 'value': strings[raw]}
+    if kind in (1, 2):
+        if kind == 1 and raw == 0:
+            return {'kind': 'null', 'value': 'null'}
+        return reference_value('attribute' if kind == 2 else 'reference', f'0x{raw:08x}', resource_ids)
+    if kind == 4:
+        return {'kind': 'float', 'value': float32(struct.unpack('<f', struct.pack('<I', raw))[0])}
+    if kind in (5, 6):
+        units = DIMENSION_UNITS if kind == 5 else FRACTION_UNITS
+        unit = raw & 0xf
+        require(unit < len(units), 'Unsupported binary XML complex unit')
+        return {'kind': 'dimension' if kind == 5 else 'fraction', 'value': complex_float(raw), 'unit': units[unit]}
+    if kind == 0x12:
+        return {'kind': 'boolean', 'value': bool(raw)}
+    if kind in (0x1c, 0x1d, 0x1e, 0x1f):
+        return {'kind': 'color', 'value': f'0x{raw:08x}'}
+    return {'kind': 'integer', 'value': raw if raw < 0x80000000 else raw - 0x100000000}
+
+
+def xml_values_equal(left: dict, right: dict) -> bool:
+    if left['kind'] != right['kind'] or left['kind'] == 'unresolved':
+        return False
+    if left['kind'] in ('reference', 'attribute'):
+        return bool(left.get('resolved') and right.get('resolved') and left['resource_id'] == right['resource_id'])
+    return left == right
+
+
+def xml_nodes_equal(left: dict, right: dict) -> bool:
+    if left.get('tag') != right.get('tag') or len(left.get('attrs', [])) != len(right.get('attrs', [])):
+        return False
+    right_attrs = {(ns, name): value for ns, name, value in right.get('attrs', [])}
+    for ns, name, value in left.get('attrs', []):
+        other = right_attrs.get((ns, name))
+        if other is None or not xml_values_equal(value, other):
+            return False
+    left_children, right_children = left.get('children', []), right.get('children', [])
+    if len(left_children) != len(right_children):
+        return False
+    for child, other in zip(left_children, right_children):
+        if isinstance(child, dict) != isinstance(other, dict):
+            return False
+        if isinstance(child, dict):
+            if not xml_nodes_equal(child, other):
+                return False
+        elif child != other:
+            return False
+    return True
+
+
+def xml_tree_shape(node: dict) -> tuple:
+    return (node['tag'], tuple((ns, name) for ns, name, _ in node['attrs']),
+            tuple(xml_tree_shape(child) if isinstance(child, dict) else child for child in node['children']))
+
+
+def _xml_name(strings: list[str], index: int, optional: bool = True) -> str | None:
+    if optional and index == 0xffffffff:
+        return None
+    require(0 <= index < len(strings), 'Binary XML string index outside pool')
+    return strings[index]
+
+
+def parse_binary_xml(data: bytes, resource_ids: dict[str, dict] | None = None) -> dict:
+    kind, header_size, size = chunk_header(data, 0)
+    require(kind == 3 and header_size == 8 and size == len(data), 'Invalid binary XML header')
+    strings, resource_map = None, None
+    offset, node_count = header_size, 0
+    root, stack, namespaces, attributes = None, [], [], []
+    special_attributes = []
+    while offset < size:
+        chunk_kind, child_header, child_size = chunk_header(data, offset, size)
+        end = offset + child_size
+        if chunk_kind == 1:
+            require(strings is None and root is None, 'Duplicate/misplaced binary XML string pool')
+            strings = string_pool(data, offset, size)
+        elif chunk_kind == 0x180:
+            require(strings is not None and resource_map is None and root is None and child_header == 8,
+                    'Invalid binary XML resource map')
+            require((child_size - 8) % 4 == 0 and (child_size - 8) // 4 <= len(strings),
+                    'Invalid binary XML resource map size')
+            resource_map = list(struct.unpack_from(f'<{(child_size - 8) // 4}I', data, offset + 8))
+        else:
+            require(strings is not None and child_header == 16 and child_size >= 16,
+                    'Invalid binary XML node header')
+            if chunk_kind in (0x100, 0x101):
+                require(child_size == 24, 'Invalid binary XML namespace chunk')
+                prefix, uri = struct.unpack_from('<II', data, offset + 16)
+                _xml_name(strings, prefix)
+                _xml_name(strings, uri, False)
+                if chunk_kind == 0x100:
+                    namespaces.append((prefix, uri, len(stack)))
+                else:
+                    require(namespaces and namespaces[-1] == (prefix, uri, len(stack)),
+                            'Unmatched binary XML namespace end')
+                    namespaces.pop()
+            elif chunk_kind == 0x102:
+                require(child_size >= 36, 'Truncated binary XML element')
+                namespace, name, attr_start, attr_size, attr_count, id_index, class_index, style_index = struct.unpack_from(
+                    '<IIHHHHHH', data, offset + 16)
+                require(attr_size == 20 and attr_start == 20 and max(id_index, class_index, style_index) <= attr_count,
+                        'Invalid binary XML attribute layout')
+                attributes_start = offset + 16 + attr_start
+                require(attributes_start + attr_count * attr_size == end, 'Binary XML attributes outside element chunk')
+                tag = (_xml_name(strings, namespace), _xml_name(strings, name, False))
+                attrs, evidence, seen_attrs = [], [], set()
+                for index in range(attr_count):
+                    at = attributes_start + index * attr_size
+                    attr_ns_index, attr_name_index, raw_index = struct.unpack_from('<III', data, at)
+                    attr_ns = _xml_name(strings, attr_ns_index)
+                    attr_name = _xml_name(strings, attr_name_index, False)
+                    require((attr_ns, attr_name) not in seen_attrs, 'Duplicate binary XML attribute')
+                    seen_attrs.add((attr_ns, attr_name))
+                    typed = typed_value(data, at + 12, strings)
+                    canonical = binary_xml_value(typed, strings, resource_ids, attr_name, attr_ns)
+                    attrs.append((attr_ns, attr_name, canonical))
+                    evidence.append({'namespace': attr_ns, 'name': attr_name,
+                                     'name_resource_id': f'0x{resource_map[attr_name_index]:08x}'
+                                         if resource_map is not None and attr_name_index < len(resource_map) else None,
+                                     'typed_value': typed, 'raw_text': _xml_name(strings, raw_index),
+                                     'normalized': canonical})
+                element = {'tag': tag, 'attrs': sorted(attrs, key=lambda item: (item[0] or '', item[1])), 'children': []}
+                if stack:
+                    parent, parent_path = stack[-1]
+                    path = parent_path + '/' + str(len(parent['children']))
+                    parent['children'].append(element)
+                else:
+                    require(root is None, 'Multiple binary XML roots')
+                    root, path = element, 'root'
+                attributes.extend({'node_path': path, **row} for row in evidence)
+                for role, namespace, slot in (('id', ANDROID_NS, id_index), ('class', None, class_index),
+                                              ('style', None, style_index)):
+                    expected_slot = next((i + 1 for i, (ns, name, _) in enumerate(attrs)
+                                          if (ns, name) == (namespace, role)), 0)
+                    special_attributes.append({'node_path': path, 'role': role, 'index': slot,
+                                               'expected_index': expected_slot, 'matches': slot == expected_slot})
+                stack.append((element, path))
+                node_count += 1
+            elif chunk_kind == 0x103:
+                require(stack and child_size == 24, 'Unmatched/truncated binary XML end element')
+                namespace, name = struct.unpack_from('<II', data, offset + 16)
+                current, _ = stack.pop()
+                require(current['tag'] == (_xml_name(strings, namespace), _xml_name(strings, name, False)),
+                        'Binary XML element nesting mismatch')
+            elif chunk_kind == 0x104:
+                require(stack and child_size == 28, 'Invalid binary XML cdata')
+                text_index = struct.unpack_from('<I', data, offset + 16)[0]
+                text = _xml_name(strings, text_index, False)
+                typed = typed_value(data, offset + 20, strings)
+                require(typed['type'] == 3, 'Unsupported binary XML cdata typed value')
+                require(strings[typed['data']] == text, 'Binary XML cdata string differs from typed value')
+                children = stack[-1][0]['children']
+                if children and isinstance(children[-1], str):
+                    children[-1] += text
+                else:
+                    children.append(text)
+            else:
+                raise ValueError(f'Unsupported binary XML chunk: 0x{chunk_kind:04x}')
+        offset = end
+    require(strings is not None and root is not None and not stack and not namespaces, 'Incomplete binary XML tree')
+    return {'root': root, 'string_count': len(strings), 'node_count': node_count, 'attributes': attributes,
+            'special_attribute_checks': special_attributes,
+            'unresolved_framework_references': sum(row['normalized'].get('unresolved_framework', False) for row in attributes),
+            'unresolved_references': sum(row['normalized'].get('unresolved_reference', False) for row in attributes)}
+
+
+def parse_text_xml(data: bytes, resource_ids: dict[str, dict] | None = None,
+                   expected_root: dict | None = None) -> dict:
+    root_element = ET.fromstring(data)
+    attributes = []
+
+    def split_name(name: str) -> tuple[str | None, str]:
+        return tuple(name[1:].split('}', 1)) if name.startswith('{') else (None, name)
+
+    def convert(element: ET.Element, path: str, expected: dict | None) -> dict:
+        attrs = []
+        expected_attrs = {(ns, name): value for ns, name, value in expected['attrs']} if expected else {}
+        for key, value in element.attrib.items():
+            attr_ns, attr_name = split_name(key)
+            expected_kind = expected_attrs.get((attr_ns, attr_name), {}).get('kind')
+            canonical = text_xml_value(value, resource_ids, attr_name, attr_ns, expected_kind)
+            attrs.append((attr_ns, attr_name, canonical))
+            attributes.append({'node_path': path, 'namespace': attr_ns, 'name': attr_name,
+                               'text': value, 'normalized': canonical})
+        children = []
+        expected_children = expected['children'] if expected else []
+
+        def append_text(text: str | None) -> None:
+            index = len(children)
+            expected_text = index < len(expected_children) and isinstance(expected_children[index], str)
+            if text and (text.strip() or expected_text):
+                children.append(decoded_xml_string(text))
+
+        append_text(element.text)
+        for child in list(element):
+            index = len(children)
+            child_expected = expected_children[index] if index < len(expected_children) else None
+            children.append(convert(child, path + '/' + str(index), child_expected if isinstance(child_expected, dict) else None))
+            append_text(child.tail)
+        return {'tag': split_name(element.tag), 'attrs': sorted(attrs, key=lambda item: (item[0] or '', item[1])), 'children': children}
+
+    root = convert(root_element, 'root', expected_root)
+    return {'root': root, 'node_count': sum(1 for _ in root_element.iter()), 'attributes': attributes,
+            'unresolved_framework_references': sum(row['normalized'].get('unresolved_framework', False) for row in attributes),
+            'unresolved_references': sum(row['normalized'].get('unresolved_reference', False) for row in attributes)}
+
+
+def xml_attribute_name_identity(row: dict, resource_ids: dict[str, dict] | None) -> dict:
+    resource_id, name, namespace = row['name_resource_id'], row['name'], row['namespace']
+    if namespace == ANDROID_NS:
+        expected = FRAMEWORK_XML_ATTRIBUTE_IDS.get(name)
+        if expected is None or resource_id in (None, '0x00000000'):
+            return {'status': 'unresolved', 'expected_id': expected, 'actual_id': resource_id,
+                    'reason': 'Android attribute requires an independently known name/ID and resource map'}
+        return {'status': 'equal' if expected == resource_id else 'different',
+                'expected_id': expected, 'actual_id': resource_id}
+    if resource_id in (None, '0x00000000'):
+        return {'status': 'not_compiled_resource_attribute', 'actual_id': resource_id}
+    identity = (resource_ids or {}).get(resource_id)
+    if identity is None:
+        return {'status': 'unresolved', 'actual_id': resource_id, 'reason': 'Unresolved attribute resource map ID'}
+    return {'status': 'equal' if identity['type'] == 'attr' and identity['name'] == name else 'different',
+            'actual_id': resource_id, 'resource': identity}
+
+
+def compare_binary_xml(original: bytes, decoded: bytes,
+                       resource_ids: dict[str, dict] | None = None, *, strict_resource_map: bool = False) -> dict:
+    binary = parse_binary_xml(original, resource_ids)
+    text = parse_text_xml(decoded, resource_ids, binary['root'])
+    text_attrs = {(r['node_path'], r['namespace'], r['name']): r for r in text['attributes']}
+    checks = []
+    for row in binary['attributes']:
+        other = text_attrs.pop((row['node_path'], row['namespace'], row['name']), None)
+        equal = other is not None and xml_values_equal(row['normalized'], other['normalized'])
+        unresolved = (row['normalized'].get('unresolved_reference') or row['normalized']['kind'] == 'unresolved'
+                      or (other and (other['normalized'].get('unresolved_reference') or other['normalized']['kind'] == 'unresolved')))
+        name_identity = xml_attribute_name_identity(row, resource_ids)
+        known_different = other is None
+        if other:
+            left, right = row['normalized'], other['normalized']
+            if left['kind'] != right['kind']:
+                known_different = 'unresolved' not in (left['kind'], right['kind'])
+            elif left['kind'] in ('reference', 'attribute'):
+                known_different = bool(left.get('resource_id') and right.get('resource_id')
+                                       and left['resource_id'] != right['resource_id'])
+            elif left['kind'] != 'unresolved':
+                known_different = not equal
+        if strict_resource_map and name_identity['status'] not in ('equal', 'not_compiled_resource_attribute'):
+            equal = False
+            unresolved = unresolved or name_identity['status'] == 'unresolved'
+            known_different = known_different or name_identity['status'] == 'different'
+        checks.append({**row, 'decoded_text': other['text'] if other else None,
+                       'decoded_normalized': other['normalized'] if other else None, 'name_identity': name_identity,
+                       'status': 'equal' if equal else ('different' if known_different or not unresolved else 'unresolved')})
+    for row in text_attrs.values():
+        checks.append({'node_path': row['node_path'], 'namespace': row['namespace'], 'name': row['name'],
+                       'decoded_text': row['text'], 'decoded_normalized': row['normalized'], 'status': 'extra_decoded_attribute'})
+    tree_equal = xml_nodes_equal(binary['root'], text['root'])
+    identity_verified = all(row.get('name_identity', {}).get('status') in ('equal', 'not_compiled_resource_attribute') for row in checks)
+    special_verified = all(row['matches'] for row in binary['special_attribute_checks'])
+    equal = tree_equal and ((identity_verified and special_verified) if strict_resource_map else True)
+    shape_equal = xml_tree_shape(binary['root']) == xml_tree_shape(text['root'])
+    different = (not shape_equal or (strict_resource_map and not special_verified)
+                 or any(row['status'] not in ('equal', 'unresolved') for row in checks))
+    status = 'equal' if equal else ('different' if different else 'unresolved')
+    return {'semantic_equal': equal, 'normalized_tree_equal': tree_equal, 'tree_structure_equal': shape_equal,
+            'strict_resource_map': strict_resource_map, 'resource_map_identity_verified': identity_verified,
+            'special_attribute_indices_verified': special_verified, 'special_attribute_checks': binary['special_attribute_checks'],
+            'binary_normalized_tree_sha256': sha256(json.dumps(binary['root'], ensure_ascii=False, sort_keys=True).encode('utf-8')),
+            'decoded_normalized_tree_sha256': sha256(json.dumps(text['root'], ensure_ascii=False, sort_keys=True).encode('utf-8')),
+            'resource_map_attributes_checked': sum(row.get('name_identity', {}).get('status') != 'not_compiled_resource_attribute' for row in checks),
+            'non_resource_attributes': sum(row.get('name_identity', {}).get('status') == 'not_compiled_resource_attribute' for row in checks),
+            'status': status,
+            'binary_node_count': binary['node_count'], 'decoded_node_count': text['node_count'],
+            'binary_string_count': binary['string_count'], 'attribute_count': len(binary['attributes']),
+            'attribute_checks': checks,
+            'unresolved_framework_references': binary['unresolved_framework_references'] + text['unresolved_framework_references'],
+            'unresolved_references': binary['unresolved_references'] + text['unresolved_references'],
+            'comparison': 'XML tree/order, namespace URI and typed attribute identities/values; exact strings and float32 numeric values; formatting-only inter-element whitespace ignored'}
 
 
 def decoded_relative_path(record: dict) -> PurePosixPath:
@@ -358,21 +1005,80 @@ def check_public_identities(identities: list[dict], public_data: bytes) -> list[
             for r in identities]
 
 
+def resource_table_value_evidence(table: dict) -> dict:
+    """Keep every parsed variant while sharing repeated identities/config bytes."""
+    configurations = sorted({row['config_hex'] for row in table['resource_values']})
+    config_ids = {value: index for index, value in enumerate(configurations)}
+    variants = []
+    reference_checks = []
+    bag_parent_checks, bag_map_name_checks = [], []
+    resource_ids = {row['id']: row for row in table['resource_identities']}
+    for row in table['resource_values']:
+        config_id = config_ids[row['config_hex']]
+        if row['kind'] == 'complex':
+            parent = row['parent_id']
+            bag_parent_checks.append({'id': row['id'], 'configuration_index': config_id, 'parent_id': parent,
+                                      'identity': reference_value('reference', parent, resource_ids)
+                                                  if parent != '0x00000000' else None})
+            for index, item in enumerate(row['maps']):
+                bag_map_name_checks.append({'id': row['id'], 'configuration_index': config_id, 'map_index': index,
+                                            'name_id': item['name_id'],
+                                            'identity': ({'kind': 'attribute_metadata', 'name': 'ATTR_TYPE', 'resolved': True}
+                                                         if row['type'] == 'attr' and item['name_id'] == '0x01000000'
+                                                         else reference_value('reference', item['name_id'], resource_ids))})
+        variant = {key: value for key, value in row.items()
+                   if key not in ('type', 'name', 'density', 'sdk', 'config_hex')}
+        variant['configuration_index'] = config_id
+        variants.append(variant)
+        values = [row['value']] if row['kind'] == 'simple' else [item['value'] for item in row['maps']]
+        for index, value in enumerate(values):
+            if value['type'] in (1, 2):
+                reference_checks.append({'id': row['id'], 'configuration_index': config_id,
+                                         'map_index': index if row['kind'] == 'complex' else None,
+                                         'value': value})
+    simple = sum(row['kind'] == 'simple' for row in variants)
+    maps = sum(len(row.get('maps', [])) for row in variants)
+    require(len(variants) == table['entry_variants'], 'Parsed variant coverage mismatch')
+    require(simple + maps == sum(table['value_type_counts'].values()), 'Parsed typed value coverage mismatch')
+    return {
+        'status': 'parsed_not_compared_to_decoded_values',
+        'simple_entry_variants': simple, 'complex_entry_variants': len(variants) - simple,
+        'complex_map_values': maps, 'typed_value_count': simple + maps,
+        'value_type_counts': table['value_type_counts'],
+        'all_variants_parsed': True, 'all_values_compared_to_decoded_values': False,
+        'unresolved_framework_value_references': sum(row['value'].get('unresolved_framework', False) for row in reference_checks),
+        'unresolved_value_references': sum(row['value'].get('unresolved_reference', False) for row in reference_checks),
+        'reference_checks': reference_checks,
+        'bag_parent_checks': bag_parent_checks, 'bag_map_name_checks': bag_map_name_checks,
+        'unresolved_framework_bag_parents': sum(row['identity'].get('unresolved_framework', False)
+                                               for row in bag_parent_checks if row['identity']),
+        'unresolved_framework_map_names': sum(row['identity'].get('unresolved_framework', False)
+                                             for row in bag_map_name_checks),
+        'complex_entries_by_type': dict(sorted(Counter(row['type'] for row in table['resource_values']
+                                                       if row['kind'] == 'complex').items())),
+        'identities': table['resource_identities'],
+        'configurations': [{'index': index, 'config_hex': value} for index, value in enumerate(configurations)],
+        'variants': variants,
+        'global_string_pool': table['global_string_pool'],
+        'unhandled_package_chunks': table['unhandled_package_chunks'],
+        'boundary': 'Raw typed words, exact string text, signed/complex numbers, bag parents and ordered maps are parsed. No comparison with decoded values*/XML, style inheritance evaluation, Android framework value dereference, compiled chunk roundtrip or runtime rendering is claimed.'}
+
+
 def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                      expected_sha256: str = EXPECTED_APK_SHA256) -> dict:
     require(expected_sha256.lower() == EXPECTED_APK_SHA256, 'This verifier is pinned to the designated original APK')
     before = file_sha256(apk)
     require(before == expected_sha256.lower(), 'APK SHA-256 does not match designated original; no parsing performed')
-    inventory = json.loads(extended(inventory_path).read_text(encoding='utf-8'))
+    inventory_data = extended(inventory_path).read_bytes()
+    inventory = json.loads(inventory_data)
     require(inventory['artifact_sha256'] == before and inventory['artifact_size'] == extended(apk).stat().st_size,
             'Binary inventory describes another input')
     inventory_entries = {r['path']: r for r in inventory['entries']}
     require(len(inventory_entries) == len(inventory['entries']), 'Duplicate paths in binary inventory')
     public_path = decoded_root / 'res/values/public.xml'
     public_before = file_sha256(public_path)
-    members = []
-    mappings = []
-    with zipfile.ZipFile(extended(apk)) as archive:
+    members, mappings, xml_checks = [], [], []
+    with zipfile.ZipFile(extended(apk), 'r') as archive:
         infos = archive.infolist()
         require(len({i.filename for i in infos}) == len(infos), 'Duplicate APK ZIP member names')
         for info in infos:
@@ -394,6 +1100,7 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                             'inventory_size': baseline['size'], 'inventory_sha256': baseline['sha256'],
                             'matches_inventory': matches})
         table = parse_resource_table(contents['resources.arsc'])
+        resource_ids = {r['id']: r for r in table['resource_identities']}
         public_checks = check_public_identities(table['resource_identities'], extended(public_path).read_bytes())
         require({r['apk_member'] for r in table['file_records']} == names, 'Resource table file paths differ from res ZIP members')
         for record in table['file_records']:
@@ -405,6 +1112,11 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                     'original_member_sha256': sha256(raw), 'decoded_file_sha256': sha256(data), 'bytes_equal': raw == data}
             if record['apk_member'].endswith(('.png', '.webp')):
                 item['image'] = compare_image(raw, data, record['apk_member'].endswith('.9.png'))
+            elif record['apk_member'].endswith('.xml'):
+                check = compare_binary_xml(raw, data, resource_ids, strict_resource_map=True)
+                xml_checks.append({**{key: item[key] for key in ('apk_member', 'id', 'decoded_path',
+                                                                 'original_member_sha256', 'decoded_file_sha256')}, **check})
+                item['xml_status'] = check['status']
             mappings.append(item)
     require(len({r['decoded_path'] for r in mappings}) == len(mappings), 'File mappings are not one-to-one')
     ninepatches = [{**{key: row[key] for key in ('apk_member', 'id', 'type', 'name', 'density', 'sdk', 'decoded_path',
@@ -412,20 +1124,34 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                    for row in mappings if row['apk_member'].endswith('.9.png')]
     after = file_sha256(apk)
     require(before == after and public_before == file_sha256(public_path), 'Source APK/public.xml changed during verification')
+    require(sha256(inventory_data) == file_sha256(inventory_path), 'Binary inventory changed during verification')
+    require(all(file_sha256(decoded_root.joinpath(*PurePosixPath(row['decoded_path']).parts)) == row['decoded_file_sha256']
+                for row in mappings), 'Decoded resource changed during verification')
     image_rows = [row for row in mappings if 'image' in row]
     public_matches = sum(r['matches'] for r in public_checks)
     nine_keys = ('rgba_pixels_equal', 'stretch_x_equal', 'stretch_y_equal', 'padding_equal',
                  'border_only_opaque_black_or_transparent', 'corners_transparent', 'png_crc_verified_both_files')
-    checks_passed = public_matches == len(public_checks) and all(r['image']['rgba_pixels_equal'] for r in image_rows)
-    checks_passed = checks_passed and all(all(row[key] for key in nine_keys) for row in ninepatches)
+    legacy_passed = public_matches == len(public_checks) and all(r['image']['rgba_pixels_equal'] for r in image_rows)
+    legacy_passed = legacy_passed and all(all(row[key] for key in nine_keys) for row in ninepatches)
+    xml_equal = sum(row['semantic_equal'] for row in xml_checks)
+    xml_total = sum(row['apk_member'].endswith('.xml') for row in mappings)
+    all_xml_equal = bool(xml_total) and len(xml_checks) == xml_total and xml_equal == xml_total
+    unresolved_xml = sum(row['status'] == 'unresolved' for row in xml_checks)
+    value_evidence = resource_table_value_evidence(table)
+    xml_different = sum(row['status'] == 'different' for row in xml_checks)
+    result = 'passed' if legacy_passed and all_xml_equal else ('failed' if not legacy_passed or xml_different else 'incomplete')
     import PIL
     return {
-        'schema_version': 1, 'result': 'passed' if checks_passed else 'failed',
-        'scope': 'Static member/identity mapping, image pixels and NinePatch markers; no extraction/build/runtime execution.',
+        'schema_version': 2, 'result': result,
+        'scope': 'Static member/identity mapping, image pixels/NinePatch markers, compiled XML normalization and typed resource-table parsing; no extraction/build/runtime execution. Parsed values are not verified against decoded values.',
+        'check_results': {'legacy_mapping_images_ninepatch': 'passed' if legacy_passed else 'failed',
+                          'binary_xml_normalization': 'passed' if all_xml_equal else ('failed' if xml_different else 'incomplete'),
+                          'resource_values_against_decoded_values': 'not_performed'},
         'input': {'apk_name': apk.name, 'apk_size': extended(apk).stat().st_size, 'apk_sha256_before': before,
                   'apk_sha256_after': after, 'expected_apk_sha256': expected_sha256, 'source_unchanged': before == after,
-                  'inventory': 'evidence/apk-inventory.json', 'decoded_root': 'rebuild/apktool',
-                  'decoded_public_xml_sha256': public_before},
+                  'inventory': 'evidence/apk-inventory.json', 'inventory_sha256': sha256(inventory_data),
+                  'decoded_root': 'rebuild/apktool', 'decoded_public_xml_sha256': public_before,
+                  'decoded_mapped_resources_unchanged': True},
         'dependencies': {'python': platform.python_version(), 'pillow': PIL.__version__},
         'reproduce': {'command': 'python -B tools/verify_resources.py <original.apk> --expected-sha256 ' + EXPECTED_APK_SHA256,
                       'optional_report_argument': '--output <report.json>', 'dependency': 'Python 3.11+ and Pillow',
@@ -435,22 +1161,44 @@ def verify_resources(apk: Path, decoded_root: Path, inventory_path: Path,
                     'unique_decoded_files_mapped': len({r['decoded_path'] for r in mappings}),
                     'public_ids': len(public_checks), 'public_id_type_name_matches': public_matches,
                     'typed_entry_variants': table['entry_variants'], 'unique_configurations': table['unique_configuration_count'],
+                    'simple_entry_variants_parsed': value_evidence['simple_entry_variants'],
+                    'complex_entry_variants_parsed': value_evidence['complex_entry_variants'],
+                    'complex_map_values_parsed': value_evidence['complex_map_values'],
+                    'typed_values_parsed': value_evidence['typed_value_count'],
                     'ordinary_images_member_sha_equal': sum(r['bytes_equal'] for r in image_rows if not r['apk_member'].endswith('.9.png')),
-                    'binary_xml_files_mapped': sum(r['apk_member'].endswith('.xml') for r in mappings),
+                    'binary_xml_files_mapped': xml_total, 'binary_xml_files_compared': len(xml_checks),
+                    'binary_xml_semantic_equal': xml_equal, 'binary_xml_unresolved': unresolved_xml,
+                    'binary_xml_different': sum(row['status'] == 'different' for row in xml_checks),
+                    'binary_xml_attributes_checked': sum(row['attribute_count'] for row in xml_checks),
+                    'binary_xml_resource_map_identities_verified': sum(row['resource_map_identity_verified'] for row in xml_checks),
+                    'binary_xml_compiled_attribute_identities_checked': sum(row['resource_map_attributes_checked'] for row in xml_checks),
+                    'binary_xml_non_resource_attributes': sum(row['non_resource_attributes'] for row in xml_checks),
+                    'binary_xml_special_attribute_checks': sum(len(row['special_attribute_checks']) for row in xml_checks),
+                    'binary_xml_special_attribute_indices_verified': sum(row['special_attribute_indices_verified'] for row in xml_checks),
+                    'binary_xml_unresolved_framework_references': sum(row['unresolved_framework_references'] for row in xml_checks),
                     'ninepatch_count': len(ninepatches),
                     **{'ninepatch_' + key: sum(r[key] for r in ninepatches) for key in nine_keys},
                     'ninepatch_png_files_crc_verified': len(ninepatches) * 2},
         'resource_table': {'packages': table['packages'], 'type_chunk_flags': table['type_chunk_flags'],
-                           'resources_arsc_sha256': sha256(contents['resources.arsc'])},
+                          'resources_arsc_sha256': sha256(contents['resources.arsc']), 'value_evidence': value_evidence},
+        'xml_normalization': {'framework_symbol_source': FRAMEWORK_SYMBOL_SOURCE,
+                              'framework_symbols': [{'id': key, 'type': value[0], 'name': value[1]}
+                                                    for key, value in sorted(FRAMEWORK_RESOURCES.items())],
+                              'framework_attribute_ids': FRAMEWORK_XML_ATTRIBUTE_IDS,
+                              'enum_attributes': ENUM_ATTRIBUTES, 'flag_attributes': FLAG_ATTRIBUTES,
+                              'checks': xml_checks,
+                              'boundary': 'Compiled attribute IDs are independently checked; attributes without a compiled ID outside the Android namespace are compared by literal namespace/local name and counted separately. Only string-typed CDATA is supported. Finite framework symbol identities only; no framework value dereference. Unknown symbols/IDs and unsupported enum/flag names cannot compare equal. Resource-table values*/XML and AndroidManifest.xml are outside these compiled res/*.xml checks.'},
         'member_inventory_checks': members, 'public_id_checks': public_checks,
         'resource_mappings': mappings, 'ninepatch_checks': ninepatches,
         'remaining_uncertainties': {
-            'binary_xml_content_normalization_verified': False,
+            'binary_xml_content_normalization_verified': all_xml_equal,
             'all_resource_table_values_and_bags_verified_against_decoded_values': False,
+            'framework_resource_values_dereferenced': False,
+            'manifest_binary_xml_normalization_verified': False,
             'ninepatch_compiled_chunk_roundtrip_verified': False,
             'android_runtime_rendering_verified': False,
             'cross_density_resampling_verified': False,
-            'note': 'Matching RGBA interiors/stretch/padding does not prove compiled npTc color tables/npOl bytes, full resource semantics, or runtime equivalence.'}
+            'note': 'XML normalization proves equality only within the documented static comparison scope. Parsing all typed table entries/bags does not prove decoded values, inherited styles, framework values, compiled npTc/npOl bytes or Android runtime equivalence.'}
     }
 
 
@@ -470,12 +1218,12 @@ def main() -> int:
         report = verify_resources(args.apk, args.decoded_root, args.inventory, args.expected_sha256)
         text = json.dumps(report, ensure_ascii=False, indent=2) + '\n'
         if args.output:
-            extended(args.output).write_text(text, encoding='utf-8')
+            extended(args.output).write_text(text, encoding='utf-8', newline='\n')
             print(json.dumps({'result': report['result'], 'output': args.output.name, 'summary': report['summary']}, ensure_ascii=False))
         else:
             print(text)
         return 0 if report['result'] == 'passed' else 1
-    except (OSError, ValueError, KeyError, struct.error, ET.ParseError, zipfile.BadZipFile, ImportError) as error:
+    except (OSError, ValueError, KeyError, OverflowError, struct.error, ET.ParseError, zipfile.BadZipFile, ImportError) as error:
         print(f'ERROR: {error}', file=sys.stderr)
         return 1
 

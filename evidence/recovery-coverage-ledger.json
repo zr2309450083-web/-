@@ -1,9 +1,9 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "ledger_name": "MajsoulMax Hook 0.9.8 recovery coverage ledger",
   "phase": "第3–5工作日：全量恢复",
   "generated_date": "2026-12-03",
-  "status": "static_source_and_coverage_audit_completed",
+  "status": "static_resource_xml_normalization_and_typed_value_evidence_completed_with_open_boundaries",
   "scope": "以指定原始 APK 为只读唯一输入，复核 recovery-v0.9.8 中 DEX、Smali、资源、Lua、原生库和元数据的来源、覆盖与缺口；不把测试 APK 阅读稿当作原始源码。",
   "source_policy": {
     "primary": {
@@ -27,7 +27,7 @@
     "maintenance_branch": "recovery-v0.9.8",
     "head": "c7ad57fa6d5fe223643faf9b3a365a0a5eb751e6",
     "working_tree_at_audit": "clean at phase start, before the five new audit files were created",
-    "working_tree_at_phase_close": "five untracked audit files only; no tracked-file or staged changes",
+    "working_tree_at_phase_close": "The five initial audit files were committed locally in c88a5a9ac1d6305c0e438b8c0bb0350e55fded9a; resource follow-up is an uncommitted local candidate.",
     "phase_new_files": [
       "docs/RECOVERY_COVERAGE_LEDGER.md",
       "evidence/recovery-coverage-ledger.json",
@@ -37,9 +37,27 @@
     ],
     "decompiled_v0_9_8_branch": "absent locally and remotely; not recreated",
     "release_or_other_remote_objects": "not touched",
-    "gradle_modules": [":core"],
+    "gradle_modules": [
+      ":core"
+    ],
     "app_module": "not present; reserved for the later第6–10工作日维护工程阶段",
-    "state_evidence": "handoff-2026-12-03T06-22-09-905Z-6ca7b7d2.md:13-15,61-65"
+    "state_evidence": "handoff-2026-12-03T06-22-09-905Z-6ca7b7d2.md:13-15,61-65",
+    "resource_followup": {
+      "base_head": "c88a5a9ac1d6305c0e438b8c0bb0350e55fded9a",
+      "origin_tracking_head": "c7ad57fa6d5fe223643faf9b3a365a0a5eb751e6",
+      "ahead_commits": 1,
+      "followup_committed": false,
+      "pushed": false,
+      "app_build_started": false,
+      "candidate_files": [
+        "tools/verify_resources.py",
+        "tests/test_verify_resources.py",
+        "tests/test_resource_report.py",
+        "evidence/resource-verification.json",
+        "evidence/recovery-coverage-ledger.json",
+        "docs/RECOVERY_COVERAGE_LEDGER.md"
+      ]
+    }
   },
   "inventory": {
     "apk_zip_entries": 147,
@@ -152,7 +170,7 @@
       "boundary": "assets/lspatch/so 下的四个库虽被 assets 哈希覆盖，但不在 native-report.json 的 lib/ ELF 静态分析范围内；预编译 .so 不能还原原始 Rust/C++ 源码或构建工程。"
     },
     "resources_and_manifest": {
-      "status": "resource_path_id_and_ninepatch_metadata_verified_xml_and_values_semantics_open",
+      "status": "resource_mapping_ninepatch_and_compiled_xml_normalization_verified_table_values_parsed_not_compared",
       "apk_res_members": 47,
       "decoded_res_files": 147,
       "resource_table": {
@@ -182,22 +200,70 @@
       "xml": {
         "apk_compiled_xml_members": 28,
         "resource_path_mapping_closed": true,
-        "binary_xml_to_decoded_text_content_normalization_verified": false,
+        "binary_xml_to_decoded_text_content_normalization_verified": true,
         "known_decoded_xml_members_with_different_bytes": [
           "res/color/vector_tint_color.xml",
           "res/color/vector_tint_theme_color.xml"
+        ],
+        "compiled_xml_files_compared": 28,
+        "normalized_equal": 28,
+        "attribute_checks": 253,
+        "compiled_attribute_identity_checks": 244,
+        "non_resource_attribute_literals": 9,
+        "special_attribute_index_checks": 219,
+        "resource_map_identities_verified_files": 28,
+        "unresolved_framework_references_in_compiled_res_xml": 0,
+        "comparison_scope": "Tree/order, namespace URIs, independently verified resource-map attribute IDs, typed values, exact strings, float32 values, Android enum/flag words, @null and finite framework symbol identities.",
+        "framework_values_dereferenced": false,
+        "scope_excludes": [
+          "AndroidManifest.xml",
+          "decoded values*/XML",
+          "style inheritance",
+          "runtime rendering"
         ]
       },
       "resources_arsc": {
         "present_in_apk": true,
         "used_for_resource_id_name_config_and_file_path_mapping": true,
         "decoded_as_same_zip_member": false,
-        "all_simple_and_complex_values_semantics_verified": false
+        "all_simple_and_complex_values_semantics_verified": false,
+        "typed_value_status": "parsed_not_compared_to_decoded_values",
+        "all_entry_variants_parsed": true,
+        "entry_variants": 7533,
+        "simple_entry_variants": 7498,
+        "complex_entry_variants": 35,
+        "complex_entries_by_type": {
+          "attr": 18,
+          "style": 17
+        },
+        "complex_map_values": 46,
+        "typed_value_count": 7544,
+        "value_type_counts": {
+          "attribute": 1,
+          "boolean": 95,
+          "color_argb8": 10,
+          "color_rgb8": 2,
+          "dimension": 23,
+          "int_dec": 26,
+          "reference": 16,
+          "string": 7371
+        },
+        "unresolved_framework_value_references": 4,
+        "unresolved_framework_bag_parents": 7,
+        "unresolved_framework_map_names": 20,
+        "bag_parent_and_ordered_maps_preserved": true,
+        "unhandled_package_chunks": [],
+        "global_string_pool": {
+          "string_count": 6048,
+          "style_count": 0,
+          "style_spans_decoded": false
+        }
       },
       "manifest": {
         "decoded_present": true,
         "decoded_xml_bytes_equal_to_binary_apk_member": false,
-        "package": "com.yefeng.majmax.hookprobe"
+        "package": "com.yefeng.majmax.hookprobe",
+        "binary_xml_normalization_verified": false
       },
       "evidence": [
         "publish-repo/evidence/resource-verification.json",
@@ -205,7 +271,56 @@
         "publish-repo/evidence/rebuild-verification.json:7-8",
         "publish-repo/docs/RECOVERY.md:19-29"
       ],
-      "gap": "47/47资源路径/ID/配置映射和NinePatch内部像素、伸缩区及padding标记已核验。仍未归一化比较全部二进制XML与解码文本、未核对resources.arsc所有simple/bag value、未验证重编译后的npTc/npOl chunk字节及Android运行时渲染。"
+      "gap": "47/47资源路径、283/283 public标识和12/12 NinePatch静态证据保持不变；28/28编译res XML的结构、属性resource-map身份和typed值已在限定静态范围内归一化通过。resources.arsc全部7533 variants（7498 simple、35 complex，46 map值）已解析，但尚未逐项比较解码values*/XML，仍保留框架typed引用、bag父级/键名的未解析边界；未做框架值解引用、style继承求值、Manifest归一化、NinePatch重编译chunk及Android运行渲染验证。",
+      "resource_followup_evidence": {
+        "path": "publish-repo/evidence/resource-verification.json",
+        "schema_version": 2,
+        "sha256": "07ab36211edb0e6c6917200ddff2520c98290e7a77e5bfa908b77c9d0296a243",
+        "framework_symbol_source": {
+          "status": "finite_symbols_independently_checked",
+          "kind": "Android public API constants and AOSP attribute definitions",
+          "references": [
+            "https://developer.android.com/reference/android/R.attr#colorAccent",
+            "https://developer.android.com/reference/android/R.attr#colorControlNormal",
+            "https://developer.android.com/reference/android/R.id#mask",
+            "https://developer.android.com/reference/android/R.color#white",
+            "https://developer.android.com/reference/android/R.integer#config_mediumAnimTime",
+            "https://developer.android.com/guide/topics/resources/string-resource#escaping_quotes",
+            "https://android.googlesource.com/platform/frameworks/base/+/f8b88cd8b842ebea15f4053b6800f3e6b010a6da/core/res/res/values/attrs.xml"
+          ],
+          "public_symbols_source": {
+            "project": "AOSP platform/frameworks/base",
+            "revision": "android-15.0.0_r1",
+            "path": "core/res/res/values/public-final.xml",
+            "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/core/res/res/values/public-final.xml",
+            "alternate_url": "https://android.googlesource.com/platform/frameworks/base/+/android-15.0.0_r1/core/res/res/values/public-final.xml?format=TEXT",
+            "retrieved_bytes": 253180,
+            "sha256_of_raw_xml_bytes": "c6e22e4bb074bede920e53a5032ada7f8e6d0ad02e8a6c767c796f565e0364a1",
+            "verification": "Fetched pinned raw GitHub mirror via HTTP in memory; SHA-256 computed over exact response bytes; parsed XML public elements. Google source endpoint for same pinned revision also returned HTTP 200 (base64 representation)."
+          },
+          "attribute_selection": "52 android attribute names occurring in the 28 decoded res XML files; IDs independently read from pinned AOSP public symbols, then checked against original binary resource-map words by the strict verifier.",
+          "framework_values_loaded": false
+        },
+        "framework_attribute_symbols_checked": 52,
+        "remaining_uncertainties": {
+          "binary_xml_content_normalization_verified": true,
+          "all_resource_table_values_and_bags_verified_against_decoded_values": false,
+          "framework_resource_values_dereferenced": false,
+          "manifest_binary_xml_normalization_verified": false,
+          "ninepatch_compiled_chunk_roundtrip_verified": false,
+          "android_runtime_rendering_verified": false,
+          "cross_density_resampling_verified": false,
+          "note": "XML normalization proves equality only within the documented static comparison scope. Parsing all typed table entries/bags does not prove decoded values, inherited styles, framework values, compiled npTc/npOl bytes or Android runtime equivalence."
+        },
+        "validation": {
+          "resource_tests": 86,
+          "full_targeted_python_tests": 108,
+          "resource_test_command": "python -B -m unittest discover -s tests -p 'test_*resource*.py' -v",
+          "full_test_command": "python -B -m unittest discover -s tests -p 'test_*.py' -v",
+          "diff_check": "passed"
+        },
+        "sha256_scope": "SHA-256 of UTF-8 report text after universal-newline normalization to LF; stable across Git CRLF checkouts."
+      }
     },
     "java_reference": {
       "status": "reference_only_partial_historical_trace",
@@ -252,15 +367,15 @@
   "unrecovered_or_not_yet_production_ready": [
     "原始 Kotlin 源码、注释、设计历史和完整原始 Gradle 工程",
     "原始 Rust/C++ 源码以及 Cargo/CMake 工程",
-    "资源二进制 XML 节点/typed values 与解码文本归一化、resources.arsc 全部 simple/complex values 内容级回归、NinePatch 重编译 npTc/npOl chunk parity、Android 运行时渲染验证",
+    "resources.arsc全部simple/complex值与解码values*/XML逐项对照、外部框架值和style继承求值、Manifest二进制XML归一化、NinePatch重编译npTc/npOl chunk parity及Android运行时渲染验证",
     "Android :app 正式模块；当前 Gradle 仅 include :core",
     "完整应用源码迁移、JNI 适配、签名/zipalign 发布闭环",
     "Android/Xposed/游戏内运行验证",
     "JADX reference/java 的历史输入哈希链（历史命令指向原始 APK，但当时 DEX 哈希缺失且缓存已清理）"
   ],
   "phase_boundary": {
-    "completed_now": "以 primary APK 为唯一来源完成哈希重核、DEX/Smali 全类描述符覆盖复核、assets/Lua/native 成员哈希映射、47/47资源路径映射、283/283 public标识及12/12 NinePatch像素和伸缩/padding标记核验；追溯JADX历史来源并保留输入哈希缺口，落档五个审计新增文件。",
+    "completed_now": "以 primary APK 为唯一来源完成哈希重核、DEX/Smali 全类描述符覆盖复核、assets/Lua/native 成员哈希映射、47/47资源路径映射、283/283 public标识及12/12 NinePatch像素和伸缩/padding标记核验；追溯JADX历史来源并保留输入哈希缺口，落档五个审计新增文件。 五文件审计已本地提交c88a5a9；本轮资源补核追加28/28编译res XML的逐属性严格归一化及全部7533资源variant/35 complex的typed原始证据，所有全资源语义和运行时缺口继续保留。",
     "not_started": "第6–10工作日维护工程：新增 :app、接回 :core、补正式构建入口和首个可检查版本。",
-    "next_authorized_step": "先完成五个新增审计文件的收尾复核；后续是否本地提交、补资源内容核验或进入 :app 工程化由用户明确指定。保持 recovery-v0.9.8 单一维护线，不自动推送。"
+    "next_authorized_step": "本轮资源补核为待审阅的本地修改候选；是否提交、继续解码values*/XML对照或进入:app由用户后续明确指定。不推送，不自动开始:app。"
   }
 }

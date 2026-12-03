@@ -8,8 +8,8 @@
 |---|---|
 | 唯一恢复本源 | `E:\\浏览器下载\\MajsoulMax-Hook-0.9.8-arm64-v8a.apk`，102,878,403 bytes，SHA-256 `749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f`；本阶段重新计算一致，原文件只读。 |
 | 测试包 | `input/MajsoulMax-Hook-0.9.8-test-installable.apk`，SHA-256 `5802af5d15bd2650ed0844c0b010fe3bb330aa2055bfc52346c70cae320e0c1c`；只作历史阅读资料来源，不能替代原始 APK。 |
-| 唯一维护线 | `recovery-v0.9.8`，本阶段审计基线 HEAD `c7ad57fa6d5fe223643faf9b3a365a0a5eb751e6`。 |
-| 工作树快照 | 阶段开始时工作树干净；收尾复核时仅本阶段五个未跟踪新增文件，无已跟踪文件改动或已暂存改动。 |
+| 唯一维护线 | `recovery-v0.9.8`；最初审计基线为 `c7ad57fa6d5fe223643faf9b3a365a0a5eb751e6`，五文件审计已在 `c88a5a9ac1d6305c0e438b8c0bb0350e55fded9a` 本地提交，本轮资源补核以此为基线。 |
+| 工作树快照 | 本轮资源补核保留为本地未提交候选；没有暂存或提交本轮修改。HEAD 仍为 `c88a5a9`，origin 跟踪引用仍为 `c7ad57f`，本地领先 1；未推送。 |
 | 分支与远端 | `decompiled-v0.9.8` 本地和远端均不存在；本阶段没有重建它，也没有触碰 Release 或其他远端对象。 |
 | 当前 Gradle 形态 | 只有 `:core`；Android `:app` 尚未建立，属于后续第 6–10 工作日维护工程阶段。 |
 
@@ -70,7 +70,15 @@ Apktool 解码目录中 `res/` 有 147 个文件，而原 APK 有 47 个 `res/*`
 
 所以不能再把 12 个 NinePatch 列为“映射不明”或“像素内容缺失”；但**没有**证明 Apktool 重编译后的 `npTc`/`npOl` chunk 字节一致，也没有重建后运行 Android 资源渲染测试。解码会增加标记边框并转换 chunk/IDAT 表示，不能说只是文件末端多出边框。
 
-另有 28 个编译态 XML 资源都已准确映射到解码文件，包括 `res/color/vector_tint_color.xml` 与 `res/color/vector_tint_theme_color.xml`；二进制 XML→文本 XML 的节点、typed value、框架引用尚未归一化比较，因此不声明内容语义等价。`resources.arsc` 已用于 ID/name/config/path 映射，但尚未核对所有 simple values、complex/bag values、style 等到解码 `values*/*.xml` 的内容一致性。`AndroidManifest.xml` 已解码存在且保留包名 `com.yefeng.majmax.hookprobe`；二进制与文本 XML 不作原始字节相等声明。
+本轮对全部 **28/28 个编译态 `res/*.xml`** 重新比较了节点和顺序、namespace URI、属性 resource-map 的独立名称/ID、typed 值、精确字符串和 float32 数值，共 **253 个属性**通过限定静态范围的归一化。其中 **244 个具有 compiled resource ID 的属性**完成独立身份检查；另 **9 个无 compiled ID 的非 Android 属性**按 namespace/local name 字面值比较，未冒充 ID 检查。`id/class/style` 的特殊索引另有 **219 项检查**全部匹配。每个 XML 的原始/解码 SHA-256、每个属性的原始 type/data、名称 resource ID、解码文本和比较状态均保存在 [`resource-verification.json`](../evidence/resource-verification.json) 的 `xml_normalization.checks`。此处的 28/28 只指这些检查，不包括 Manifest、解码 values、资源表继承或 Android 运行语义。
+
+归一化修正包括：gravity 的 `start/end` 相对方向位与各 flag 按位 OR（`start|center=0x00800013`、`end|top=0x00800035`）；编译态 visibility 枚举为 `0/1/2`，不能混入 View 运行时常量 `0/4/8`；tileMode 的 repeat 为 `1`；fraction 从比例转换为 `%/%p` 文本；唯一 `@null` 对应原始 `TYPE_REFERENCE/data=0`，与 `TYPE_NULL` 的 undefined/empty 标记区分。字符串内部空白保持不变，未知 enum/flag 或框架引用不能判等。
+
+本组 XML 出现 8 处框架符号引用，涉及有限的 5 个独立已知身份：`colorAccent=0x01010435`、`colorControlNormal=0x01010429`、`mask=0x0102002e`、`white=0x0106000b`、`config_mediumAnimTime=0x010e0001`。框架名称/ID 来自 Android API 和固定版本 AOSP 公共符号表，来源 URL、revision 和文本哈希见同一报告的 `framework_symbol_source`；未加载或解引用设备 framework-res 的实际值。严格 resource-map 核验采用 52 个有限属性名称/ID，未知身份保持 unresolved。
+
+资源表现在逐项保留 **7,533 variants = 7,498 simple + 35 complex**，其中 complex 包括 18 个 attr 和 17 个 style，合计 46 个 map 值；实际解析 **7,544 个 typed 值**。类型计数为 string 7,371、boolean 95、int_dec 26、dimension 23、reference 16、color_argb8 10、color_rgb8 2、attribute 1。`resource_table.value_evidence` 保存每个 variant 的原始字摘要/偏移、配置索引、typed type/data、字符串/数值、bag parent 和有序 map；global pool 有 6,048 strings、0 个 styled-string entries，未发现未处理的 package chunk。
+
+**这些是完整解析证据，尚不是解码 values 的内容一致性证明。** `all_values_compared_to_decoded_values` 与 `all_resource_table_values_and_bags_verified_against_decoded_values` 仍为 false；表内仍有 4 处未解析 typed 框架引用、7 个未解析框架 bag parent、20 个未解析框架 map 名称，逐条状态已保留，attr 内部 `ATTR_TYPE` 元数据单独识别。没有执行 style 继承求值、框架值解引用或 NinePatch chunk roundtrip。`AndroidManifest.xml` 已解码存在并保留包名 `com.yefeng.majmax.hookprobe`，本轮未将它纳入二进制 XML 归一化，也不作二进制/文本原始字节相等声明。
 
 可复现的逐成员映射及 NinePatch 检查结果见 [`resource-verification.json`](../evidence/resource-verification.json) 和对应验证工具。历史 36 项 APK 重建哈希比较不包括这 47 项 `res/*` 和整个 `resources.arsc`，仍不证明资源重编译字节相等或 Android 运行时语义。
 
@@ -84,11 +92,11 @@ Apktool 解码目录中 `res/` 有 147 个文件，而原 APK 有 47 个 `res/*`
 
 ## 5. 缺口与后续顺序
 
-先完成本阶段五个新增文件的收尾复核，并按用户明确指令决定是否本地提交：[`RECOVERY_COVERAGE_LEDGER.md`](RECOVERY_COVERAGE_LEDGER.md)、[`recovery-coverage-ledger.json`](../evidence/recovery-coverage-ledger.json)、[`resource-verification.json`](../evidence/resource-verification.json)、[`test_verify_resources.py`](../tests/test_verify_resources.py)、[`verify_resources.py`](../tools/verify_resources.py)。它们共同保存人工台账、机器台账、资源证据、验证工具与回归测试，应作为同一审计检查点纳入版本控制。
+此前五文件审计已在本地提交 `c88a5a9`。本轮资源补核更新人工/机器台账、[`resource-verification.json`](../evidence/resource-verification.json)、[`verify_resources.py`](../tools/verify_resources.py)、[`test_verify_resources.py`](../tests/test_verify_resources.py)，并新增 [`test_resource_report.py`](../tests/test_resource_report.py)；当前仅为未提交的本地审阅候选。
 
-下列内容是保留缺口与后续工作清单，不表示已获准自动开始资源补核或 `:app` 工程化；推送远端也仍须用户明确指令。
+当前授权的资源补核已形成证据候选；下列余项未自动开始。本轮没有构建 `:app`，本地提交及远端推送仍等待用户后续明确指令。
 
-1. **资源内容回归**：补 XML 二进制到文本的结构归一化，核对 `resources.arsc` 全部 simple/complex values；再核对 NinePatch 重编译 chunk 和 Android 渲染。路径、NinePatch 内部像素及 stretch/padding 已有结构证据，不再重复做文件名猜测。
+1. **资源内容余项**：将 `resources.arsc` 已解析的全部 simple/complex 值逐项对照解码 `values*/*.xml`，补充框架值与 style 继承、Manifest XML 归一化，再核对 NinePatch 重编译 chunk 和 Android 渲染。28 个编译 `res/*.xml` 的限定静态归一化、路径映射、NinePatch 像素/stretch/padding 已有证据。
 2. **阅读稿输入哈希**：当前历史命令链指向原始 APK，但临时 DEX 已删除，无法补算当时输入哈希。保留“历史来源指向原始 APK、hash link 未闭合”的状态；后续应从原始 APK 重新生成带输入哈希的新阅读稿，不要篡改旧来源记录。
 3. **生产工程**：按原计划进入第 6–10 工作日，保持 `recovery-v0.9.8` 单一维护线，新增 Android `:app` 并与 `:core` 形成唯一正式构建入口。
 4. **JNI 与运行验证**：在不伪造 Rust/C++ 源码的前提下，逐项记录 JNI 契约、预编译库 ABI、Android/Xposed/游戏内测试与回退办法。
@@ -102,4 +110,8 @@ Apktool 解码目录中 `res/` 有 147 个文件，而原 APK 有 47 个 `res/*`
 - 方法与边界：[`RECOVERY.md`](RECOVERY.md)、[`VALIDATION.md`](VALIDATION.md)。
 - 本阶段机器台账：[`recovery-coverage-ledger.json`](../evidence/recovery-coverage-ledger.json)。
 
-本阶段没有运行新的反编译、构建、安装或设备测试；本阶段新产生的是基于 primary APK 的只读复核结果和台账，不把历史验证日志冒充为本轮重跑结果。
+本机系统 `python` 入口不可用，本轮实际使用 DSH 内置 Python 3.12.14 与 Pillow 12.3.0；复现时将下列 `python` 替换为有效解释器。机器台账中的报告互链 SHA-256 按 UTF-8/LF 归一化文本计算，避免 Git 的 CRLF checkout 影响互链；APK、成员与原始二进制字段仍按原始 bytes 哈希。
+
+本轮用 `python -B -m unittest discover -s tests -p test_verify_resources.py -v` 验证 81 项资源 parser 测试；加上报告合约测试，资源定向集共 86 项通过。`python -B -m unittest discover -s tests -p 'test_*.py' -v` 共 108 项通过，`git diff --check` 通过。两个真实二进制 XML fixture 固化了原始成员完整 SHA-256，未知 framework/enum、bag 越界、字符串空白、null 边界和严格 resource-map 身份均有负向用例。
+
+本轮没有运行新的反编译、构建、安装或设备测试；指定 primary APK 的 SHA-256 在解析前后仍为 `749d9ee404629bc2556ab7ab932a23b57dbf9a9970226e5304a2e60d8e48a34f`，解码资源与清单在核验期间也未改变。报告 schema v2 保留旧成员、public ID、图像/NinePatch结果及 `remaining_uncertainties`，不把历史验证日志冒充为本轮重跑结果。
